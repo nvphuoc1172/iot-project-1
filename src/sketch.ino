@@ -1,0 +1,148 @@
+#include <DHT.h>
+#include <WiFi.h>
+#include <WiFiManager.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
+#include <time.h>
+
+#define DHT_PIN  32
+#define DHT_TYPE DHT22
+
+// Mạng tạm do ESP32 phát để người dùng cấu hình Wi-Fi.
+const char* SETUP_AP_NAME     = "FireAlarm-Setup";
+const char* SETUP_AP_PASSWORD = "12345678";  // Có thể đổi, tối thiểu 8 ký tự.
+
+// Tài khoản MQTT đã tạo trong EMQX.
+const char* MQTT_HOST      = "cd04d911.aka.eu-central-1.emqxsl.com";
+const int   MQTT_PORT      = 8883;
+const char* MQTT_USER      = "esp32";
+const char* MQTT_PASSWORD  = "esp32123";
+const char* MQTT_CLIENT_ID = "esp32-dht-nhom12";
+const char* MQTT_TOPIC     = "fire/dht";
+
+// Thay dòng bên trong bằng toàn bộ nội dung file emqxsl-ca.crt,
+// gồm cả -----BEGIN CERTIFICATE----- và -----END CERTIFICATE-----.
+const char ROOT_CA[] = R"PEM(
+-----BEGIN CERTIFICATE-----
+MIIDjjCCAnagAwIBAgIQAzrx5qcRqaC7KGSxHQn65TANBgkqhkiG9w0BAQsFADBh
+MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3
+d3cuZGlnaWNlcnQuY29tMSAwHgYDVQQDExdEaWdpQ2VydCBHbG9iYWwgUm9vdCBH
+MjAeFw0xMzA4MDExMjAwMDBaFw0zODAxMTUxMjAwMDBaMGExCzAJBgNVBAYTAlVT
+MRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5j
+b20xIDAeBgNVBAMTF0RpZ2lDZXJ0IEdsb2JhbCBSb290IEcyMIIBIjANBgkqhkiG
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuzfNNNx7a8myaJCtSnX/RrohCgiN9RlUyfuI
+2/Ou8jqJkTx65qsGGmvPrC3oXgkkRLpimn7Wo6h+4FR1IAWsULecYxpsMNzaHxmx
+1x7e/dfgy5SDN67sH0NO3Xss0r0upS/kqbitOtSZpLYl6ZtrAGCSYP9PIUkY92eQ
+q2EGnI/yuum06ZIya7XzV+hdG82MHauVBJVJ8zUtluNJbd134/tJS7SsVQepj5Wz
+tCO7TG1F8PapspUwtP1MVYwnSlcUfIKdzXOS0xZKBgyMUNGPHgm+F6HmIcr9g+UQ
+vIOlCsRnKPZzFBQ9RnbDhxSJITRNrw9FDKZJobq7nMWxM4MphQIDAQABo0IwQDAP
+BgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBhjAdBgNVHQ4EFgQUTiJUIBiV
+5uNu5g/6+rkS7QYXjzkwDQYJKoZIhvcNAQELBQADggEBAGBnKJRvDkhj6zHd6mcY
+1Yl9PMWLSn/pvtsrF9+wX3N3KjITOYFnQoQj8kVnNeyIv/iPsGEMNKSuIEyExtv4
+NeF22d+mQrvHRAiGfzZ0JFrabA0UWTW98kndth/Jsw1HKj2ZL7tcu7XUIOGZX1NG
+Fdtom/DzMNU+MeKNhJ7jitralj41E6Vf8PlwUHBHQRFXGU7Aj64GxJUTFy8bJZ91
+8rGOmaFvE7FBcf6IKshPECBV1/MUReXgRPTqh5Uykw7+U0b6LJ3/iyK5S9kJRaTe
+pLiaWN0bfVKfjllDiIGknibVb63dDcY3fe0Dkhvld1927jyNxF1WW6LZZm6zNTfl
+MrY=
+-----END CERTIFICATE-----
+)PEM";
+
+const unsigned long SEND_INTERVAL_MS = 60000;
+const unsigned long MQTT_RETRY_MS = 5000;
+
+DHT dht(DHT_PIN, DHT_TYPE);
+WiFiManager wm;
+WiFiClientSecure tls;
+PubSubClient mqtt(tls);
+
+unsigned long lastRead = 0;
+unsigned long lastConnect = 0;
+bool wifiWasConnected = false;
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+
+  tls.setCACert(ROOT_CA);
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+
+  WiFi.mode(WIFI_STA);
+  
+  WiFi.setAutoReconnect(true);
+
+  // Thử Wi-Fi đã lưu. Nếu không vào được, mở trang cấu hình.
+  wm.setConnectTimeout(10);
+  wm.setConfigPortalBlocking(false);
+  Serial.println("Dang thu Wi-Fi da luu...");
+  wm.resetSettings();  // Chỉ bật dòng này để xóa Wi-Fi đã lưu
+  wm.autoConnect(SETUP_AP_NAME, SETUP_AP_PASSWORD);
+
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("Dung dien thoai ket noi FireAlarm-Setup.");
+    Serial.println("Mo http://192.168.4.1 de chon Wi-Fi.");
+  }
+}
+
+void loop() {
+  // Phục vụ trang cấu hình cả khi chưa đến lúc đọc DHT.
+  wm.process();
+
+  unsigned long now = millis();
+  bool wifiConnected = (WiFi.status() == WL_CONNECTED);
+
+  if (wifiConnected && !wifiWasConnected) {
+    Serial.print("Da vao Wi-Fi: ");
+    Serial.println(WiFi.SSID());
+    Serial.print("IP cua ESP32: ");
+    Serial.println(WiFi.localIP());
+
+    // Bắt đầu đồng bộ giờ sau khi ESP32 đã vào được mạng.
+    configTime(0, 0, "pool.ntp.org", "time.google.com");
+  } else if (!wifiConnected && wifiWasConnected) {
+    Serial.println("Mat ket noi Wi-Fi.");
+  }
+  wifiWasConnected = wifiConnected;
+
+  if (wifiConnected && !mqtt.connected() &&
+      now - lastConnect >= MQTT_RETRY_MS) {
+    lastConnect = now;
+
+    if (time(nullptr) < 1700000000) {
+      Serial.println("Wi-Fi OK. Dang cho dong bo gio de ket noi TLS...");
+    } else if (mqtt.connect(MQTT_CLIENT_ID, MQTT_USER, MQTT_PASSWORD)) {
+      Serial.println("Da ket noi EMQX.");
+    } else {
+      Serial.printf("Loi ket noi MQTT: %d\n", mqtt.state());
+    }
+  }
+
+  if (mqtt.connected()) {
+    mqtt.loop();
+  }
+
+  if (now - lastRead < SEND_INTERVAL_MS) return;
+  lastRead = now;
+
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  if (isnan(temperature) || isnan(humidity)) {
+    Serial.println("Loi doc DHT. Kiem tra loai cam bien va day DATA.");
+    return;
+  }
+
+  char payload[80];
+  snprintf(payload, sizeof(payload),
+           "{\"temperature_c\":%.1f,\"humidity_pct\":%.1f}",
+           temperature, humidity);
+
+  Serial.println(payload);
+
+  if (!mqtt.connected()) {
+    Serial.println("Chua gui ban tin vi MQTT chua ket noi.");
+  } else if (mqtt.publish(MQTT_TOPIC, payload)) {
+    Serial.printf("Da gui len %s\n", MQTT_TOPIC);
+  } else {
+    Serial.println("Gui MQTT that bai.");
+  }
+}
