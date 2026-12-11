@@ -18,6 +18,9 @@ pnpm-debug.log*
 .env.test.local
 .env.production.local
 
+# Chứng chỉ TLS cục bộ cho EMQX / Node-RED
+emqxsl-ca.crt
+
 
 # ==========================================
 # 2. PYTHON

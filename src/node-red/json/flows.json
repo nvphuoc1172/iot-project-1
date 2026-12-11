@@ -8,6 +8,409 @@
         "env": []
     },
     {
+        "id": "d5ae92a879728f3d",
+        "type": "tab",
+        "label": "History Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8d7cb645b549b94b",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b20f532e6bcd92e1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "4d213f946886b0cd",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "8d7cb645b549b94b",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "b20f532e6bcd92e1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ceaeb06042670b6c",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "4d213f946886b0cd",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d7cd337edd5e82c0",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "hivemq.com:1883",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "540a34da42415c7a",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "0402a71ec913854e",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "2d849a30f9e4f6c9",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "8178d6abc3991517",
+        "type": "mqtt-broker",
+        "name": "EMQX MQTT",
+        "broker": "cd04d911.aka.eu-central-1.emqxsl.com",
+        "port": "8883",
+        "tls": "0402a71ec913854e",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "208ec784ccd4caf3",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "8d7cb645b549b94b",
+        "path": "/overview",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2d849a30f9e4f6c9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bd9385c94a8d5a94",
+        "type": "ui-group",
+        "name": "Temperature (C)",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b5ca64fe2487da18",
+        "type": "ui-group",
+        "name": "Humidity (%)",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ddee96086590d8d7",
+        "type": "ui-group",
+        "name": "MQ-2",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2701513dc7fc1755",
+        "type": "ui-group",
+        "name": "IR State",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "3ec1e0854e826c77",
+        "type": "ui-page",
+        "name": "History",
+        "ui": "8d7cb645b549b94b",
+        "path": "/history",
+        "icon": "history",
+        "layout": "grid",
+        "theme": "b20f532e6bcd92e1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "65ca07e44fa17865",
+        "type": "ui-group",
+        "name": "History Controls",
+        "page": "3ec1e0854e826c77",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "59501f88c9cb8ac0",
+        "type": "ui-group",
+        "name": "History Charts",
+        "page": "3ec1e0854e826c77",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "d5cfef4343789b22",
         "type": "mqtt in",
         "z": "20a8c1f7841b2922",
@@ -26,7 +429,8 @@
             [
                 "5b2a5cae8c2aa330",
                 "6efd88e5a9264625",
-                "62ba1d8aa226dbd7"
+                "62ba1d8aa226dbd7",
+                "d964897b9d152b92"
             ]
         ]
     },
@@ -113,7 +517,8 @@
         "wires": [
             [
                 "9d9d3d7849eb0858",
-                "723b5185bd4d85b5"
+                "723b5185bd4d85b5",
+                "d964897b9d152b92"
             ]
         ]
     },
@@ -176,7 +581,8 @@
         "wires": [
             [
                 "f89b4b32ba0d6e06",
-                "8af88458f344dc4a"
+                "8af88458f344dc4a",
+                "d964897b9d152b92"
             ]
         ]
     },
@@ -221,204 +627,638 @@
         "wires": []
     },
     {
-        "id": "8178d6abc3991517",
-        "type": "mqtt-broker",
-        "name": "EMQX MQTT",
-        "broker": "cd04d911.aka.eu-central-1.emqxsl.com",
-        "port": "8883",
-        "tls": "0402a71ec913854e",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": true,
-        "protocolVersion": 4,
-        "keepalive": 60,
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
+        "id": "d964897b9d152b92",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Save Latest Sensors",
+        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\") {\n    latest.mq2 = (typeof msg.payload === \"object\" && msg.payload !== null)\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload) {\n    latest.ir_state = (typeof msg.payload === \"object\")\n        ? msg.payload.ir_state\n        : msg.payload;\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic });\n\nreturn null; // Chỉ lưu tạm, không đẩy tiếp\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            []
+        ]
     },
     {
-        "id": "bd9385c94a8d5a94",
-        "type": "ui-group",
-        "name": "Temperature (C)",
-        "page": "208ec784ccd4caf3",
-        "width": "3",
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "b5ca64fe2487da18",
-        "type": "ui-group",
-        "name": "Humidity (%)",
-        "page": "208ec784ccd4caf3",
-        "width": "3",
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "ddee96086590d8d7",
-        "type": "ui-group",
-        "name": "MQ-2",
-        "page": "208ec784ccd4caf3",
-        "width": "3",
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "2701513dc7fc1755",
-        "type": "ui-group",
-        "name": "IR tate",
-        "page": "208ec784ccd4caf3",
-        "width": "3",
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "0402a71ec913854e",
-        "type": "tls-config",
-        "name": "",
-        "certType": "files",
-        "cert": "",
-        "key": "",
-        "p12": "",
-        "p12name": "",
-        "ca": "",
-        "certname": "",
-        "keyname": "",
-        "caname": "emqxsl-ca.crt",
-        "servername": "",
-        "verifyservercert": true,
-        "alpnprotocol": "",
-        "certEnv": "",
-        "keyEnv": "",
-        "caEnv": ""
-    },
-    {
-        "id": "208ec784ccd4caf3",
-        "type": "ui-page",
-        "name": "Overview",
-        "ui": "6c568d3b9dae4670",
-        "path": "/overview",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "2d849a30f9e4f6c9",
-        "breakpoints": [
+        "id": "e8d08cd6af911a23",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test dht",
+        "props": [
             {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
+                "p": "payload"
             },
             {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
+                "p": "topic",
+                "vt": "str"
             }
         ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":22.5,\"humidity_pct\":25}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 220,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
     },
     {
-        "id": "6c568d3b9dae4670",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
+        "id": "ed1cfc01be53a52b",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test ir",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
         ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\": 1}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 340,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
     },
     {
-        "id": "2d849a30f9e4f6c9",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
+        "id": "4cee93ec95bf73df",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test mq2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "620",
+        "payloadType": "num",
+        "x": 700,
+        "y": 100,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
     },
     {
-        "id": "297d1a5064d8f051",
+        "id": "bc495e003160b7f2",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "Every 20s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "20",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 290,
+        "y": 740,
+        "wires": [
+            [
+                "2526c9391d668862"
+            ]
+        ]
+    },
+    {
+        "id": "2526c9391d668862",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build ThingSpeak Request",
+        "func": "const WRITE_API_KEY = \"DAN_WRITE_API_KEY_CUA_NHOM_VAO_DAY\";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (latest.ir_state !== undefined)         params.push(\"field4=\" + latest.ir_state);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = latest;\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields\" });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 740,
+        "wires": [
+            [
+                "fe27d96d91037a29"
+            ]
+        ]
+    },
+    {
+        "id": "fe27d96d91037a29",
+        "type": "http request",
+        "z": "20a8c1f7841b2922",
+        "name": "Send to ThingSpeak",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 840,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c0f51cd0383be2e2",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "ThingSpeak Response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "3fa932155e120362",
+        "type": "http request",
+        "z": "d5ae92a879728f3d",
+        "name": "Read ThingSpeak History",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.thingspeak.com/channels/<CHANNEL_ID>/feeds.json?api_key=<READ_API_KEY>&results=30        ",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "f7e09a323290d957"
+            ]
+        ]
+    },
+    {
+        "id": "95948e5771692db4",
+        "type": "inject",
+        "z": "d5ae92a879728f3d",
+        "name": "Test Load History",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "3fa932155e120362"
+            ]
+        ]
+    },
+    {
+        "id": "f7e09a323290d957",
+        "type": "function",
+        "z": "d5ae92a879728f3d",
+        "name": "Format ThingSpeak History",
+        "func": "const feeds = msg.payload && msg.payload.feeds;\nif (!Array.isArray(feeds)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Khong co mang feeds\" });\n    return null;\n}\n\nfunction extractField(fieldName) {\n    const points = [];\n    for (const item of feeds) {\n        const raw = item[fieldName];\n        if (raw !== null && raw !== undefined && raw !== \"\") {\n            const val = Number(raw);\n            const timeMs = new Date(item.created_at).getTime();\n            if (!Number.isNaN(val) && !Number.isNaN(timeMs)) {\n                points.push({ x: timeMs, y: val });\n            }\n        }\n    }\n    return points;\n}\n\nconst tempData = extractField(\"field1\");\nconst humData = extractField(\"field2\");\nconst mq2Data = extractField(\"field3\");\nconst irData = extractField(\"field4\");\nconst sprayData = extractField(\"field5\");\n\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Loaded \" + feeds.length + \" entries\" });\n\nreturn [\n    { topic: \"Temperature (°C)\", payload: tempData },\n    { topic: \"Humidity (%)\", payload: humData },\n    { topic: \"MQ-2\", payload: mq2Data },\n    { topic: \"IR Flame\", payload: irData },\n    { topic: \"Fire Spray State\", payload: sprayData }\n];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 120,
+        "wires": [
+            [
+                "49d3ac1e1de655f0"
+            ],
+            [
+                "486b56d4dcedae11"
+            ],
+            [
+                "7f362e00cf730e93"
+            ],
+            [
+                "e171421491094213"
+            ],
+            [
+                "b37f78b1bc403de7"
+            ]
+        ]
+    },
+    {
+        "id": "a7a115f79a41fb78",
+        "type": "ui-button",
+        "z": "d5ae92a879728f3d",
+        "group": "65ca07e44fa17865",
+        "name": "Reload History",
+        "label": "Reload History",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "3fa932155e120362"
+            ]
+        ]
+    },
+    {
+        "id": "49d3ac1e1de655f0",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Temperature (°C)",
+        "label": "Temperature (°C)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1030,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "486b56d4dcedae11",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Humidity (%)",
+        "label": "Humidity (%)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1010,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7f362e00cf730e93",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "MQ-2",
+        "label": "MQ-2",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e171421491094213",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "IR Flame",
+        "label": "IR Flame",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "step",
+        "x": 1000,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b37f78b1bc403de7",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Fire Spray State",
+        "label": "Fire Spray State",
+        "order": 5,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "step",
+        "x": 1020,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e7fdda10219a0acc",
         "type": "global-config",
         "env": [],
         "modules": {
-            "@flowfuse/node-red-dashboard": "1.39.0"
+            "@flowfuse/node-red-dashboard": "1.36.0"
         }
     }
 ]
