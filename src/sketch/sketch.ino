@@ -7,7 +7,15 @@
 
 #define DHT_PIN  32
 #define DHT_TYPE DHT22
+#define IR_PIN 35  // Cảm biến lửa LM393 chân D0 (Active LOW)
 
+// Khai báo cho LM393 
+const unsigned long IR_DEBOUNCE_MS = 200;
+
+int irLastRaw = HIGH;              // Mức đọc thô lần trước
+int irState = 0;                   // Trạng thái đã lọc: 1 = có lửa, 0 = bình thường
+unsigned long irLastChangeMs = 0;  // Mốc thời gian tín hiệu bắt đầu đổi
+bool irStateChanged = false;       // Cờ báo trạng thái vừa thay đổi (dùng cho Mũi tên 2)
 // Mạng tạm do ESP32 phát để người dùng cấu hình Wi-Fi.
 const char* SETUP_AP_NAME     = "FireAlarm-Setup";
 const char* SETUP_AP_PASSWORD = "12345678";  // Có thể đổi, tối thiểu 8 ký tự.
@@ -18,7 +26,9 @@ const int   MQTT_PORT      = 8883;
 const char* MQTT_USER      = "esp32";
 const char* MQTT_PASSWORD  = "esp32123";
 const char* MQTT_CLIENT_ID = "esp32-dht-nhom12";
+
 const char* MQTT_TOPIC     = "fire/dht";
+const char* MQTT_TOPIC_IR = "fire/ir";
 
 // Thay dòng bên trong bằng toàn bộ nội dung file emqxsl-ca.crt,
 // gồm cả -----BEGIN CERTIFICATE----- và -----END CERTIFICATE-----.
@@ -47,7 +57,7 @@ MrY=
 -----END CERTIFICATE-----
 )PEM";
 
-const unsigned long SEND_INTERVAL_MS = 60000;
+const unsigned long SEND_INTERVAL_MS = 5000;
 const unsigned long MQTT_RETRY_MS = 5000;
 
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -63,6 +73,10 @@ void setup() {
   Serial.begin(115200);
   dht.begin();
 
+  pinMode(IR_PIN, INPUT);
+  irLastRaw = digitalRead(IR_PIN);
+  irState = (irLastRaw == LOW) ? 1 : 0;
+
   tls.setCACert(ROOT_CA);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
 
@@ -74,12 +88,51 @@ void setup() {
   wm.setConnectTimeout(10);
   wm.setConfigPortalBlocking(false);
   Serial.println("Dang thu Wi-Fi da luu...");
-  wm.resetSettings();  // Chỉ bật dòng này để xóa Wi-Fi đã lưu
+  //wm.resetSettings();  // Chỉ bật dòng này để xóa Wi-Fi đã lưu
   wm.autoConnect(SETUP_AP_NAME, SETUP_AP_PASSWORD);
 
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("Dung dien thoai ket noi FireAlarm-Setup.");
     Serial.println("Mo http://192.168.4.1 de chon Wi-Fi.");
+  }
+}
+
+void readIrSensor(unsigned long now) {
+  int raw = digitalRead(IR_PIN);
+
+  if (raw != irLastRaw) {
+    irLastChangeMs = now;
+    irLastRaw = raw;
+  }
+
+  if (now - irLastChangeMs >= IR_DEBOUNCE_MS) {
+    int stableState = (raw == LOW) ? 1 : 0;
+    if (stableState != irState) {
+      irState = stableState;
+      irStateChanged = true;
+
+      if (irState == 1) {
+        Serial.println("[IR] CANH BAO: Phat hien ngon lua! (ir_state = 1)");
+      } else {
+        Serial.println("[IR] An toan: Khong con lua (ir_state = 0)");
+      }
+    }
+  }
+}
+
+void publishIrState(int state) {
+  char payload[32];
+  snprintf(payload, sizeof(payload), "{\"ir_state\":%d}", state);
+
+  Serial.print("[IR] Payload: ");
+  Serial.println(payload);
+
+  if (!mqtt.connected()) {
+    Serial.println("[IR] Chua gui duoc vi MQTT chua ket noi.");
+  } else if (mqtt.publish(MQTT_TOPIC_IR, payload, true)) {
+    Serial.printf("[IR] Da gui len %s\n", MQTT_TOPIC_IR);
+  } else {
+    Serial.println("[IR] Gui MQTT that bai.");
   }
 }
 
@@ -111,6 +164,8 @@ void loop() {
       Serial.println("Wi-Fi OK. Dang cho dong bo gio de ket noi TLS...");
     } else if (mqtt.connect(MQTT_CLIENT_ID, MQTT_USER, MQTT_PASSWORD)) {
       Serial.println("Da ket noi EMQX.");
+      // Publish trạng thái cảm biến 
+      publishIrState(irState);  // Đồng bộ trạng thái IR ngay khi lên mạng
     } else {
       Serial.printf("Loi ket noi MQTT: %d\n", mqtt.state());
     }
@@ -118,6 +173,13 @@ void loop() {
 
   if (mqtt.connected()) {
     mqtt.loop();
+  }
+
+  readIrSensor(now);
+
+  if (irStateChanged) {
+    irStateChanged = false;
+    publishIrState(irState);
   }
 
   if (now - lastRead < SEND_INTERVAL_MS) return;
