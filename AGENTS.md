@@ -11,6 +11,6 @@ Các quy tắc sau áp dụng bắt buộc cho mọi phiên làm việc trong re
 - Khi hướng dẫn bất kỳ luồng dữ liệu/xử lý nào (ví dụ: `Input → ESP32 → MQTT → Node-RED backend → Dashboard` hoặc `Dashboard → Node-RED backend → MQTT → ESP32 → Output`), phải tách nhỏ hướng dẫn theo **từng mũi tên thành phần** của luồng.
 - Sau mỗi bước/mũi tên, cần **hỏi lại người dùng** (xác nhận đã hiểu, đã làm xong hoặc có vướng mắc gì không) trước khi đi tiếp sang mũi tên tiếp theo.
 
-## 3. Quy tắc Git: Không tự ý commit
-- **Tuyệt đối không tự ý chạy `git commit`** (và không tự ý `git push`).
-- Khi cần chuẩn bị commit cho các thay đổi đã thực hiện, chỉ được **stage (`git add`)** các file liên quan và **đưa ra commit message gợi ý** theo đúng quy chuẩn trong [docs/commit_rule.md](docs/commit_rule.md) (`type(scope): description`) để người dùng tự kiểm tra và commit.
+## 3. Quy tắc Git: Tự động commit và push kèm JSON đang chạy
+- Tự động chạy `git add`, `git commit` (theo đúng quy chuẩn `type(scope): description` trong [docs/commit_rule.md](docs/commit_rule.md)) và `git push` lên remote.
+- Trước mỗi lần commit/push, luôn đồng bộ file JSON Node-RED đang chạy (`~/.node-red/flows.json`) vào `src/node-red/json/flows.json` (đảm bảo đã kiểm tra không chứa API Key hoặc mật khẩu bí mật) để push đồng bộ cả code lẫn JSON đang chạy.

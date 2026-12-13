@@ -1,5 +1,13 @@
 [
     {
+        "id": "4ae9ae8978b75446",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "20a8c1f7841b2922",
         "type": "tab",
         "label": "Overview Flow",
@@ -24,7 +32,7 @@
         "env": []
     },
     {
-        "id": "8d7cb645b549b94b",
+        "id": "86b0d1d35f26d2ba",
         "type": "ui-base",
         "name": "My Dashboard",
         "path": "/dashboard",
@@ -42,6 +50,108 @@
         "notificationDisplayTime": 1,
         "showDisconnectNotification": true,
         "allowInstall": false
+    },
+    {
+        "id": "a4fb974894e11f96",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "cee1e6a60b75f6a9",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "15cb48524a684942",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "565952082df63b7e",
+        "type": "mqtt-broker",
+        "name": "EMQX MQTT",
+        "broker": "cd04d911.aka.eu-central-1.emqxsl.com",
+        "port": "8883",
+        "tls": "15cb48524a684942",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
         "id": "b20f532e6bcd92e1",
@@ -137,7 +247,7 @@
         "id": "208ec784ccd4caf3",
         "type": "ui-page",
         "name": "Overview",
-        "ui": "8d7cb645b549b94b",
+        "ui": "86b0d1d35f26d2ba",
         "path": "/overview",
         "icon": "home",
         "layout": "grid",
@@ -165,7 +275,7 @@
             }
         ],
         "tabs": [],
-        "order": 3,
+        "order": 1,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -238,7 +348,7 @@
         "id": "3ec1e0854e826c77",
         "type": "ui-page",
         "name": "History",
-        "ui": "8d7cb645b549b94b",
+        "ui": "86b0d1d35f26d2ba",
         "path": "/history",
         "icon": "history",
         "layout": "grid",
@@ -266,7 +376,7 @@
             }
         ],
         "tabs": [],
-        "order": 1,
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -297,6 +407,28 @@
         "order": 1,
         "showTitle": true,
         "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "69d8cdb0c54a1fc8",
+        "type": "sqlitedb",
+        "db": "${IOT_USERS_DB}",
+        "mode": "RW"
+    },
+    {
+        "id": "0511f11a6dec979b",
+        "type": "ui-group",
+        "name": "LED",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": "3",
+        "order": 5,
+        "showTitle": true,
+        "className": ".led-right {   grid-column-start: 7 !important; }",
         "visible": "true",
         "disabled": "false",
         "groupType": "default",
@@ -474,8 +606,8 @@
         "wires": [
             [
                 "f89b4b32ba0d6e06",
-                "8af88458f344dc4a",
-                "d964897b9d152b92"
+                "d964897b9d152b92",
+                "92ad95e8f8188d3c"
             ]
         ]
     },
@@ -504,7 +636,7 @@
         "width": 0,
         "height": 0,
         "name": "IR State",
-        "label": "On  = 1, Off = 0, ",
+        "label": "Trạng thái lửa",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -513,10 +645,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload.ir_state",
+        "value": "payload",
         "valueType": "msg",
-        "x": 500,
-        "y": 620,
+        "x": 660,
+        "y": 600,
         "wires": []
     },
     {
@@ -711,6 +843,213 @@
         "x": 1100,
         "y": 740,
         "wires": []
+    },
+    {
+        "id": "d3e2e689903d5e9a",
+        "type": "ui-dropdown",
+        "z": "20a8c1f7841b2922",
+        "group": "0511f11a6dec979b",
+        "name": "",
+        "label": "Mức trạng thái LED",
+        "tooltip": "",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "An toàn",
+                "value": "safe",
+                "type": "str"
+            },
+            {
+                "label": "Chú ý",
+                "value": "warning",
+                "type": "str"
+            },
+            {
+                "label": "Cảnh báo",
+                "value": "alarm",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "led_preset",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 250,
+        "y": 960,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "6e18318922b4af23",
+        "type": "ui-text-input",
+        "z": "20a8c1f7841b2922",
+        "group": "0511f11a6dec979b",
+        "name": "",
+        "label": "Màu tùy chỉnh",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "topic": "led_color",
+        "topicType": "str",
+        "mode": "color",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 280,
+        "y": 1040,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "280d677226c0f98f",
+        "type": "ui-switch",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "label": "Bật / Tắt LED RGB",
+        "group": "0511f11a6dec979b",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "led_power",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 270,
+        "y": 860,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "a78945d72f9159a6",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "5161197f05c05484",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build RGB Command",
+        "func": "\nlet state = flow.get(\"led_rgb_state\") || {\n    on: false,\n    mode: \"safe\",\n    r: 0,\n    g: 255,\n    b: 0\n};\n\nconst PRESETS = {\n    safe:    { r: 0,   g: 255, b: 0 },\n    warning: { r: 255, g: 180, b: 0 },\n    alarm:   { r: 255, g: 0,   b: 0 }\n};\n\nif (msg.topic === \"led_power\") {\n    state.on = Boolean(msg.payload);\n} else if (msg.topic === \"led_preset\") {\n    state.mode = String(msg.payload);\n    if (PRESETS[state.mode]) {\n        state.r = PRESETS[state.mode].r;\n        state.g = PRESETS[state.mode].g;\n        state.b = PRESETS[state.mode].b;\n    }\n} else if (msg.topic === \"led_color\" && typeof msg.payload === \"string\") {\n    const hex = msg.payload.replace(\"#\", \"\").trim();\n    if (/^[0-9a-fA-F]{6}$/.test(hex)) {\n        state.mode = \"custom\";\n        state.r = parseInt(hex.slice(0, 2), 16);\n        state.g = parseInt(hex.slice(2, 4), 16);\n        state.b = parseInt(hex.slice(4, 6), 16);\n    }\n}\n\nflow.set(\"led_rgb_state\", state);\n\nmsg.topic = \"fire/rgb/cmd\";\nmsg.payload = {\n    on: state.on,\n    mode: state.mode,\n    r: state.on ? state.r : 0,\n    g: state.on ? state.g : 0,\n    b: state.on ? state.b : 0\n};\n\nnode.status({\n    fill: state.on ? \"green\" : \"grey\",\n    shape: \"dot\",\n    text: `${state.on ? \"ON\" : \"OFF\"} | ${state.mode} (${msg.payload.r},${msg.payload.g},${msg.payload.b})`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 860,
+        "wires": [
+            [
+                "7cb5a217ad700fc2",
+                "c909e6e71c914035"
+            ]
+        ]
+    },
+    {
+        "id": "7cb5a217ad700fc2",
+        "type": "mqtt out",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/rgb/cmd",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "565952082df63b7e",
+        "x": 810,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "c909e6e71c914035",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "92ad95e8f8188d3c",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Format IR Text",
+        "func": "const raw = (typeof msg.payload === \"object\" && msg.payload !== null)\n    ? msg.payload.ir_state\n    : msg.payload;\n\nconst hasFlame = Number(raw) === 1;\n\nmsg.payload = hasFlame ? \"🔥 Có lửa\" : \"✅ Không có lửa\";\n\nnode.status({\n    fill: hasFlame ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: hasFlame ? \"Có lửa (1)\" : \"Không có lửa (0)\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 600,
+        "wires": [
+            [
+                "8af88458f344dc4a"
+            ]
+        ]
     },
     {
         "id": "3fa932155e120362",
@@ -1147,12 +1486,6 @@
         ]
     },
     {
-        "id": "69d8cdb0c54a1fc8",
-        "type": "sqlitedb",
-        "db": "${IOT_USERS_DB}",
-        "mode": "RW"
-    },
-    {
         "id": "876e2652e6785b37",
         "type": "inject",
         "z": "65baaa34964ee14f",
@@ -1178,22 +1511,6 @@
         "wires": [
             [
                 "22247260912c793d"
-            ]
-        ]
-    },
-    {
-        "id": "22247260912c793d",
-        "type": "sqlite",
-        "z": "65baaa34964ee14f",
-        "mydb": "69d8cdb0c54a1fc8",
-        "sqlquery": "fixed",
-        "sql": "SELECT COUNT(*) AS total FROM users;",
-        "name": "Check Users",
-        "x": 510,
-        "y": 300,
-        "wires": [
-            [
-                "bb44949e25caa90e"
             ]
         ]
     },
@@ -1254,22 +1571,6 @@
         "wires": [
             [
                 "87bf55155b1c5178"
-            ]
-        ]
-    },
-    {
-        "id": "87bf55155b1c5178",
-        "type": "sqlite",
-        "z": "65baaa34964ee14f",
-        "mydb": "69d8cdb0c54a1fc8",
-        "sqlquery": "prepared",
-        "sql": "SELECT id\nFROM users\nWHERE email = $email\nLIMIT 1;",
-        "name": "Check Email Exists",
-        "x": 1090,
-        "y": 480,
-        "wires": [
-            [
-                "f6c93fd35b9153e9"
             ]
         ]
     },
@@ -1341,22 +1642,6 @@
         "wires": [
             [
                 "a24f5c06bc91cac4"
-            ]
-        ]
-    },
-    {
-        "id": "a24f5c06bc91cac4",
-        "type": "sqlite",
-        "z": "65baaa34964ee14f",
-        "mydb": "69d8cdb0c54a1fc8",
-        "sqlquery": "prepared",
-        "sql": "INSERT INTO users (email, password_hash)\nVALUES ($email, $password_hash)\nON CONFLICT(email) DO NOTHING\nRETURNING id, email, created_at;",
-        "name": "Insert User",
-        "x": 1990,
-        "y": 680,
-        "wires": [
-            [
-                "9003cfbc59ededb0"
             ]
         ]
     },
@@ -1442,22 +1727,6 @@
             ],
             [
                 "92b0d0f1ecf747d3"
-            ]
-        ]
-    },
-    {
-        "id": "376b303230d129f2",
-        "type": "sqlite",
-        "z": "65baaa34964ee14f",
-        "mydb": "69d8cdb0c54a1fc8",
-        "sqlquery": "prepared",
-        "sql": "SELECT id, email, password_hash\nFROM users\nWHERE email = $email\nLIMIT 1;",
-        "name": "Find User",
-        "x": 820,
-        "y": 1440,
-        "wires": [
-            [
-                "252beb3cca8aeab3"
             ]
         ]
     },
@@ -1608,12 +1877,67 @@
         "wires": []
     },
     {
-        "id": "e7fdda10219a0acc",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.39.0",
-            "node-red-node-sqlite": "2.0.1"
-        }
+        "id": "22247260912c793d",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "fixed",
+        "sql": "SELECT COUNT(*) AS total FROM users;",
+        "name": "Check Users",
+        "x": 510,
+        "y": 300,
+        "wires": [
+            [
+                "bb44949e25caa90e"
+            ]
+        ]
+    },
+    {
+        "id": "87bf55155b1c5178",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "SELECT id\nFROM users\nWHERE email = $email\nLIMIT 1;",
+        "name": "Check Email Exists",
+        "x": 1090,
+        "y": 480,
+        "wires": [
+            [
+                "f6c93fd35b9153e9"
+            ]
+        ]
+    },
+    {
+        "id": "a24f5c06bc91cac4",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO users (email, password_hash)\nVALUES ($email, $password_hash)\nON CONFLICT(email) DO NOTHING\nRETURNING id, email, created_at;",
+        "name": "Insert User",
+        "x": 1990,
+        "y": 680,
+        "wires": [
+            [
+                "9003cfbc59ededb0"
+            ]
+        ]
+    },
+    {
+        "id": "376b303230d129f2",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "SELECT id, email, password_hash\nFROM users\nWHERE email = $email\nLIMIT 1;",
+        "name": "Find User",
+        "x": 820,
+        "y": 1440,
+        "wires": [
+            [
+                "252beb3cca8aeab3"
+            ]
+        ]
     }
 ]
