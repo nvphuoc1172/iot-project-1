@@ -6,6 +6,42 @@ Mô hình phục vụ học tập, sử dụng ESP32 để thu thập dữ liệ
 
 Phần phun nước được minh họa bằng relay điều khiển LED theo bảng chức năng trong proposal.
 
+## Chạy thử SQLite và Node-RED cho ID 11
+
+Xem [hướng dẫn của Thành](src/Thanh.md) để chọn đúng file import, thử đăng nhập và xử lý lỗi thường gặp.
+
+Dùng Node.js 24 như máy đã kiểm thử. Mở terminal tại thư mục chứa `package.json` và chạy
+
+```sh
+npm ci
+npm start
+```
+
+Chỉ chạy lại `npm ci` khi mới clone hoặc khi các gói thay đổi. Mỗi lần `npm start`, script [init.js](src/database/init.js) chạy [init.sql](src/database/init.sql) để tạo bảng `users` nếu chưa có. Có thể chạy riêng `npm run db:init`.
+
+1. Dùng một phiên Node-RED duy nhất tại [localhost:1880](http://localhost:1880). Nếu đã chạy bằng lệnh `node-red`, dừng phiên đó trước khi dùng `npm start`. Lệnh này dùng lại cấu hình, flow và thông tin kết nối trong `~/.node-red`, đồng thời đặt biến môi trường `IOT_USERS_DB` trỏ đến `src/database/users.db` của repo trên từng máy.
+2. Mở editor, nhấn Ctrl+I và chọn **select a file to import**. Máy mới cần import [flows.json](src/node-red/json/flows.json) cho Overview và History, sau đó import [authentication.json](src/node-red/json/authentication.json) cho đăng ký và đăng nhập. Nếu đã có hai tab cảm biến thì chỉ import file thứ hai. Không import lại tab đã có. Cấu hình MQTT và ThingSpeak theo [hướng dẫn](src/Thuan-12-12-2026_report.md).
+3. Nhấn Deploy. Trong Authentication Flow, bấm nút inject nối với `Check Users`. Debug hiển thị một phần tử có `total` bằng 0 trên database mới. Nếu đường dẫn sai, kiểm tra đã chạy bằng `npm start` tại repo.
+
+Mỗi máy có database riêng. Git bỏ qua database, file tạm SQLite và thư mục runtime. Khi chia sẻ flow, export JSON đã gỡ thông tin bí mật vào `src/node-red/json/`.
+
+### Đăng nhập và đăng xuất (nâng cao #9)
+
+- Luôn khởi động bằng `npm start` trong repo. Lệnh `node-red` độc lập bỏ qua [cấu hình xác thực](src/node-red/settings.js). Trên máy mới, import [Dashboard](src/node-red/json/flows.json) và [Authentication Flow](src/node-red/json/authentication.json) vào cùng editor rồi Deploy. Chỉ import phần chưa có để tránh trùng route hoặc trang.
+- Mở [trang đăng nhập](http://localhost:1880/account) hoặc [tạo tài khoản](http://localhost:1880/account/register). Có thể dùng tài khoản SQLite đã tạo bằng flow cũ. Nút **Đăng xuất** nằm ở góc trên bên phải Dashboard.
+- [Giao diện](src/node-red/account.html) gửi POST tới `/api/register` hoặc `/api/login`. Authentication Flow đảm nhiệm kiểm tra dữ liệu, truy vấn SQLite, băm và so sánh mật khẩu bằng scrypt. Catch theo dõi ba node SQLite và trả HTTP 500 khi truy vấn lỗi. Giữ nguyên `msg.req` và `msg.res` qua các node, tránh Debug toàn bộ message vì có mật khẩu.
+- [Máy chủ](src/node-red/auth.js) chỉ cấp cookie HttpOnly, SameSite=Strict sau khi Login Response trả HTTP 200 với `success: true` và ID người dùng hợp lệ. Phiên lưu trong RAM tối đa 2 giờ, được kiểm tra khi tải Dashboard và kết nối Socket.IO. Tải lại trang vẫn giữ phiên. Đăng xuất, hết hạn hoặc khởi động lại sẽ hủy phiên. Dùng nhất quán tên máy `localhost` vì `127.0.0.1` có cookie riêng.
+- Trên máy còn giữ hai widget cũ ở Accounts, các widget này đã ngắt dây. Dùng `/account` để đăng nhập. Chỉ import JSON sẽ không cài phần quản lý phiên.
+- Bản demo chỉ lắng nghe trên máy cục bộ. Editor và API quản trị dùng cấu hình riêng trong `~/.node-red/settings.js`. Không công khai cổng 1880. Muốn triển khai qua mạng cần bảo vệ editor, dùng HTTPS và cập nhật cấu hình cookie, kiểm tra Origin cho HTTPS.
+
+Chạy `npm test` để kiểm tra bằng Node-RED và SQLite tạm, không dùng tài khoản thật. Để chạy thêm kiểm thử trình duyệt trên máy có Google Chrome, cài `npm install --no-save --package-lock=false playwright`, sau đó chạy trong PowerShell:
+
+```powershell
+$env:IOT_CHROME_TEST = '1'
+npm test
+Remove-Item Env:IOT_CHROME_TEST
+```
+
 ## Thành viên
 
 | Thành viên | MSSV | Chức năng phụ trách |
@@ -30,7 +66,7 @@ ID và phân công giữ nguyên theo proposal. Đây là phạm vi dự kiến,
 | 8 | Biểu đồ lịch sử | Node-RED đọc dữ liệu từ cloud và hiển thị biểu đồ. | Thuận |
 | 9 | Thông báo Telegram | Sự kiện cảnh báo → Node-RED → Telegram Bot API → điện thoại. | Thành |
 | 10 | Email cảnh báo | Sự kiện cảnh báo → Node-RED → email, dự kiến dùng Gmail SMTP. | Phước |
-| 11 | Đăng ký, đăng nhập | Dự kiến dùng Supabase Auth để xác thực trước khi truy cập dashboard. | Thành |
+| 11 | Đăng ký, đăng nhập | Node-RED xác thực bằng SQLite, kiểm tra phiên Dashboard và hỗ trợ đăng xuất. | Thành |
 | 12 | Cấu hình Wi-Fi | Dự kiến dùng WiFiManager trên ESP32 để nhập SSID và mật khẩu từ điện thoại khi mới lắp hoặc đổi mạng. | Thành |
 
 ## Sơ đồ luồng dữ liệu và xử lý
@@ -100,17 +136,20 @@ Luồng nút nhấn → ESP32 → buzzer không phụ thuộc Wi-Fi hoặc MQTT.
 
 ```mermaid
 flowchart TD
-  Account["Trang Tài khoản"] --> Choice{"Đăng ký hay đăng nhập?"}
-  Choice -->|"Đăng ký"| Register["Gửi thông tin đăng ký"]
-  Register --> Create["Supabase Auth dự kiến: tạo tài khoản"]
+  Account["Trang /account"] --> Choice{"Đăng ký hay đăng nhập?"}
+  Choice -->|"Đăng ký"| Register["POST /api/register"]
+  Register --> Create["Node-RED băm mật khẩu và lưu tài khoản vào SQLite"]
   Create --> Registered["Hiển thị kết quả đăng ký"]
-  Choice -->|"Đăng nhập"| Login["Gửi thông tin đăng nhập"]
-  Login --> Auth["Supabase Auth dự kiến: xác thực"]
+  Choice -->|"Đăng nhập"| Login["POST /api/login"]
+  Login --> Auth["Node-RED đọc tài khoản từ SQLite và kiểm tra mật khẩu"]
   Auth --> Result{"Xác thực thành công?"}
   Result -->|"Không"| Error["Hiển thị lỗi đăng nhập"]
   Error --> Account
-  Result -->|"Có"| Dashboard["Cho phép truy cập dashboard"]
+  Result -->|"Có"| Session["Tạo phiên trên máy chủ và gửi cookie HttpOnly"]
+  Session --> Dashboard["Kiểm tra phiên HTTP và Socket.IO"]
   Dashboard --> Pages["Tổng quan / Lịch sử dữ liệu / Nhật ký cảnh báo"]
+  Pages -->|"Đăng xuất hoặc hết hạn"| EndSession["Hủy phiên và ngắt Socket.IO"]
+  EndSession --> Account
 ```
 
 ### 5. Cấu hình kết nối Wi-Fi — ID 12

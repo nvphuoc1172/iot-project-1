@@ -3,6 +3,9 @@
 # ==========================================
 # Thư mục phụ thuộc (rất nặng, không nên push)
 node_modules/
+/.node-red-local/
+/src/database/*.db*
+/src/database/*.sqlite*
 jspm_packages/
 
 # Các file log lỗi hệ thống
