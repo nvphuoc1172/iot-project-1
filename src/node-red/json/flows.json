@@ -606,8 +606,8 @@
         "wires": [
             [
                 "f89b4b32ba0d6e06",
-                "d964897b9d152b92",
-                "92ad95e8f8188d3c"
+                "8af88458f344dc4a",
+                "d964897b9d152b92"
             ]
         ]
     },
@@ -620,7 +620,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 500,
@@ -636,7 +637,7 @@
         "width": 0,
         "height": 0,
         "name": "IR State",
-        "label": "Trạng thái lửa",
+        "label": "On  = 1, Off = 0, ",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -645,10 +646,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload",
+        "value": "payload.ir_state",
         "valueType": "msg",
-        "x": 660,
-        "y": 600,
+        "x": 500,
+        "y": 620,
         "wires": []
     },
     {
@@ -656,7 +657,7 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Save Latest Sensors",
-        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\") {\n    latest.mq2 = (typeof msg.payload === \"object\" && msg.payload !== null)\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload) {\n    latest.ir_state = (typeof msg.payload === \"object\")\n        ? msg.payload.ir_state\n        : msg.payload;\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic });\n\nreturn null; // Chỉ lưu tạm, không đẩy tiếp\n",
+        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\nreturn null; // Chỉ lưu tạm, không đẩy tiếp",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -760,7 +761,7 @@
         "id": "bc495e003160b7f2",
         "type": "inject",
         "z": "20a8c1f7841b2922",
-        "name": "Every 20s",
+        "name": "Every 16s",
         "props": [
             {
                 "p": "payload"
@@ -770,7 +771,7 @@
                 "vt": "str"
             }
         ],
-        "repeat": "20",
+        "repeat": "16",
         "crontab": "",
         "once": false,
         "onceDelay": 0.1,
@@ -790,7 +791,7 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Build ThingSpeak Request",
-        "func": "const WRITE_API_KEY = \"DAN_WRITE_API_KEY_CUA_NHOM_VAO_DAY\";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (latest.ir_state !== undefined)         params.push(\"field4=\" + latest.ir_state);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = latest;\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields\" });\nreturn msg;",
+        "func": "const WRITE_API_KEY = \"DAN_WRITE_API_KEY_CUA_NHOM_VAO_DAY\";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nconst irToSend = (latest.ir_peak === 1) ? 1 : latest.ir_state;\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (irToSend !== undefined)                params.push(\"field4=\" + irToSend);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\n// Reset đỉnh IR sau khi đã đưa vào gói gửi ThingSpeak\nif (latest.ir_peak === 1) {\n    latest.ir_peak = 0;\n    flow.set(\"latest_sensors\", latest);\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = { ...latest, ir_sent: irToSend };\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields (IR=\" + (irToSend ?? \"-\") + \")\" });\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1032,26 +1033,6 @@
         "wires": []
     },
     {
-        "id": "92ad95e8f8188d3c",
-        "type": "function",
-        "z": "20a8c1f7841b2922",
-        "name": "Format IR Text",
-        "func": "const raw = (typeof msg.payload === \"object\" && msg.payload !== null)\n    ? msg.payload.ir_state\n    : msg.payload;\n\nconst hasFlame = Number(raw) === 1;\n\nmsg.payload = hasFlame ? \"🔥 Có lửa\" : \"✅ Không có lửa\";\n\nnode.status({\n    fill: hasFlame ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: hasFlame ? \"Có lửa (1)\" : \"Không có lửa (0)\"\n});\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 460,
-        "y": 600,
-        "wires": [
-            [
-                "8af88458f344dc4a"
-            ]
-        ]
-    },
-    {
         "id": "3fa932155e120362",
         "type": "http request",
         "z": "d5ae92a879728f3d",
@@ -1059,7 +1040,7 @@
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
-        "url": "https://api.thingspeak.com/channels/<CHANNEL_ID>/feeds.json?api_key=<READ_API_KEY>&results=30        ",
+        "url": "https://api.thingspeak.com/channels/<CHANNEL_ID>/feeds.json?api_key=<READ_API_KEY>&results=30",
         "tls": "",
         "persist": false,
         "proxy": "",
