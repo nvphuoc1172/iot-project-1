@@ -3,7 +3,7 @@
 **Lê Nhật Thành · 23120357 · Nhóm 12**
 Chức năng ID 11 trong proposal, yêu cầu nâng cao #9.
 
-Nếu máy đã có **Overview Flow** và **History Flow** của Thuận, chỉ cần import thêm [authentication.json](node-red/json/authentication.json) sau khi khởi động. Mọi người có thể thử đăng nhập ngay cả khi chưa có ESP32 hoặc chưa cấu hình ThingSpeak.
+Chỉ cần import [flows.json](node-red/json/flows.json) **một lần**. File đã gồm Overview Flow, History Flow và Authentication Flow. Mọi người có thể thử đăng nhập ngay cả khi chưa có ESP32 hoặc chưa cấu hình ThingSpeak.
 
 ## 1. Khởi động từ thư mục gốc của repo
 
@@ -20,16 +20,19 @@ npm start
 - Giữ terminal mở trong lúc demo. Khi thấy `Started flows`, mở [Node-RED Editor](http://localhost:1880/).
 - **Luôn dùng `npm start`**. Lệnh này tạo bảng tài khoản nếu chưa có, đặt đường dẫn SQLite và nạp phần quản lý phiên. Chạy riêng `node-red` sẽ bỏ qua các bước đó.
 
-## 2. Import đúng phần còn thiếu
+## 2. Import một lần
 
-| Các tab đang có trong editor | File cần import |
-|---|---|
-| Máy mới, chưa có flow của nhóm | [flows.json](node-red/json/flows.json) trước, rồi [authentication.json](node-red/json/authentication.json) |
-| Đã có Overview Flow và History Flow | Chỉ [authentication.json](node-red/json/authentication.json) |
-| Đã có cả ba tab và hai node Register API, Login API | Không cần import lại |
+**Nếu đã có đủ ba tab cùng hai node Register API và Login API**, bỏ qua bước import. Nếu chỉ có một phần flow cũ, tránh import chồng lên bản đang chạy. Để thử bản gộp mà vẫn giữ nguyên các tab cũ, dừng Node-RED rồi chạy trong PowerShell tại thư mục gốc của repo:
+
+```powershell
+$env:IOT_NODE_RED_DIR = Join-Path $PWD '.node-red-local'
+npm start
+```
+
+Thư mục riêng này lưu flow và cấu hình MQTT riêng. Dùng lại cùng biến khi mở terminal mới để tiếp tục với bản gộp. Muốn quay lại editor cũ, dừng Node-RED, chạy `Remove-Item Env:IOT_NODE_RED_DIR` trong cùng terminal rồi `npm start`.
 
 1. Trong editor, nhấn **Ctrl+I → select a file to import**.
-2. Chọn file trong `src/node-red/json/`, nhấn **Import**. Lặp lại nếu cần file thứ hai.
+2. Chọn `src/node-red/json/flows.json` → **Import**. Kiểm tra ba tab của nhóm đều xuất hiện.
 3. Nhấn **Deploy**. Trong tab **Authentication Flow**, kiểm tra có `Register API` và `Login API`.
 4. Bấm nút vuông cạnh node Inject nối vào `Check Users`. Mở Debug, bung phần tử đầu tiên để xem `total`. Database mới có `total: 0`.
 

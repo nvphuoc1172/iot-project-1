@@ -14,7 +14,7 @@ Tài liệu tóm tắt phần cấu hình **Node-RED + ThingSpeak** cho chức n
 
 ## 1. Tổng quan kiến trúc đã triển khai
 
-Dự án trên Node-RED hiện gồm **2 tab chính** sử dụng **Dashboard 2.0** (`@flowfuse/node-red-dashboard`):
+Bản [flows.json](node-red/json/flows.json) gồm ba tab. Phần này mô tả hai tab cảm biến sử dụng **Dashboard 2.0**. Xem [hướng dẫn chạy của Thành](Thanh.md) cho tab Authentication Flow.
 
 1. **`Overview Flow`** *(giám sát thời gian thực + đẩy dữ liệu lên ThingSpeak — ID 1, 3, 5, 7)*:
    `MQTT (fire/dht, fire/mq2, fire/ir)` → `Save Latest Sensors (Flow Context)` → `Every 20s` → `Build ThingSpeak Request` → `Send to ThingSpeak (HTTP GET)` → `ThingSpeak Cloud`

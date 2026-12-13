@@ -8,7 +8,7 @@ Phần phun nước được minh họa bằng relay điều khiển LED theo b�
 
 ## Chạy thử SQLite và Node-RED cho ID 11
 
-Xem [hướng dẫn của Thành](src/Thanh.md) để chọn đúng file import, thử đăng nhập và xử lý lỗi thường gặp.
+Chỉ cần import [flows.json](src/node-red/json/flows.json) một lần để có đủ ba tab. Xem [hướng dẫn của Thành](src/Thanh.md) nếu máy đã có flow cũ hoặc cần thử đăng nhập.
 
 Dùng Node.js 24 như máy đã kiểm thử. Mở terminal tại thư mục chứa `package.json` và chạy
 
@@ -20,14 +20,14 @@ npm start
 Chỉ chạy lại `npm ci` khi mới clone hoặc khi các gói thay đổi. Mỗi lần `npm start`, script [init.js](src/database/init.js) chạy [init.sql](src/database/init.sql) để tạo bảng `users` nếu chưa có. Có thể chạy riêng `npm run db:init`.
 
 1. Dùng một phiên Node-RED duy nhất tại [localhost:1880](http://localhost:1880). Nếu đã chạy bằng lệnh `node-red`, dừng phiên đó trước khi dùng `npm start`. Lệnh này dùng lại cấu hình, flow và thông tin kết nối trong `~/.node-red`, đồng thời đặt biến môi trường `IOT_USERS_DB` trỏ đến `src/database/users.db` của repo trên từng máy.
-2. Mở editor, nhấn Ctrl+I và chọn **select a file to import**. Máy mới cần import [flows.json](src/node-red/json/flows.json) cho Overview và History, sau đó import [authentication.json](src/node-red/json/authentication.json) cho đăng ký và đăng nhập. Nếu đã có hai tab cảm biến thì chỉ import file thứ hai. Không import lại tab đã có. Cấu hình MQTT và ThingSpeak theo [hướng dẫn](src/Thuan-12-12-2026_report.md).
+2. Trong editor trống, nhấn Ctrl+I → **select a file to import** → chọn `src/node-red/json/flows.json` → **Import**. Kiểm tra đủ Overview Flow, History Flow và Authentication Flow. Cấu hình MQTT và ThingSpeak theo [hướng dẫn](src/Thuan-12-12-2026_report.md).
 3. Nhấn Deploy. Trong Authentication Flow, bấm nút inject nối với `Check Users`. Debug hiển thị một phần tử có `total` bằng 0 trên database mới. Nếu đường dẫn sai, kiểm tra đã chạy bằng `npm start` tại repo.
 
 Mỗi máy có database riêng. Git bỏ qua database, file tạm SQLite và thư mục runtime. Khi chia sẻ flow, export JSON đã gỡ thông tin bí mật vào `src/node-red/json/`.
 
 ### Đăng nhập và đăng xuất (nâng cao #9)
 
-- Luôn khởi động bằng `npm start` trong repo. Lệnh `node-red` độc lập bỏ qua [cấu hình xác thực](src/node-red/settings.js). Trên máy mới, import [Dashboard](src/node-red/json/flows.json) và [Authentication Flow](src/node-red/json/authentication.json) vào cùng editor rồi Deploy. Chỉ import phần chưa có để tránh trùng route hoặc trang.
+- Luôn khởi động bằng `npm start` trong repo. Lệnh `node-red` độc lập bỏ qua [cấu hình xác thực](src/node-red/settings.js). Nếu đã có đủ ba tab, không cần import lại.
 - Mở [trang đăng nhập](http://localhost:1880/account) hoặc [tạo tài khoản](http://localhost:1880/account/register). Có thể dùng tài khoản SQLite đã tạo bằng flow cũ. Nút **Đăng xuất** nằm ở góc trên bên phải Dashboard.
 - [Giao diện](src/node-red/account.html) gửi POST tới `/api/register` hoặc `/api/login`. Authentication Flow đảm nhiệm kiểm tra dữ liệu, truy vấn SQLite, băm và so sánh mật khẩu bằng scrypt. Catch theo dõi ba node SQLite và trả HTTP 500 khi truy vấn lỗi. Giữ nguyên `msg.req` và `msg.res` qua các node, tránh Debug toàn bộ message vì có mật khẩu.
 - [Máy chủ](src/node-red/auth.js) chỉ cấp cookie HttpOnly, SameSite=Strict sau khi Login Response trả HTTP 200 với `success: true` và ID người dùng hợp lệ. Phiên lưu trong RAM tối đa 2 giờ, được kiểm tra khi tải Dashboard và kết nối Socket.IO. Tải lại trang vẫn giữ phiên. Đăng xuất, hết hạn hoặc khởi động lại sẽ hủy phiên. Dùng nhất quán tên máy `localhost` vì `127.0.0.1` có cookie riêng.

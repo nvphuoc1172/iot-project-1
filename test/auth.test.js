@@ -8,12 +8,17 @@ const { io } = require('socket.io-client');
 const sqlite3 = require('sqlite3');
 const { promisify } = require('node:util');
 
-test('Dashboard and authentication exports have unique IDs and complete wiring', () => {
-    const nodes = [...require('../src/node-red/json/flows.json'), ...require('../src/node-red/json/authentication.json')];
+test('One export contains the three project tabs with unique IDs and complete wiring', () => {
+    const nodes = require('../src/node-red/json/flows.json');
+    assert.deepEqual(nodes.filter(n => n.type === 'tab').map(n => n.label).sort(),
+        ['Authentication Flow', 'History Flow', 'Overview Flow']);
+    assert.deepEqual(nodes.filter(n => n.type === 'http in').map(n => n.url).sort(),
+        ['/api/login', '/api/register']);
     const ids = new Set(nodes.map(node => node.id));
     assert.equal(ids.size, nodes.length);
     for (const node of nodes) {
-        const links = [...(node.wires || []).flat(), ...(node.scope || []), node.z, node.mydb];
+        const links = [...(node.wires || []).flat(), ...(node.scope || []), node.z, node.mydb,
+            node.ui, node.group, node.page, node.theme, node.tls, node.type === 'mqtt in' && node.broker];
         for (const target of links.filter(Boolean)) assert.ok(ids.has(target), node.id + ' -> ' + target);
     }
 });
@@ -27,9 +32,12 @@ test('Node-RED login, HTTP and Socket.IO isolation and logout', { timeout: 60000
     const db = new sqlite3.Database(file);
     await promisify(db.exec.bind(db))(fs.readFileSync(path.join(root, 'src/database/init.sql'), 'utf8'));
     await promisify(db.close.bind(db))();
-    const flow = require('../src/node-red/json/flows.json').filter(n =>
-        ['tab','ui-base','ui-theme','ui-page','ui-group','ui-text'].includes(n.type));
-    flow.push(...require('../src/node-red/json/authentication.json'));
+    // Load the entire export, keeping external network traffic off during tests.
+    const flow = structuredClone(require('../src/node-red/json/flows.json'));
+    for (const node of flow) {
+        if (node.type === 'mqtt-broker') node.autoConnect = false;
+        if (node.type === 'inject') { node.once = false; node.repeat = ''; }
+    }
     fs.writeFileSync(path.join(dir, 'flows.json'), JSON.stringify(flow));
     const settings = path.join(root, 'src/node-red/settings.js');
     const child = spawn(process.execPath, [require.resolve('node-red/red.js'), '--port', '0', '--settings', settings],
