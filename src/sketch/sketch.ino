@@ -29,6 +29,16 @@ const char* MQTT_CLIENT_ID = "esp32-dht-nhom12";
 
 const char* MQTT_TOPIC     = "fire/dht";
 const char* MQTT_TOPIC_IR = "fire/ir";
+const char* MQTT_TOPIC_RGB_CMD = "fire/rgb/cmd";
+
+int rgbR = 0, rgbG = 0, rgbB = 0;
+const int PIN_RED   = 25;
+const int PIN_GREEN = 26;
+const int PIN_BLUE  = 27;
+
+const int PWM_FREQ = 5000;  // 5 kHz chống nhấp nháy
+const int PWM_RES  = 8;     // Độ phân giải 8-bit (0 - 255)
+
 
 // Thay dòng bên trong bằng toàn bộ nội dung file emqxsl-ca.crt,
 // gồm cả -----BEGIN CERTIFICATE----- và -----END CERTIFICATE-----.
@@ -69,6 +79,46 @@ unsigned long lastRead = 0;
 unsigned long lastConnect = 0;
 bool wifiWasConnected = false;
 
+int extractJsonInt(const String& json, const char* key) {
+  String pattern = String("\"") + key + "\":";
+  int idx = json.indexOf(pattern);
+  if (idx < 0) return 0;
+  return constrain(json.substring(idx + pattern.length()).toInt(), 0, 255);
+}
+
+void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
+  // LED Âm chung (Common Cathode): 0 = tắt, 255 = sáng nhất
+  // (Nếu LED của bạn là Dương chung thì đổi thành 255 - red, 255 - green, 255 - blue)
+  #if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcWrite(PIN_RED, red);
+    ledcWrite(PIN_GREEN, green);
+    ledcWrite(PIN_BLUE, blue);
+  #else
+    ledcWrite(0, red);
+    ledcWrite(1, green);
+    ledcWrite(2, blue);
+  #endif
+}
+
+void onMqttMessage(char* topic, byte* payload, unsigned int length) {
+  String message;
+  message.reserve(length);
+  for (unsigned int i = 0; i < length; i++) {
+    message += (char)payload[i];
+  }
+
+  Serial.printf("[MQTT IN] %s -> %s\n", topic, message.c_str());
+
+  if (String(topic) == MQTT_TOPIC_RGB_CMD) {
+    rgbR = extractJsonInt(message, "r");
+    rgbG = extractJsonInt(message, "g");
+    rgbB = extractJsonInt(message, "b");
+    Serial.printf("[RGB] Da nhan mau: R=%d, G=%d, B=%d\n", rgbR, rgbG, rgbB);
+    // Mũi tên 4 sẽ gọi hàm setRgbColor(rgbR, rgbG, rgbB) ngay tại đây
+    setRgbColor(rgbR, rgbG, rgbB);
+  }
+}
+
 void setup() {
   Serial.begin(115200);
   dht.begin();
@@ -79,6 +129,8 @@ void setup() {
 
   tls.setCACert(ROOT_CA);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
+
+  mqtt.setCallback(onMqttMessage);
 
   WiFi.mode(WIFI_STA);
   
@@ -95,6 +147,20 @@ void setup() {
     Serial.println("Dung dien thoai ket noi FireAlarm-Setup.");
     Serial.println("Mo http://192.168.4.1 de chon Wi-Fi.");
   }
+
+    #if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcAttach(PIN_RED, PWM_FREQ, PWM_RES);
+    ledcAttach(PIN_GREEN, PWM_FREQ, PWM_RES);
+    ledcAttach(PIN_BLUE, PWM_FREQ, PWM_RES);
+  #else
+    ledcSetup(0, PWM_FREQ, PWM_RES);
+    ledcAttachPin(PIN_RED, 0);
+    ledcSetup(1, PWM_FREQ, PWM_RES);
+    ledcAttachPin(PIN_GREEN, 1);
+    ledcSetup(2, PWM_FREQ, PWM_RES);
+    ledcAttachPin(PIN_BLUE, 2);
+  #endif
+  setRgbColor(0, 0, 0);  // Tắt LED mặc định khi khởi động
 }
 
 void readIrSensor(unsigned long now) {
@@ -164,8 +230,9 @@ void loop() {
       Serial.println("Wi-Fi OK. Dang cho dong bo gio de ket noi TLS...");
     } else if (mqtt.connect(MQTT_CLIENT_ID, MQTT_USER, MQTT_PASSWORD)) {
       Serial.println("Da ket noi EMQX.");
-      // Publish trạng thái cảm biến 
-      publishIrState(irState);  // Đồng bộ trạng thái IR ngay khi lên mạng
+      publishIrState(irState);
+      mqtt.subscribe(MQTT_TOPIC_RGB_CMD);
+      Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RGB_CMD);
     } else {
       Serial.printf("Loi ket noi MQTT: %d\n", mqtt.state());
     }
