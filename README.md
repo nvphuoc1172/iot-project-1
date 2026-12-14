@@ -6,6 +6,10 @@ Mô hình phục vụ học tập, sử dụng ESP32 để thu thập dữ liệ
 
 Phần phun nước được minh họa bằng relay điều khiển LED theo bảng chức năng trong proposal.
 
+## Thông báo Telegram cho ID 9
+
+Xem [cách cấu hình Telegram và thử cảnh báo](src/Thanh_14_12.md) trước khi chạy Node-RED. Nhánh Telegram trong Overview Flow dùng hai biến riêng trên từng máy, `TELEGRAM_URL` và `TELEGRAM_CHAT_ID`.
+
 ## Chạy thử SQLite và Node-RED cho ID 11
 
 Chỉ cần import [flows.json](src/node-red/json/flows.json) một lần để có đủ ba tab. Xem [hướng dẫn của Thành](src/Thanh.md) nếu máy đã có flow cũ hoặc cần thử đăng nhập.

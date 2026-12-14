@@ -1,13 +1,5 @@
 [
     {
-        "id": "4ae9ae8978b75446",
-        "type": "tab",
-        "label": "Flow 1",
-        "disabled": true,
-        "info": "",
-        "env": []
-    },
-    {
         "id": "20a8c1f7841b2922",
         "type": "tab",
         "label": "Overview Flow",
@@ -455,7 +447,8 @@
                 "5b2a5cae8c2aa330",
                 "6efd88e5a9264625",
                 "62ba1d8aa226dbd7",
-                "d964897b9d152b92"
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
             ]
         ]
     },
@@ -543,7 +536,8 @@
             [
                 "9d9d3d7849eb0858",
                 "723b5185bd4d85b5",
-                "d964897b9d152b92"
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
             ]
         ]
     },
@@ -607,7 +601,8 @@
             [
                 "f89b4b32ba0d6e06",
                 "8af88458f344dc4a",
-                "d964897b9d152b92"
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
             ]
         ]
     },
@@ -689,7 +684,7 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "fire/dht",
-        "payload": "{\"temperature_c\":22.5,\"humidity_pct\":25}",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":60}",
         "payloadType": "json",
         "x": 690,
         "y": 220,
@@ -718,7 +713,7 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "fire/ir",
-        "payload": "{\"ir_state\": 1}",
+        "payload": "{\"ir_state\": 0}",
         "payloadType": "json",
         "x": 690,
         "y": 340,
@@ -1031,6 +1026,183 @@
         "x": 800,
         "y": 960,
         "wires": []
+    },
+    {
+        "id": "1911a5c6beea2b56",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram Alert",
+        "func": "// Dán vào On Message của Function \"Telegram Alert\".\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst topic = msg.topic;\nif (![\"fire/dht\", \"fire/mq2\", \"fire/ir\"].includes(topic) || msg.retain === true) return null;\nif (!chatId || !env.get(\"TELEGRAM_URL\")) {\n    node.status({fill: \"red\", shape: \"ring\", text: !chatId ? \"Thiếu TELEGRAM_CHAT_ID\" : \"Thiếu TELEGRAM_URL\"});\n    return null;\n}\n\nlet data = msg.payload;\nif (Buffer.isBuffer(data)) data = data.toString();\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch { return null; }\n}\nfunction numeric(value) {\n    if (typeof value === \"string\" && value.trim()) value = Number(value);\n    return Number.isFinite(value) ? value : NaN;\n}\n\n// Ngưỡng thử nghiệm. Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.\nconst active = context.get(\"alertsV2\") || {};\nconst started = [], cleared = [];\nfunction update(key, trigger, reset, label, recovery) {\n    if (trigger && !active[key]) started.push(key);\n    if (trigger || (active[key] && !reset)) {\n        active[key] = label;\n    } else if (active[key]) {\n        delete active[key];\n        cleared.push(recovery);\n    }\n}\n\nif (topic === \"fire/mq2\") {\n    const value = numeric(data?.mq2 ?? data?.value ?? data);\n    if (!(value >= 0)) return null;\n    update(\"smoke\", value >= 600, value <= 550,\n        \"💨 Có dấu hiệu khói hoặc khí gas\", \"Tín hiệu khói hoặc khí gas đã giảm dưới mức cảnh báo.\");\n}\nif (topic === \"fire/ir\") {\n    const value = numeric(data?.ir_state ?? data);\n    if (value !== 0 && value !== 1) return null;\n    update(\"flame\", value === 1, value === 0,\n        \"🔥 Phát hiện dấu hiệu ngọn lửa\", \"Cảm biến không còn ghi nhận dấu hiệu ngọn lửa.\");\n}\nif (topic === \"fire/dht\") {\n    const t = numeric(data?.temperature_c ?? data);\n    const h = numeric(data?.humidity_pct);\n    if (Number.isFinite(t)) {\n        update(\"heat\", t >= 45, t <= 42,\n            \"🌡️ Nhiệt độ cao: \" + t + \"°C\", \"Nhiệt độ đã giảm còn \" + t + \"°C.\");\n    }\n    if (h >= 0 && h <= 100) {\n        update(\"wet\", h >= 80, h <= 75,\n            \"💧 Độ ẩm cao: \" + h + \"%\", \"Độ ẩm đã giảm còn \" + h + \"%.\");\n        update(\"dry\", h <= 30, h >= 35,\n            \"☀️ Độ ẩm thấp: \" + h + \"%\", \"Độ ẩm đã tăng lên \" + h + \"%.\");\n    }\n}\ncontext.set(\"alertsV2\", active);\nif (!started.length && !cleared.length) return null;\n\n// Ưu tiên tín hiệu lửa và khói trên màn hình khóa. Gộp các thay đổi cùng một mẫu.\nconst keys = [\"flame\", \"smoke\", \"heat\", \"wet\", \"dry\"].filter(key => active[key]);\nconst lines = keys.map(key => active[key]);\nnode.status(keys.length\n    ? {fill: \"red\", shape: \"dot\", text: lines.join(\" · \")}\n    : {fill: \"green\", shape: \"dot\", text: \"Đã hết cảnh báo\"});\nif (!keys.length) lines.push(\"✅ Đã hết các cảnh báo đang ghi nhận\");\nlines.push(...cleared);\nlines.push(new Date().toLocaleString(\"vi-VN\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\nreturn {payload: {chat_id: String(chatId), text: lines.join(\"\\n\")}};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 360,
+        "wires": [
+            [
+                "4c1d4df5b38a639b"
+            ]
+        ]
+    },
+    {
+        "id": "4c1d4df5b38a639b",
+        "type": "http request",
+        "z": "20a8c1f7841b2922",
+        "name": "Send Telegram",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "${TELEGRAM_URL}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1540,
+        "y": 360,
+        "wires": [
+            [
+                "850a61f8d9e366ba"
+            ]
+        ]
+    },
+    {
+        "id": "850a61f8d9e366ba",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram HTTP status",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "statusCode",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 360,
+        "wires": [],
+        "targetType": "msg"
+    },
+    {
+        "id": "a0649a06d56f0f60",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 alert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "620",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 100,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "767150022b8a48a9",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "300",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 160,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "a0e44e152108e660",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG High temperature",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":77,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 220,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "32f2990dfaa1b654",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Low humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":20}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 280,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
     },
     {
         "id": "3fa932155e120362",
@@ -1918,6 +2090,122 @@
         "wires": [
             [
                 "252beb3cca8aeab3"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85d",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG High humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":87}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 340,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85e",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG DHT reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 400,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85f",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Flame alert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\":1}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 460,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f860",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Flame reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\":0}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 520,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
             ]
         ]
     }
