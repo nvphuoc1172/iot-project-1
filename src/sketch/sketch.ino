@@ -31,6 +31,12 @@ const char* MQTT_TOPIC     = "fire/dht";
 const char* MQTT_TOPIC_IR = "fire/ir";
 const char* MQTT_TOPIC_RGB_CMD = "fire/rgb/cmd";
 
+// Giá trị cảm biến mới nhất & lệnh màu gần nhất từ Node-RED
+float lastTempC = NAN;
+float lastHumPct = NAN;
+bool hasMqttRgbCmd = false;
+int mqttRgbR = 0, mqttRgbG = 0, mqttRgbB = 0;
+
 int rgbR = 0, rgbG = 0, rgbB = 0;
 const int PIN_RED   = 25;
 const int PIN_GREEN = 26;
@@ -100,6 +106,29 @@ void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
   #endif
 }
 
+void applyLocalRiskLed() {
+  // Ưu tiên tuyệt đối: IR phát hiện lửa -> ép sang Đỏ NGAY LẬP TỨC (không chờ MQTT)
+  if (irState == 1) {
+    setRgbColor(255, 0, 0);
+    return;
+  }
+
+  // Nếu có MQTT và đã nhận lệnh từ Node-RED -> chạy đúng màu Node-RED gửi xuống
+  if (mqtt.connected() && hasMqttRgbCmd) {
+    setRgbColor(mqttRgbR, mqttRgbG, mqttRgbB);
+    return;
+  }
+
+  // Dự phòng cục bộ khi mất Wi-Fi / MQTT
+  bool isWarning = (!isnan(lastTempC) && lastTempC >= 35.0) ||
+                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= 32.0 && lastHumPct >= 50.0);
+  if (isWarning) {
+    setRgbColor(255, 200, 0);  // Vàng: Chú ý
+  } else {
+    setRgbColor(0, 255, 0);    // Xanh lá: An toàn
+  }
+}
+
 void onMqttMessage(char* topic, byte* payload, unsigned int length) {
   String message;
   message.reserve(length);
@@ -113,9 +142,12 @@ void onMqttMessage(char* topic, byte* payload, unsigned int length) {
     rgbR = extractJsonInt(message, "r");
     rgbG = extractJsonInt(message, "g");
     rgbB = extractJsonInt(message, "b");
+    mqttRgbR = rgbR;
+    mqttRgbG = rgbG;
+    mqttRgbB = rgbB;
+    hasMqttRgbCmd = true;
     Serial.printf("[RGB] Da nhan mau: R=%d, G=%d, B=%d\n", rgbR, rgbG, rgbB);
-    // Mũi tên 4 sẽ gọi hàm setRgbColor(rgbR, rgbG, rgbB) ngay tại đây
-    setRgbColor(rgbR, rgbG, rgbB);
+    applyLocalRiskLed();
   }
 }
 
@@ -160,7 +192,7 @@ void setup() {
     ledcSetup(2, PWM_FREQ, PWM_RES);
     ledcAttachPin(PIN_BLUE, 2);
   #endif
-  setRgbColor(0, 0, 0);  // Tắt LED mặc định khi khởi động
+    applyLocalRiskLed();
 }
 
 void readIrSensor(unsigned long now) {
@@ -246,6 +278,8 @@ void loop() {
 
   if (irStateChanged) {
     irStateChanged = false;
+
+    applyLocalRiskLed();
     publishIrState(irState);
   }
 
@@ -258,7 +292,11 @@ void loop() {
   if (isnan(temperature) || isnan(humidity)) {
     Serial.println("Loi doc DHT. Kiem tra loai cam bien va day DATA.");
     return;
+
   }
+  lastTempC = temperature;
+  lastHumPct = humidity;
+  applyLocalRiskLed();
 
   char payload[80];
   snprintf(payload, sizeof(payload),
