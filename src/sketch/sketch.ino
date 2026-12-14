@@ -93,6 +93,11 @@ int extractJsonInt(const String& json, const char* key) {
 }
 
 void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
+  // Nén Gamma 2.0 giúp màu pha trung gian đậm và ít bị bạc trắng trên LED RGB
+  red   = (uint16_t)red   * red   / 255;
+  green = (uint16_t)green * green / 255;
+  blue  = (uint16_t)blue  * blue  / 255;
+
   // LED Âm chung (Common Cathode): 0 = tắt, 255 = sáng nhất
   // (Nếu LED của bạn là Dương chung thì đổi thành 255 - red, 255 - green, 255 - blue)
   #if ESP_ARDUINO_VERSION_MAJOR >= 3
