@@ -6,6 +6,7 @@ node_modules/
 /.node-red-local/
 /src/database/*.db*
 /src/database/*.sqlite*
+/src/database/settings.json
 jspm_packages/
 
 # Các file log lỗi hệ thống
