@@ -8,6 +8,9 @@
 #define DHT_PIN  32
 #define DHT_TYPE DHT22
 #define IR_PIN 35  // Cảm biến lửa LM393 chân D0 (Active LOW)
+#define BUTTON_PIN 13  // Nút nhấn cục bộ (Pull-down: nhấn = HIGH; đổi từ G25 vì G25-27 đã dùng cho LED RGB)
+#define BUZZER_PIN 14  // Còi Active Buzzer (đổi từ G26 vì G25-27 đã dùng cho LED RGB)
+#define RELAY_PIN  33  // Module Relay 5V minh họa phun nước (Active HIGH: HIGH = bật, LOW = tắt)
 
 // Khai báo cho LM393 
 const unsigned long IR_DEBOUNCE_MS = 200;
@@ -16,6 +19,25 @@ int irLastRaw = HIGH;              // Mức đọc thô lần trước
 int irState = 0;                   // Trạng thái đã lọc: 1 = có lửa, 0 = bình thường
 unsigned long irLastChangeMs = 0;  // Mốc thời gian tín hiệu bắt đầu đổi
 bool irStateChanged = false;       // Cờ báo trạng thái vừa thay đổi (dùng cho Mũi tên 2)
+
+// Khai báo cho nút nhấn cục bộ, ngưỡng cảm biến & còi (Chức năng 4)
+const unsigned long BUTTON_DEBOUNCE_MS = 50;
+const float TEMP_THRESHOLD_C = 45.0;  // Ngưỡng nhiệt độ cảnh báo cục bộ (°C), có thể chỉnh khi test
+const int BUZZER_ON  = HIGH;          // Active Buzzer: HIGH = kêu, LOW = tắt (đảo nếu module kích mức thấp)
+const int BUZZER_OFF = LOW;
+
+int btnLastRaw = LOW;                 // Mức đọc thô lần trước của nút nhấn
+int btnStableState = LOW;             // Trạng thái ổn định sau chống dội (LOW = nhả, HIGH = nhấn)
+unsigned long btnLastChangeMs = 0;    // Mốc thời gian tín hiệu nút bắt đầu đổi
+bool buttonPressed = false;           // Cờ báo sự kiện vừa nhấn nút (cạnh lên LOW -> HIGH)
+bool lastSensorAlarm = false;         // Trạng thái quá ngưỡng gần nhất để bắt sự kiện chuyển đổi
+bool buzzerState = false;             // Trạng thái hiện tại của còi: true = bật, false = tắt
+
+// Khai báo cho Relay minh họa phun nước (Chức năng 2)
+const int RELAY_ON  = HIGH;           // Relay Active HIGH
+const int RELAY_OFF = LOW;
+bool relayState = false;              // Trạng thái thực tế của Relay: true = đang bật, false = tắt
+bool relayStateChanged = false;       // Cờ báo cần publish phản hồi trạng thái Relay lên MQTT
 // Mạng tạm do ESP32 phát để người dùng cấu hình Wi-Fi.
 const char* SETUP_AP_NAME     = "FireAlarm-Setup";
 const char* SETUP_AP_PASSWORD = "12345678";  // Có thể đổi, tối thiểu 8 ký tự.
@@ -30,6 +52,8 @@ const char* MQTT_CLIENT_ID = "esp32-dht-nhom12";
 const char* MQTT_TOPIC     = "fire/dht";
 const char* MQTT_TOPIC_IR = "fire/ir";
 const char* MQTT_TOPIC_RGB_CMD = "fire/rgb/cmd";
+const char* MQTT_TOPIC_RELAY_CMD   = "fire/relay/cmd";
+const char* MQTT_TOPIC_RELAY_STATE = "fire/relay/state";
 
 // Giá trị cảm biến mới nhất & lệnh màu gần nhất từ Node-RED
 float lastTempC = NAN;
@@ -134,6 +158,32 @@ void applyLocalRiskLed() {
   }
 }
 
+void setRelayState(bool state) {
+  relayState = state;
+  digitalWrite(RELAY_PIN, relayState ? RELAY_ON : RELAY_OFF);
+  relayStateChanged = true;
+  Serial.printf("[RELAY] Da %s relay (G%d = %s)\n",
+                relayState ? "BAT" : "TAT",
+                RELAY_PIN,
+                (relayState ? RELAY_ON : RELAY_OFF) == HIGH ? "HIGH" : "LOW");
+}
+
+void publishRelayState(bool state) {
+  char payload[40];
+  snprintf(payload, sizeof(payload), "{\"fire_spray_state\":%d}", state ? 1 : 0);
+
+  Serial.print("[RELAY] Feedback payload: ");
+  Serial.println(payload);
+
+  if (!mqtt.connected()) {
+    Serial.println("[RELAY] Chua gui phan hoi duoc vi MQTT chua ket noi.");
+  } else if (mqtt.publish(MQTT_TOPIC_RELAY_STATE, payload, true)) {
+    Serial.printf("[RELAY] Da gui trang thai len %s\n", MQTT_TOPIC_RELAY_STATE);
+  } else {
+    Serial.println("[RELAY] Gui phan hoi MQTT that bai.");
+  }
+}
+
 void onMqttMessage(char* topic, byte* payload, unsigned int length) {
   String message;
   message.reserve(length);
@@ -153,6 +203,17 @@ void onMqttMessage(char* topic, byte* payload, unsigned int length) {
     hasMqttRgbCmd = true;
     Serial.printf("[RGB] Da nhan mau: R=%d, G=%d, B=%d\n", rgbR, rgbG, rgbB);
     applyLocalRiskLed();
+  } else if (String(topic) == MQTT_TOPIC_RELAY_CMD) {
+    bool newState = false;
+    if (message.indexOf("\"state\"") >= 0) {
+      newState = (extractJsonInt(message, "state") == 1) || (message.indexOf("true") >= 0);
+    } else {
+      String trimmed = message;
+      trimmed.trim();
+      trimmed.toUpperCase();
+      newState = (trimmed == "1" || trimmed == "ON" || trimmed == "TRUE");
+    }
+    setRelayState(newState);
   }
 }
 
@@ -163,6 +224,16 @@ void setup() {
   pinMode(IR_PIN, INPUT);
   irLastRaw = digitalRead(IR_PIN);
   irState = (irLastRaw == LOW) ? 1 : 0;
+
+  pinMode(BUTTON_PIN, INPUT_PULLDOWN);
+  btnLastRaw = digitalRead(BUTTON_PIN);
+  btnStableState = btnLastRaw;
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, BUZZER_OFF);
+
+  pinMode(RELAY_PIN, OUTPUT);
+  digitalWrite(RELAY_PIN, RELAY_OFF);
 
   tls.setCACert(ROOT_CA);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
@@ -239,6 +310,59 @@ void publishIrState(int state) {
   }
 }
 
+void readButton(unsigned long now) {
+  int raw = digitalRead(BUTTON_PIN);
+
+  if (raw != btnLastRaw) {
+    btnLastChangeMs = now;
+    btnLastRaw = raw;
+  }
+
+  if (now - btnLastChangeMs >= BUTTON_DEBOUNCE_MS && raw != btnStableState) {
+    btnStableState = raw;
+    if (btnStableState == HIGH) {
+      buttonPressed = true;
+      Serial.printf("[BTN] Da nhan nut! (G%d: LOW -> HIGH)\n", BUTTON_PIN);
+    }
+  }
+}
+
+bool isSensorOverThreshold() {
+  bool irAlarm = (irState == 1);
+  bool tempAlarm = (!isnan(lastTempC) && lastTempC >= TEMP_THRESHOLD_C);
+  return irAlarm || tempAlarm;
+}
+
+void updateBuzzer() {
+  bool sensorAlarm = isSensorOverThreshold();
+  bool changed = false;
+
+  // 1. Tự động theo cảm biến (bắt cạnh chuyển đổi để không ghi đè nút toggle)
+  if (sensorAlarm && !lastSensorAlarm) {
+    buzzerState = true;
+    changed = true;
+    Serial.println("[BUZZER] Cam bien QUA NGUONG -> TU DONG BAT");
+  } else if (!sensorAlarm && lastSensorAlarm) {
+    buzzerState = false;
+    changed = true;
+    Serial.println("[BUZZER] Cam bien AN TOAN tro lai -> TU DONG TAT");
+  }
+  lastSensorAlarm = sensorAlarm;
+
+  // 2. Nút nhấn toggle (bật/tắt bất kể đang quá ngưỡng hay bình thường)
+  if (buttonPressed) {
+    buttonPressed = false;
+    buzzerState = !buzzerState;
+    changed = true;
+    Serial.printf("[BUZZER] Nut nhan toggle -> %s\n", buzzerState ? "BAT" : "TAT");
+  }
+
+  // 3. Xuất tín hiệu ra chân Buzzer
+  if (changed) {
+    digitalWrite(BUZZER_PIN, buzzerState ? BUZZER_ON : BUZZER_OFF);
+  }
+}
+
 void loop() {
   // Phục vụ trang cấu hình cả khi chưa đến lúc đọc DHT.
   wm.process();
@@ -268,8 +392,11 @@ void loop() {
     } else if (mqtt.connect(MQTT_CLIENT_ID, MQTT_USER, MQTT_PASSWORD)) {
       Serial.println("Da ket noi EMQX.");
       publishIrState(irState);
+      publishRelayState(relayState);
       mqtt.subscribe(MQTT_TOPIC_RGB_CMD);
       Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RGB_CMD);
+      mqtt.subscribe(MQTT_TOPIC_RELAY_CMD);
+      Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RELAY_CMD);
     } else {
       Serial.printf("Loi ket noi MQTT: %d\n", mqtt.state());
     }
@@ -280,12 +407,19 @@ void loop() {
   }
 
   readIrSensor(now);
+  readButton(now);
+  updateBuzzer();
 
   if (irStateChanged) {
     irStateChanged = false;
 
     applyLocalRiskLed();
     publishIrState(irState);
+  }
+
+  if (relayStateChanged) {
+    relayStateChanged = false;
+    publishRelayState(relayState);
   }
 
   if (now - lastRead < SEND_INTERVAL_MS) return;

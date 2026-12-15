@@ -2342,5 +2342,111 @@
                 "1911a5c6beea2b56"
             ]
         ]
+    },
+    {
+        "id": "0843b847cc5df691",
+        "type": "ui-group",
+        "name": "Fire Spray (Relay)",
+        "page": "208ec784ccd4caf3",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "663f7c075488a5c5",
+        "type": "ui-switch",
+        "z": "20a8c1f7841b2922",
+        "name": "Bật / Tắt Phun nước (Relay)",
+        "label": "Bật / Tắt Phun nước (Relay)",
+        "group": "0843b847cc5df691",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "relay_cmd",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "x": 240,
+        "y": 1160,
+        "wires": [
+            [
+                "c5140cc6c32dfade"
+            ]
+        ]
+    },
+    {
+        "id": "c5140cc6c32dfade",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build Relay Command",
+        "func": "// Chuẩn hóa giá trị từ ui-switch (nhận được cả 1/0, true/false, \"1\"/\"ON\")\nconst raw = msg.payload;\nconst isOn = (\n    raw === true ||\n    raw === 1 ||\n    raw === \"1\" ||\n    String(raw).toUpperCase() === \"ON\"\n);\nconst state = isOn ? 1 : 0;\n\n// Lưu lệnh gần nhất vào Flow Context để tiện theo dõi\nflow.set(\"relay_cmd_state\", state);\n\n// Đóng gói topic và payload JSON chuẩn để gửi lên MQTT ở Mũi tên 2\nmsg.topic = \"fire/relay/cmd\";\nmsg.payload = {\n    state: state\n};\n\n// Hiển thị trạng thái trực tiếp dưới chân node trong Editor\nnode.status({\n    fill: state === 1 ? \"green\" : \"grey\",\n    shape: \"dot\",\n    text: state === 1 ? \"CMD: ON (1)\" : \"CMD: OFF (0)\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1160,
+        "wires": [
+            [
+                "3bb08618fb6ced9c",
+                "05ee4172c0c33975"
+            ]
+        ]
+    },
+    {
+        "id": "05ee4172c0c33975",
+        "type": "mqtt out",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/relay/cmd",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8178d6abc3991517",
+        "x": 820,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "3bb08618fb6ced9c",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 1240,
+        "wires": []
     }
 ]
