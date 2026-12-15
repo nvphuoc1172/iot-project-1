@@ -8,17 +8,18 @@ const { io } = require('socket.io-client');
 const sqlite3 = require('sqlite3');
 const { promisify } = require('node:util');
 
-test('One export contains the three project tabs with unique IDs and complete wiring', () => {
+test('One export contains the four project tabs with unique IDs and complete wiring', () => {
     const nodes = require('../src/node-red/json/flows.json');
     assert.deepEqual(nodes.filter(n => n.type === 'tab').map(n => n.label).sort(),
-        ['Authentication Flow', 'History Flow', 'Overview Flow']);
+        ['Authentication Flow', 'History Flow', 'Overview Flow', 'Settings Flow']);
     assert.deepEqual(nodes.filter(n => n.type === 'http in').map(n => n.url).sort(),
         ['/api/login', '/api/register']);
     const ids = new Set(nodes.map(node => node.id));
     assert.equal(ids.size, nodes.length);
     for (const node of nodes) {
         const links = [...(node.wires || []).flat(), ...(node.scope || []), node.z, node.mydb,
-            node.ui, node.group, node.page, node.theme, node.tls, node.type === 'mqtt in' && node.broker];
+            node.ui, node.group, node.page, node.theme, typeof node.tls === 'string' && node.tls,
+            node.type === 'mqtt in' && node.broker];
         for (const target of links.filter(Boolean)) assert.ok(ids.has(target), node.id + ' -> ' + target);
     }
 });
@@ -65,7 +66,7 @@ test('Node-RED login, HTTP and Socket.IO isolation and logout', { timeout: 60000
         headers: { cookie, origin: from }, body: form && new URLSearchParams(form)
     });
     const account = { email: 'demo@example.test', password: 'demo-test-123', confirmPassword: 'demo-test-123' };
-    for (const page of ['overview','history','accounts','alerts']) {
+    for (const page of ['overview','history','accounts','alerts','settings']) {
         const res = await request('/dashboard/' + page);
         assert.equal(res.headers.get('location'), '/account', log);
     }

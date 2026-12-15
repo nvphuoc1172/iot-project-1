@@ -24,6 +24,14 @@
         "env": []
     },
     {
+        "id": "4ae9ae8978b75446",
+        "type": "tab",
+        "label": "Settings Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "86b0d1d35f26d2ba",
         "type": "ui-base",
         "name": "My Dashboard",
@@ -61,37 +69,6 @@
             "groupBorderRadius": "4px",
             "widgetGap": "12px"
         }
-    },
-    {
-        "id": "cee1e6a60b75f6a9",
-        "type": "mqtt-broker",
-        "name": "",
-        "broker": "broker.hivemq.com",
-        "port": 1883,
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": 4,
-        "keepalive": 60,
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
     },
     {
         "id": "15cb48524a684942",
@@ -428,6 +405,59 @@
         "tab": ""
     },
     {
+        "id": "15087c4fcf7789f9",
+        "type": "ui-page",
+        "name": "Settings ",
+        "ui": "86b0d1d35f26d2ba",
+        "path": "/settings",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "a4fb974894e11f96",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ad40b6d4e3b1ca4d",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "15087c4fcf7789f9",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "d5cfef4343789b22",
         "type": "mqtt in",
         "z": "20a8c1f7841b2922",
@@ -600,8 +630,8 @@
         "wires": [
             [
                 "f89b4b32ba0d6e06",
-                "8af88458f344dc4a",
                 "d964897b9d152b92",
+                "92ad95e8f8188d3c",
                 "1911a5c6beea2b56"
             ]
         ]
@@ -610,7 +640,7 @@
         "id": "f89b4b32ba0d6e06",
         "type": "debug",
         "z": "20a8c1f7841b2922",
-        "name": "debug 1",
+        "name": "IR Debug",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -619,7 +649,7 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 500,
+        "x": 440,
         "y": 540,
         "wires": []
     },
@@ -632,7 +662,7 @@
         "width": 0,
         "height": 0,
         "name": "IR State",
-        "label": "On  = 1, Off = 0, ",
+        "label": "Trạng thái lửa",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -641,10 +671,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload.ir_state",
+        "value": "payload",
         "valueType": "msg",
-        "x": 500,
-        "y": 620,
+        "x": 660,
+        "y": 600,
         "wires": []
     },
     {
@@ -652,7 +682,7 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Save Latest Sensors",
-        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\nreturn null; // Chỉ lưu tạm, không đẩy tiếp",
+        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\n// Đẩy tiếp để kích hoạt Evaluate Fire Risk\nmsg.payload = latest;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -662,7 +692,9 @@
         "x": 940,
         "y": 140,
         "wires": [
-            []
+            [
+                "344f88df5b8c314c"
+            ]
         ]
     },
     {
@@ -684,7 +716,7 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "fire/dht",
-        "payload": "{\"temperature_c\":28,\"humidity_pct\":60}",
+        "payload": "{\"temperature_c\":22.5,\"humidity_pct\":25}",
         "payloadType": "json",
         "x": 690,
         "y": 220,
@@ -713,7 +745,7 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "fire/ir",
-        "payload": "{\"ir_state\": 0}",
+        "payload": "{\"ir_state\": 1}",
         "payloadType": "json",
         "x": 690,
         "y": 340,
@@ -786,7 +818,7 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Build ThingSpeak Request",
-        "func": "const WRITE_API_KEY = \"DAN_WRITE_API_KEY_CUA_NHOM_VAO_DAY\";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nconst irToSend = (latest.ir_peak === 1) ? 1 : latest.ir_state;\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (irToSend !== undefined)                params.push(\"field4=\" + irToSend);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\n// Reset đỉnh IR sau khi đã đưa vào gói gửi ThingSpeak\nif (latest.ir_peak === 1) {\n    latest.ir_peak = 0;\n    flow.set(\"latest_sensors\", latest);\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = { ...latest, ir_sent: irToSend };\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields (IR=\" + (irToSend ?? \"-\") + \")\" });\nreturn msg;",
+        "func": "const WRITE_API_KEY = env.get(\"THINGSPEAK_WRITE_API_KEY\") || \"\";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nconst irToSend = (latest.ir_peak === 1) ? 1 : latest.ir_state;\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (irToSend !== undefined)                params.push(\"field4=\" + irToSend);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\n// Reset đỉnh IR sau khi đã đưa vào gói gửi ThingSpeak\nif (latest.ir_peak === 1) {\n    latest.ir_peak = 0;\n    flow.set(\"latest_sensors\", latest);\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = { ...latest, ir_sent: irToSend };\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields (IR=\" + (irToSend ?? \"-\") + \")\" });\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -820,7 +852,9 @@
         "x": 840,
         "y": 740,
         "wires": [
-            []
+            [
+                "c0f51cd0383be2e2"
+            ]
         ]
     },
     {
@@ -841,122 +875,6 @@
         "wires": []
     },
     {
-        "id": "d3e2e689903d5e9a",
-        "type": "ui-dropdown",
-        "z": "20a8c1f7841b2922",
-        "group": "0511f11a6dec979b",
-        "name": "",
-        "label": "Mức trạng thái LED",
-        "tooltip": "",
-        "order": 3,
-        "width": "3",
-        "height": "1",
-        "passthru": false,
-        "multiple": false,
-        "chips": false,
-        "clearable": false,
-        "options": [
-            {
-                "label": "An toàn",
-                "value": "safe",
-                "type": "str"
-            },
-            {
-                "label": "Chú ý",
-                "value": "warning",
-                "type": "str"
-            },
-            {
-                "label": "Cảnh báo",
-                "value": "alarm",
-                "type": "str"
-            }
-        ],
-        "payload": "",
-        "topic": "led_preset",
-        "topicType": "str",
-        "className": "",
-        "typeIsComboBox": true,
-        "msgTrigger": "onChange",
-        "x": 250,
-        "y": 960,
-        "wires": [
-            [
-                "a78945d72f9159a6",
-                "5161197f05c05484"
-            ]
-        ]
-    },
-    {
-        "id": "6e18318922b4af23",
-        "type": "ui-text-input",
-        "z": "20a8c1f7841b2922",
-        "group": "0511f11a6dec979b",
-        "name": "",
-        "label": "Màu tùy chỉnh",
-        "order": 1,
-        "width": "3",
-        "height": "1",
-        "topic": "led_color",
-        "topicType": "str",
-        "mode": "color",
-        "tooltip": "",
-        "delay": 300,
-        "passthru": true,
-        "sendOnDelay": false,
-        "sendOnBlur": true,
-        "sendOnEnter": true,
-        "className": "",
-        "clearable": false,
-        "sendOnClear": false,
-        "icon": "",
-        "iconPosition": "left",
-        "iconInnerPosition": "inside",
-        "x": 280,
-        "y": 1040,
-        "wires": [
-            [
-                "a78945d72f9159a6",
-                "5161197f05c05484"
-            ]
-        ]
-    },
-    {
-        "id": "280d677226c0f98f",
-        "type": "ui-switch",
-        "z": "20a8c1f7841b2922",
-        "name": "",
-        "label": "Bật / Tắt LED RGB",
-        "group": "0511f11a6dec979b",
-        "order": 2,
-        "width": "3",
-        "height": "1",
-        "passthru": false,
-        "decouple": false,
-        "topic": "led_power",
-        "topicType": "str",
-        "style": "",
-        "className": "",
-        "layout": "row-spread",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 270,
-        "y": 860,
-        "wires": [
-            [
-                "a78945d72f9159a6",
-                "5161197f05c05484"
-            ]
-        ]
-    },
-    {
         "id": "a78945d72f9159a6",
         "type": "debug",
         "z": "20a8c1f7841b2922",
@@ -968,8 +886,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 520,
-        "y": 960,
+        "x": 1600,
+        "y": 500,
         "wires": []
     },
     {
@@ -977,15 +895,15 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Build RGB Command",
-        "func": "\nlet state = flow.get(\"led_rgb_state\") || {\n    on: false,\n    mode: \"safe\",\n    r: 0,\n    g: 255,\n    b: 0\n};\n\nconst PRESETS = {\n    safe:    { r: 0,   g: 255, b: 0 },\n    warning: { r: 255, g: 180, b: 0 },\n    alarm:   { r: 255, g: 0,   b: 0 }\n};\n\nif (msg.topic === \"led_power\") {\n    state.on = Boolean(msg.payload);\n} else if (msg.topic === \"led_preset\") {\n    state.mode = String(msg.payload);\n    if (PRESETS[state.mode]) {\n        state.r = PRESETS[state.mode].r;\n        state.g = PRESETS[state.mode].g;\n        state.b = PRESETS[state.mode].b;\n    }\n} else if (msg.topic === \"led_color\" && typeof msg.payload === \"string\") {\n    const hex = msg.payload.replace(\"#\", \"\").trim();\n    if (/^[0-9a-fA-F]{6}$/.test(hex)) {\n        state.mode = \"custom\";\n        state.r = parseInt(hex.slice(0, 2), 16);\n        state.g = parseInt(hex.slice(2, 4), 16);\n        state.b = parseInt(hex.slice(4, 6), 16);\n    }\n}\n\nflow.set(\"led_rgb_state\", state);\n\nmsg.topic = \"fire/rgb/cmd\";\nmsg.payload = {\n    on: state.on,\n    mode: state.mode,\n    r: state.on ? state.r : 0,\n    g: state.on ? state.g : 0,\n    b: state.on ? state.b : 0\n};\n\nnode.status({\n    fill: state.on ? \"green\" : \"grey\",\n    shape: \"dot\",\n    text: `${state.on ? \"ON\" : \"OFF\"} | ${state.mode} (${msg.payload.r},${msg.payload.g},${msg.payload.b})`\n});\n\nreturn msg;",
+        "func": "function hexToRgb(hexStr) {\n    const hex = String(hexStr || \"\").replace(\"#\", \"\").trim();\n    if (!/^[0-9a-fA-F]{6}$/.test(hex)) return { r: 0, g: 255, b: 0 };\n    return {\n        r: parseInt(hex.slice(0, 2), 16),\n        g: parseInt(hex.slice(2, 4), 16),\n        b: parseInt(hex.slice(4, 6), 16)\n    };\n}\n\nconst cfg = global.get(\"pccc_settings\") || {\n    colors: { safe: \"#00ff00\", warning: \"#ff5500\", alarm: \"#ff0000\" }\n};\n\nlet state = flow.get(\"led_rgb_state\") || {\n    on: true,\n    auto: true,\n    mode: \"safe\",\n    r: 0,\n    g: 255,\n    b: 0\n};\n\nif (msg.topic === \"manual_reset\") {\n    // Bấm Confirm Safe -> lấy đúng màu An toàn mới nhất trong Settings và ép gửi xuống ESP32\n    const c = hexToRgb(cfg.colors.safe);\n    state.on = true;\n    state.auto = true;\n    state.mode = \"safe\";\n    state.r = c.r; state.g = c.g; state.b = c.b;\n    flow.set(\"last_rgb_sig\", \"\");\n} else if (msg.topic === \"led_power\") {\n    state.on = Boolean(msg.payload);\n} else if (msg.topic === \"led_auto\") {\n    state.auto = Boolean(msg.payload);\n    if (state.auto && cfg.colors[state.mode]) {\n        const c = hexToRgb(cfg.colors[state.mode]);\n        state.r = c.r; state.g = c.g; state.b = c.b;\n    }\n} else if (msg.topic === \"led_color\" && typeof msg.payload === \"string\") {\n    const c = hexToRgb(msg.payload);\n    state.auto = false;\n    state.on = true;\n    state.mode = \"custom\";\n    state.r = c.r; state.g = c.g; state.b = c.b;\n} else if (msg.topic === \"auto_risk\") {\n    const level = String(msg.payload);\n    if (level === \"alarm\" || level === \"warning\") {\n        // Cả Báo cháy lẫn Chú ý đều ép đổi màu ngay lập tức kể cả đang Thủ công\n        const c = hexToRgb(cfg.colors[level]);\n        state.on = true;\n        state.mode = level;\n        state.r = c.r; state.g = c.g; state.b = c.b;\n    } else if (state.auto) {\n        const c = hexToRgb(cfg.colors.safe);\n        state.on = true;\n        state.mode = \"safe\";\n        state.r = c.r; state.g = c.g; state.b = c.b;\n    } else {\n        return null;\n    }\n}\n\nflow.set(\"led_rgb_state\", state);\n\nconst outPayload = {\n    on: state.on,\n    auto: state.auto,\n    mode: state.mode,\n    r: state.on ? state.r : 0,\n    g: state.on ? state.g : 0,\n    b: state.on ? state.b : 0\n};\n\nconst sig = JSON.stringify(outPayload);\nif (flow.get(\"last_rgb_sig\") === sig) {\n    return null;\n}\nflow.set(\"last_rgb_sig\", sig);\n\nmsg.topic = \"fire/rgb/cmd\";\nmsg.payload = outPayload;\n\nnode.status({\n    fill: state.mode === \"alarm\" ? \"red\" : (state.on ? \"green\" : \"grey\"),\n    shape: \"dot\",\n    text: `${state.auto ? \"AUTO\" : \"MANUAL\"} | ${state.mode} (${outPayload.r},${outPayload.g},${outPayload.b})`\n});\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 560,
-        "y": 860,
+        "x": 1640,
+        "y": 400,
         "wires": [
             [
                 "7cb5a217ad700fc2",
@@ -999,7 +917,7 @@
         "z": "20a8c1f7841b2922",
         "name": "",
         "topic": "fire/rgb/cmd",
-        "qos": "2",
+        "qos": "0",
         "retain": "true",
         "respTopic": "",
         "contentType": "",
@@ -1007,8 +925,8 @@
         "correl": "",
         "expiry": "",
         "broker": "565952082df63b7e",
-        "x": 810,
-        "y": 860,
+        "x": 1890,
+        "y": 400,
         "wires": []
     },
     {
@@ -1023,186 +941,118 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 800,
-        "y": 960,
+        "x": 1880,
+        "y": 500,
         "wires": []
     },
     {
-        "id": "1911a5c6beea2b56",
+        "id": "92ad95e8f8188d3c",
         "type": "function",
         "z": "20a8c1f7841b2922",
-        "name": "Telegram Alert",
-        "func": "// Dán vào On Message của Function \"Telegram Alert\".\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst topic = msg.topic;\nif (![\"fire/dht\", \"fire/mq2\", \"fire/ir\"].includes(topic) || msg.retain === true) return null;\nif (!chatId || !env.get(\"TELEGRAM_URL\")) {\n    node.status({fill: \"red\", shape: \"ring\", text: !chatId ? \"Thiếu TELEGRAM_CHAT_ID\" : \"Thiếu TELEGRAM_URL\"});\n    return null;\n}\n\nlet data = msg.payload;\nif (Buffer.isBuffer(data)) data = data.toString();\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch { return null; }\n}\nfunction numeric(value) {\n    if (typeof value === \"string\" && value.trim()) value = Number(value);\n    return Number.isFinite(value) ? value : NaN;\n}\n\n// Ngưỡng thử nghiệm. Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.\nconst active = context.get(\"alertsV2\") || {};\nconst started = [], cleared = [];\nfunction update(key, trigger, reset, label, recovery) {\n    if (trigger && !active[key]) started.push(key);\n    if (trigger || (active[key] && !reset)) {\n        active[key] = label;\n    } else if (active[key]) {\n        delete active[key];\n        cleared.push(recovery);\n    }\n}\n\nif (topic === \"fire/mq2\") {\n    const value = numeric(data?.mq2 ?? data?.value ?? data);\n    if (!(value >= 0)) return null;\n    update(\"smoke\", value >= 600, value <= 550,\n        \"💨 Có dấu hiệu khói hoặc khí gas\", \"Tín hiệu khói hoặc khí gas đã giảm dưới mức cảnh báo.\");\n}\nif (topic === \"fire/ir\") {\n    const value = numeric(data?.ir_state ?? data);\n    if (value !== 0 && value !== 1) return null;\n    update(\"flame\", value === 1, value === 0,\n        \"🔥 Phát hiện dấu hiệu ngọn lửa\", \"Cảm biến không còn ghi nhận dấu hiệu ngọn lửa.\");\n}\nif (topic === \"fire/dht\") {\n    const t = numeric(data?.temperature_c ?? data);\n    const h = numeric(data?.humidity_pct);\n    if (Number.isFinite(t)) {\n        update(\"heat\", t >= 45, t <= 42,\n            \"🌡️ Nhiệt độ cao: \" + t + \"°C\", \"Nhiệt độ đã giảm còn \" + t + \"°C.\");\n    }\n    if (h >= 0 && h <= 100) {\n        update(\"wet\", h >= 80, h <= 75,\n            \"💧 Độ ẩm cao: \" + h + \"%\", \"Độ ẩm đã giảm còn \" + h + \"%.\");\n        update(\"dry\", h <= 30, h >= 35,\n            \"☀️ Độ ẩm thấp: \" + h + \"%\", \"Độ ẩm đã tăng lên \" + h + \"%.\");\n    }\n}\ncontext.set(\"alertsV2\", active);\nif (!started.length && !cleared.length) return null;\n\n// Ưu tiên tín hiệu lửa và khói trên màn hình khóa. Gộp các thay đổi cùng một mẫu.\nconst keys = [\"flame\", \"smoke\", \"heat\", \"wet\", \"dry\"].filter(key => active[key]);\nconst lines = keys.map(key => active[key]);\nnode.status(keys.length\n    ? {fill: \"red\", shape: \"dot\", text: lines.join(\" · \")}\n    : {fill: \"green\", shape: \"dot\", text: \"Đã hết cảnh báo\"});\nif (!keys.length) lines.push(\"✅ Đã hết các cảnh báo đang ghi nhận\");\nlines.push(...cleared);\nlines.push(new Date().toLocaleString(\"vi-VN\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\nreturn {payload: {chat_id: String(chatId), text: lines.join(\"\\n\")}};\n",
+        "name": "Format IR Text",
+        "func": "const raw = (typeof msg.payload === \"object\" && msg.payload !== null)\n    ? msg.payload.ir_state\n    : msg.payload;\n\nconst hasFlame = Number(raw) === 1;\n\nmsg.payload = hasFlame ? \"🔥 Có lửa\" : \"✅ Không có lửa\";\n\nnode.status({\n    fill: hasFlame ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: hasFlame ? \"Có lửa (1)\" : \"Không có lửa (0)\"\n});\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1320,
-        "y": 360,
+        "x": 460,
+        "y": 600,
         "wires": [
             [
-                "4c1d4df5b38a639b"
+                "8af88458f344dc4a"
             ]
         ]
     },
     {
-        "id": "4c1d4df5b38a639b",
-        "type": "http request",
+        "id": "344f88df5b8c314c",
+        "type": "function",
         "z": "20a8c1f7841b2922",
-        "name": "Send Telegram",
-        "method": "POST",
-        "ret": "obj",
-        "paytoqs": "ignore",
-        "url": "${TELEGRAM_URL}",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": false,
-        "headers": [],
-        "x": 1540,
-        "y": 360,
-        "wires": [
-            [
-                "850a61f8d9e366ba"
-            ]
-        ]
-    },
-    {
-        "id": "850a61f8d9e366ba",
-        "type": "debug",
-        "z": "20a8c1f7841b2922",
-        "name": "Telegram HTTP status",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "statusCode",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1780,
-        "y": 360,
-        "wires": [],
-        "targetType": "msg"
-    },
-    {
-        "id": "a0649a06d56f0f60",
-        "type": "inject",
-        "z": "20a8c1f7841b2922",
-        "name": "TG MQ-2 alert",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "fire/mq2",
-        "payload": "620",
-        "payloadType": "num",
-        "x": 1060,
-        "y": 100,
-        "wires": [
-            [
-                "1911a5c6beea2b56"
-            ]
-        ]
-    },
-    {
-        "id": "767150022b8a48a9",
-        "type": "inject",
-        "z": "20a8c1f7841b2922",
-        "name": "TG MQ-2 reset",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "fire/mq2",
-        "payload": "300",
-        "payloadType": "num",
-        "x": 1060,
-        "y": 160,
-        "wires": [
-            [
-                "1911a5c6beea2b56"
-            ]
-        ]
-    },
-    {
-        "id": "a0e44e152108e660",
-        "type": "inject",
-        "z": "20a8c1f7841b2922",
-        "name": "TG High temperature",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "fire/dht",
-        "payload": "{\"temperature_c\":77,\"humidity_pct\":60}",
-        "payloadType": "json",
-        "x": 1060,
-        "y": 220,
-        "wires": [
-            [
-                "1911a5c6beea2b56"
-            ]
-        ]
-    },
-    {
-        "id": "32f2990dfaa1b654",
-        "type": "inject",
-        "z": "20a8c1f7841b2922",
-        "name": "TG Low humidity",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "fire/dht",
-        "payload": "{\"temperature_c\":28,\"humidity_pct\":20}",
-        "payloadType": "json",
-        "x": 1060,
+        "name": "Evaluate Fire Risk",
+        "func": "if (msg.topic === \"led_power\" || msg.topic === \"led_auto\" || msg.topic === \"led_color\") return null;\n\nconst cfg = global.get(\"pccc_settings\") || {\n    thresholds: { temp_warning: 35, temp_dry_warning: 32, hum_dry_warning: 50, mq2_alarm: 2000, alarm_hold_sec: 5 }\n};\nconst t = cfg.thresholds;\nconst latest = flow.get(\"latest_sensors\") || {};\n\nconst ir   = Number(latest.ir_state ?? 0);\nconst temp = (latest.temperature_c !== undefined) ? Number(latest.temperature_c) : null;\nconst hum  = (latest.humidity_pct !== undefined) ? Number(latest.humidity_pct) : null;\nconst mq2  = (latest.mq2 !== undefined) ? Number(latest.mq2) : null;\n\n// 1. Tính mức nguy cơ tức thời\nlet rawLevel = \"safe\";\nif (ir === 1 || (mq2 !== null && mq2 >= t.mq2_alarm)) {\n    rawLevel = \"alarm\";\n} else if (\n    (temp !== null && temp >= t.temp_warning) ||\n    (temp !== null && hum !== null && temp >= t.temp_dry_warning && hum >= t.hum_dry_warning)\n) {\n    rawLevel = \"warning\";\n}\n\n// 2. Giữ trạng thái Báo động tối thiểu alarm_hold_sec giây để chống nhấp nháy\nconst now = Date.now();\nlet lastAlarmMs = flow.get(\"last_alarm_ms\") || 0;\nif (rawLevel === \"alarm\") {\n    lastAlarmMs = now;\n    flow.set(\"last_alarm_ms\", lastAlarmMs);\n} else if (now - lastAlarmMs < (t.alarm_hold_sec || 0) * 1000) {\n    rawLevel = \"alarm\";\n}\n\nconst LABELS = {\n    safe:    \"🟢 An toàn\",\n    warning: \"🟡 Chú ý (nguy cơ cháy)\",\n    alarm:   \"🔴 BÁO ĐỘNG CHÁY\"\n};\n\nnode.status({\n    fill: rawLevel === \"alarm\" ? \"red\" : (rawLevel === \"warning\" ? \"yellow\" : \"green\"),\n    shape: \"dot\",\n    text: LABELS[rawLevel]\n});\n\nreturn [\n    { topic: \"auto_risk\", payload: rawLevel },          // Out 1 -> Build RGB Command & Build Email Alert\n    { topic: \"risk_label\", payload: LABELS[rawLevel] }  // Out 2 -> RGB Control Panel\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "const cfg = global.get(\"pccc_settings\") || {\n    thresholds: { temp_warning: 35, temp_dry_warning: 32, hum_dry_warning: 50, mq2_alarm: 2000, alarm_hold_sec: 5 }\n};\nconst t = cfg.thresholds;\nconst latest = flow.get(\"latest_sensors\") || {};\n\nconst ir = Number(latest.ir_state ?? 0);\nconst temp = (latest.temperature_c !== undefined) ? Number(latest.temperature_c) : null;\nconst hum = (latest.humidity_pct !== undefined) ? Number(latest.humidity_pct) : null;\nconst mq2 = (latest.mq2 !== undefined) ? Number(latest.mq2) : null;\n\n// 1. Tính mức nguy cơ tức thời\nlet rawLevel = \"safe\";\nif (ir === 1 || (mq2 !== null && mq2 >= t.mq2_alarm)) {\n    rawLevel = \"alarm\";\n} else if (\n    (temp !== null && temp >= t.temp_warning) ||\n    (temp !== null && hum !== null && temp >= t.temp_dry_warning && hum >= t.hum_dry_warning)\n) {\n    rawLevel = \"warning\";\n}\n\n// 2. Giữ trạng thái Báo động tối thiểu alarm_hold_sec giây để chống nhấp nháy\nconst now = Date.now();\nlet lastAlarmMs = flow.get(\"last_alarm_ms\") || 0;\nif (rawLevel === \"alarm\") {\n    lastAlarmMs = now;\n    flow.set(\"last_alarm_ms\", lastAlarmMs);\n} else if (now - lastAlarmMs < (t.alarm_hold_sec || 0) * 1000) {\n    rawLevel = \"alarm\";\n}\n\nconst LABELS = {\n    safe: \"🟢 An toàn\",\n    warning: \"🟡 Chú ý (nguy cơ cháy)\",\n    alarm: \"🔴 BÁO ĐỘNG CHÁY\"\n};\n\nnode.status({\n    fill: rawLevel === \"alarm\" ? \"red\" : (rawLevel === \"warning\" ? \"yellow\" : \"green\"),\n    shape: \"dot\",\n    text: LABELS[rawLevel]\n});\n\nreturn [\n    { topic: \"auto_risk\", payload: rawLevel },          // Out 1 -> Build RGB Command\n    { topic: \"risk_label\", payload: LABELS[rawLevel] }  // Out 2 -> ui-text \"Mức cảnh báo\"\n];",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
         "y": 280,
         "wires": [
             [
-                "1911a5c6beea2b56"
+                "5161197f05c05484",
+                "191db196d544ba87"
+            ],
+            [
+                "f0dd11b1f783298c"
             ]
         ]
+    },
+    {
+        "id": "f0dd11b1f783298c",
+        "type": "ui-template",
+        "z": "20a8c1f7841b2922",
+        "group": "0511f11a6dec979b",
+        "page": "",
+        "ui": "",
+        "name": "RGB Control Panel",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div style=\"display:flex; flex-direction:column; gap:14px; padding:4px 2px; font-size:14px;\">\n    <!-- 1. Toggle RGB -->\n    <div style=\"display:flex; flex-direction:column; gap:8px;\">\n      <div style=\"font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.4px; color:#555;\">\n        Toggle RGB\n      </div>\n      <div style=\"display:flex; align-items:center; justify-content:space-between;\">\n        <span>RGB On/Off</span>\n        <label style=\"position:relative; display:inline-block; width:44px; height:24px; cursor:pointer;\">\n          <input type=\"checkbox\" v-model=\"on\" @change=\"togglePower\" style=\"opacity:0; width:0; height:0;\">\n          <span :style=\"{ position:'absolute', inset:0, borderRadius:'24px', transition:'0.2s', background: on ? '#0d74ce' : '#ccc' }\"></span>\n          <span :style=\"{ position:'absolute', top:'3px', left: on ? '23px' : '3px', width:'18px', height:'18px', borderRadius:'50%', background:'#fff', transition:'0.2s' }\"></span>\n        </label>\n      </div>\n    </div>\n\n    <hr style=\"border:none; border-top:1px solid #e5e5e5; margin:0;\">\n\n    <!-- 2. RGB Color (tự động khóa & làm mờ khi RGB Off) -->\n    <div :style=\"{\n      display:'flex', flexDirection:'column', gap:'10px',\n      opacity: on ? 1 : 0.4,\n      pointerEvents: on ? 'auto' : 'none',\n      transition: 'opacity 0.2s'\n    }\">\n      <div style=\"font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.4px; color:#555;\">\n        RGB Color\n      </div>\n\n      <div style=\"display:flex; align-items:center; justify-content:space-between;\">\n        <span>Auto Mode</span>\n        <label style=\"position:relative; display:inline-block; width:44px; height:24px; cursor:pointer;\">\n          <input type=\"checkbox\" v-model=\"auto\" :disabled=\"!on\" @change=\"toggleAuto\" style=\"opacity:0; width:0; height:0;\">\n          <span :style=\"{ position:'absolute', inset:0, borderRadius:'24px', transition:'0.2s', background: auto ? '#0d74ce' : '#ccc' }\"></span>\n          <span :style=\"{ position:'absolute', top:'3px', left: auto ? '23px' : '3px', width:'18px', height:'18px', borderRadius:'50%', background:'#fff', transition:'0.2s' }\"></span>\n        </label>\n      </div>\n\n      <div style=\"display:flex; align-items:center; justify-content:space-between;\">\n        <span>Status</span>\n        <span style=\"font-size:13px; font-weight:600; color:#333;\">{{ statusText }}</span>\n      </div>\n\n      <div style=\"display:flex; align-items:center; justify-content:space-between; gap:10px;\">\n        <label style=\"display:flex; align-items:center; gap:8px;\">\n          <span>Color</span>\n          <input type=\"color\" v-model=\"picked\" :disabled=\"!on\"\n                 style=\"width:32px; height:28px; padding:0; border:1px solid #ccc; border-radius:6px; cursor:pointer; background:none;\">\n        </label>\n        <button @click=\"applyColor\" :disabled=\"!on\"\n                style=\"padding:5px 14px; background:#0d74ce; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600;\">\n          Apply\n        </button>\n      </div>\n    </div>\n\n    <hr style=\"border:none; border-top:1px solid #e5e5e5; margin:0;\">\n\n    <!-- 3. Confirm Safe -->\n    <div style=\"display:flex; flex-direction:column; gap:8px;\">\n      <div style=\"font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.4px; color:#555;\">\n        Confirm Safe\n      </div>\n      <div style=\"display:flex; align-items:center; justify-content:space-between; gap:10px;\">\n        <span style=\"font-size:13px; color:#555;\">Đặt lại trạng thái an toàn</span>\n        <button @click=\"confirmSafe\"\n                style=\"padding:6px 14px; background:#16a34a; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600;\">\n          Confirm Safe\n        </button>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      on: true,\n      auto: true,\n      picked: \"#00ff00\",\n      statusText: \"🟢 An toàn\"\n    };\n  },\n  watch: {\n    msg(v) {\n      if (v && v.topic === \"risk_label\" && v.payload) {\n        this.statusText = String(v.payload);\n        if (this.statusText.includes(\"BÁO ĐỘNG\")) {\n          this.on = true;\n        }\n      }\n    }\n  },\n  methods: {\n    togglePower() {\n      this.send({ topic: \"led_power\", payload: this.on });\n    },\n    toggleAuto() {\n      this.send({ topic: \"led_auto\", payload: this.auto });\n    },\n    applyColor() {\n      this.auto = false;\n      this.send({ topic: \"led_color\", payload: this.picked });\n    },\n    confirmSafe() {\n      this.on = true;\n      this.auto = true;\n      this.send({ topic: \"manual_reset\", payload: true });\n    }\n  }\n};\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1350,
+        "y": 400,
+        "wires": [
+            [
+                "5161197f05c05484",
+                "a78945d72f9159a6"
+            ]
+        ]
+    },
+    {
+        "id": "191db196d544ba87",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build Email Alert",
+        "func": "const cfg = global.get(\"pccc_settings\") || {};\nconst emailCfg = cfg.email || { enabled: false, cooldown_sec: 60, recipients: [] };\nconst recipients = Array.isArray(emailCfg.recipients) ? emailCfg.recipients.filter(Boolean) : [];\n\nif (!emailCfg.enabled || recipients.length === 0) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: \"Email OFF / chưa có người nhận\" });\n    return null;\n}\n\nconst level = String(msg.payload || \"safe\");\nconst RANK = { safe: 0, warning: 1, alarm: 2 };\nif (RANK[level] === undefined) return null;\n\nconst now = Date.now();\nconst cooldownMs = Math.max(10, Number(emailCfg.cooldown_sec || 60)) * 1000;\nlet st = flow.get(\"email_alert_state\") || { lastLevel: \"safe\", lastSentMs: 0 };\n\nlet shouldSend = false;\nlet eventType = level; // \"alarm\" | \"warning\" | \"recovery\"\n\nif (RANK[level] > RANK[st.lastLevel]) {\n    // Leo thang mức nguy hiểm (safe->warning, warning->alarm, safe->alarm): GỬI NGAY lập tức\n    shouldSend = true;\n} else if (RANK[level] > 0 && level === st.lastLevel && (now - st.lastSentMs >= cooldownMs)) {\n    // Đang giữ mức nguy hiểm quá thời gian cooldown: gửi nhắc lại\n    shouldSend = true;\n} else if (level === \"safe\" && RANK[st.lastLevel] > 0) {\n    // Vừa trở lại an toàn sau khi có cảnh báo: gửi 1 mail phục hồi\n    shouldSend = true;\n    eventType = \"recovery\";\n}\n\nst.lastLevel = level;\nif (!shouldSend) {\n    flow.set(\"email_alert_state\", st);\n    return null;\n}\n\nst.lastSentMs = now;\nflow.set(\"email_alert_state\", st);\n\n// Thu thập thông số cảm biến & lý do\nconst latest = flow.get(\"latest_sensors\") || {};\nconst temp = latest.temperature_c !== undefined ? `${latest.temperature_c} °C` : \"Chưa có dữ liệu\";\nconst hum  = latest.humidity_pct  !== undefined ? `${latest.humidity_pct} %`   : \"Chưa có dữ liệu\";\nconst ir   = Number(latest.ir_state) === 1 ? \"🔥 PHÁT HIỆN LỬA (1)\" : \"✅ Không có lửa (0)\";\nconst mq2  = latest.mq2 !== undefined ? `${latest.mq2} (ADC)` : \"Chưa kết nối\";\n\nconst timeVN = new Date().toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\n\nconst SUBJECTS = {\n    alarm:    \"🔴 [CẢNH BÁO CHÁY] Phát hiện nguy hiểm — Hệ thống IoT PCCC\",\n    warning:  \"🟡 [CHÚ Ý] Phát hiện môi trường có nguy cơ cháy — IoT PCCC\",\n    recovery: \"✅ [AN TOÀN] Hệ thống IoT PCCC đã ổn định trở lại\"\n};\n\nconst BANNER_COLOR = {\n    alarm: \"#dc2626\",\n    warning: \"#d97706\",\n    recovery: \"#16a34a\"\n};\n\nconst TITLE_TEXT = {\n    alarm: \"CẢNH BÁO CHÁY KHẨN CẤP\",\n    warning: \"CẢNH BÁO NGUY CƠ CHÁY (CHÚ Ý)\",\n    recovery: \"HỆ THỐNG ĐÃ AN TOÀN TRỞ LẠI\"\n};\n\nmsg.to = recipients.join(\", \");\nmsg.topic = SUBJECTS[eventType];\nmsg.payload = `\n<div style=\"font-family:Arial,sans-serif; max-width:520px; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden;\">\n  <div style=\"background:${BANNER_COLOR[eventType]}; color:#fff; padding:14px 18px; font-size:16px; font-weight:bold;\">\n    ${TITLE_TEXT[eventType]}\n  </div>\n  <div style=\"padding:16px 18px; font-size:14px; color:#222;\">\n    <p style=\"margin-top:0;\"><b>Thời gian:</b> ${timeVN}</p>\n    <table style=\"width:100%; border-collapse:collapse; margin:10px 0;\">\n      <tr><td style=\"padding:6px; border-bottom:1px solid #eee;\"><b>Cảm biến lửa (IR)</b></td><td style=\"padding:6px; border-bottom:1px solid #eee;\">${ir}</td></tr>\n      <tr><td style=\"padding:6px; border-bottom:1px solid #eee;\"><b>Nhiệt độ (DHT)</b></td><td style=\"padding:6px; border-bottom:1px solid #eee;\">${temp}</td></tr>\n      <tr><td style=\"padding:6px; border-bottom:1px solid #eee;\"><b>Độ ẩm (DHT)</b></td><td style=\"padding:6px; border-bottom:1px solid #eee;\">${hum}</td></tr>\n      <tr><td style=\"padding:6px;\"><b>Khí gas / khói (MQ-2)</b></td><td style=\"padding:6px;\">${mq2}</td></tr>\n    </table>\n    <p style=\"font-size:12px; color:#666; margin-bottom:0;\">\n      Thông báo tự động từ Hệ thống cảnh báo cháy IoT — Nhóm 12.\n    </p>\n  </div>\n</div>\n`;\n\nnode.status({ fill: eventType === \"alarm\" ? \"red\" : (eventType === \"warning\" ? \"yellow\" : \"green\"), shape: \"dot\", text: `Sent ${eventType} -> ${recipients.length} mail` });\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1460,
+        "y": 280,
+        "wires": [
+            [
+                "57d514d14ef90813"
+            ]
+        ]
+    },
+    {
+        "id": "57d514d14ef90813",
+        "type": "e-mail",
+        "z": "20a8c1f7841b2922",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "",
+        "dname": "Send Gmail Alert",
+        "x": 1730,
+        "y": 280,
+        "wires": []
     },
     {
         "id": "3fa932155e120362",
@@ -1212,7 +1062,7 @@
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
-        "url": "https://api.thingspeak.com/channels/<CHANNEL_ID>/feeds.json?api_key=<READ_API_KEY>&results=30",
+        "url": "https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?api_key=${THINGSPEAK_READ_API_KEY}&results=30",
         "tls": "",
         "persist": false,
         "proxy": "",
@@ -2090,6 +1940,290 @@
         "wires": [
             [
                 "252beb3cca8aeab3"
+            ]
+        ]
+    },
+    {
+        "id": "b6c62287088f2ef5",
+        "type": "inject",
+        "z": "4ae9ae8978b75446",
+        "name": "Init Settings (once)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "346b1683e9b8ab1c"
+            ]
+        ]
+    },
+    {
+        "id": "346b1683e9b8ab1c",
+        "type": "function",
+        "z": "4ae9ae8978b75446",
+        "name": "Load Settings",
+        "func": "const DEFAULTS = {\n    colors: { safe: \"#00ff00\", warning: \"#ff5500\", alarm: \"#ff0000\" },\n    thresholds: {\n        temp_warning: 35,\n        temp_dry_warning: 32,\n        hum_dry_warning: 50,\n        mq2_alarm: 2000,\n        alarm_hold_sec: 5\n    },\n    email: {\n        enabled: true,\n        cooldown_sec: 60,\n        recipients: []\n    }\n};\n\nlet cfg = global.get(\"pccc_settings\");\nif (!cfg) {\n    cfg = JSON.parse(JSON.stringify(DEFAULTS));\n} else {\n    cfg.colors     = { ...DEFAULTS.colors, ...(cfg.colors || {}) };\n    cfg.thresholds = { ...DEFAULTS.thresholds, ...(cfg.thresholds || {}) };\n    cfg.email      = { ...DEFAULTS.email, ...(cfg.email || {}) };\n    if (!Array.isArray(cfg.email.recipients)) cfg.email.recipients = [];\n}\n\nglobal.set(\"pccc_settings\", cfg);\nmsg.payload = cfg;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 120,
+        "wires": [
+            [
+                "4109c36b3f790c29"
+            ]
+        ]
+    },
+    {
+        "id": "4109c36b3f790c29",
+        "type": "ui-template",
+        "z": "4ae9ae8978b75446",
+        "group": "ad40b6d4e3b1ca4d",
+        "page": "",
+        "ui": "",
+        "name": "Settings Panel",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div style=\"display:flex; flex-direction:column; gap:14px; font-size:14px;\">\n    <!-- 1. Màu LED -->\n    <div><b>1. Màu LED RGB theo 3 mức</b></div>\n    <div style=\"display:flex; gap:16px; flex-wrap:wrap; align-items:center;\">\n      <label style=\"display:flex; align-items:center; gap:6px;\">\n        An toàn: <input type=\"color\" v-model=\"cfg.colors.safe\" style=\"width:32px; height:28px; border:none; cursor:pointer;\">\n      </label>\n      <label style=\"display:flex; align-items:center; gap:6px;\">\n        Chú ý: <input type=\"color\" v-model=\"cfg.colors.warning\" style=\"width:32px; height:28px; border:none; cursor:pointer;\">\n      </label>\n      <label style=\"display:flex; align-items:center; gap:6px;\">\n        Báo động: <input type=\"color\" v-model=\"cfg.colors.alarm\" style=\"width:32px; height:28px; border:none; cursor:pointer;\">\n      </label>\n    </div>\n\n    <!-- 2. Ngưỡng cảm biến -->\n    <div><b>2. Ngưỡng cảm biến (Thresholds)</b></div>\n    <div style=\"display:grid; grid-template-columns:1fr 1fr; gap:8px;\">\n      <label>DHT Chú ý - Nhiệt độ ≥ (°C):\n        <input type=\"number\" step=\"0.5\" v-model.number=\"cfg.thresholds.temp_warning\" style=\"width:100%; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n      <label>DHT Tổ hợp - Nhiệt độ ≥ (°C):\n        <input type=\"number\" step=\"0.5\" v-model.number=\"cfg.thresholds.temp_dry_warning\" style=\"width:100%; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n      <label>DHT Tổ hợp - Độ ẩm ≥ (%):\n        <input type=\"number\" step=\"1\" v-model.number=\"cfg.thresholds.hum_dry_warning\" style=\"width:100%; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n      <label>MQ-2 Báo động ≥ (ADC):\n        <input type=\"number\" step=\"50\" v-model.number=\"cfg.thresholds.mq2_alarm\" style=\"width:100%; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n      <label>Giữ báo động tối thiểu (giây):\n        <input type=\"number\" min=\"0\" step=\"1\" v-model.number=\"cfg.thresholds.alarm_hold_sec\" style=\"width:100%; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n    </div>\n\n    <!-- 3. Quản lý danh sách Email nhận cảnh báo -->\n    <hr style=\"border:none; border-top:1px solid #e5e5e5; margin:2px 0;\">\n    <div><b>3. Danh sách Email nhận cảnh báo</b></div>\n\n    <div style=\"display:flex; gap:16px; flex-wrap:wrap; align-items:center;\">\n      <label style=\"display:flex; align-items:center; gap:6px; cursor:pointer;\">\n        <input type=\"checkbox\" v-model=\"cfg.email.enabled\"> Bật gửi Email cảnh báo\n      </label>\n      <label style=\"display:flex; align-items:center; gap:6px;\">\n        Cooldown (giây):\n        <input type=\"number\" min=\"10\" step=\"5\" v-model.number=\"cfg.email.cooldown_sec\"\n               style=\"width:72px; border:1px solid #ccc; padding:4px; border-radius:4px;\">\n      </label>\n    </div>\n\n    <!-- Ô thêm email mới -->\n    <div style=\"display:flex; gap:8px;\">\n      <input type=\"email\" v-model=\"newEmail\" @keyup.enter=\"addEmail\"\n             placeholder=\"Nhập email nhận cảnh báo (vd: ten@gmail.com)\"\n             style=\"flex:1; border:1px solid #ccc; padding:6px 8px; border-radius:6px;\">\n      <button @click=\"addEmail\"\n              style=\"padding:6px 14px; background:#16a34a; color:#fff; border:none; border-radius:6px; cursor:pointer;\">\n        + Thêm\n      </button>\n    </div>\n    <div v-if=\"emailError\" style=\"color:#dc2626; font-size:12px;\">{{ emailError }}</div>\n\n    <!-- Danh sách email hiện có -->\n    <div v-if=\"cfg.email.recipients.length === 0\" style=\"color:#777; font-style:italic; font-size:13px;\">\n      Chưa có email nào trong danh sách.\n    </div>\n    <div v-else style=\"display:flex; flex-direction:column; gap:6px;\">\n      <div v-for=\"(mail, idx) in cfg.email.recipients\" :key=\"idx\"\n           style=\"display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; background:#f7f7f9; border:1px solid #e5e7eb; border-radius:6px;\">\n        <template v-if=\"editIdx === idx\">\n          <input type=\"email\" v-model=\"editValue\" @keyup.enter=\"confirmEdit(idx)\"\n                 style=\"flex:1; border:1px solid #0d74ce; padding:4px 6px; border-radius:4px;\">\n          <button @click=\"confirmEdit(idx)\" style=\"padding:4px 10px; background:#0d74ce; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;\">Lưu</button>\n          <button @click=\"cancelEdit\" style=\"padding:4px 10px; background:#eee; border:1px solid #ccc; border-radius:4px; cursor:pointer; font-size:12px;\">Hủy</button>\n        </template>\n        <template v-else>\n          <span style=\"word-break:break-all;\">{{ mail }}</span>\n          <div style=\"display:flex; gap:6px; flex-shrink:0;\">\n            <button @click=\"startEdit(idx)\" style=\"padding:4px 10px; background:#fff; border:1px solid #ccc; border-radius:4px; cursor:pointer; font-size:12px;\">Sửa</button>\n            <button @click=\"removeEmail(idx)\" style=\"padding:4px 10px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:4px; cursor:pointer; font-size:12px;\">Xóa</button>\n          </div>\n        </template>\n      </div>\n    </div>\n\n    <!-- Nút lưu tổng -->\n    <div style=\"display:flex; gap:10px; margin-top:4px;\">\n      <button @click=\"save\" style=\"padding:6px 14px; background:#0d74ce; color:#fff; border:none; border-radius:6px; cursor:pointer;\">Lưu cài đặt</button>\n      <button @click=\"resetDefault\" style=\"padding:6px 14px; background:#eee; border:1px solid #ccc; border-radius:6px; cursor:pointer;\">Mặc định</button>\n      <span v-if=\"savedMsg\" style=\"color:green; align-self:center;\">{{ savedMsg }}</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      savedMsg: \"\",\n      emailError: \"\",\n      newEmail: \"\",\n      editIdx: -1,\n      editValue: \"\",\n      cfg: {\n        colors: { safe: \"#00ff00\", warning: \"#ff5500\", alarm: \"#ff0000\" },\n        thresholds: { temp_warning: 35, temp_dry_warning: 32, hum_dry_warning: 50, mq2_alarm: 2000, alarm_hold_sec: 5 },\n        email: { enabled: true, cooldown_sec: 60, recipients: [] }\n      }\n    };\n  },\n  watch: {\n    msg(v) {\n      if (v && v.payload && v.payload.colors && v.payload.thresholds) {\n        const incoming = JSON.parse(JSON.stringify(v.payload));\n        if (!incoming.email) incoming.email = { enabled: true, cooldown_sec: 60, recipients: [] };\n        if (!Array.isArray(incoming.email.recipients)) incoming.email.recipients = [];\n        this.cfg = incoming;\n      }\n    }\n  },\n  methods: {\n    isValidEmail(str) {\n      return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(str);\n    },\n    addEmail() {\n      this.emailError = \"\";\n      const mail = this.newEmail.trim().toLowerCase();\n      if (!this.isValidEmail(mail)) {\n        this.emailError = \"Email không hợp lệ.\";\n        return;\n      }\n      if (this.cfg.email.recipients.includes(mail)) {\n        this.emailError = \"Email này đã có trong danh sách.\";\n        return;\n      }\n      this.cfg.email.recipients.push(mail);\n      this.newEmail = \"\";\n      this.save();\n    },\n    startEdit(idx) {\n      this.emailError = \"\";\n      this.editIdx = idx;\n      this.editValue = this.cfg.email.recipients[idx];\n    },\n    cancelEdit() {\n      this.editIdx = -1;\n      this.editValue = \"\";\n    },\n    confirmEdit(idx) {\n      this.emailError = \"\";\n      const mail = this.editValue.trim().toLowerCase();\n      if (!this.isValidEmail(mail)) {\n        this.emailError = \"Email sửa không hợp lệ.\";\n        return;\n      }\n      const dup = this.cfg.email.recipients.some((m, i) => i !== idx && m === mail);\n      if (dup) {\n        this.emailError = \"Email này đã tồn tại trong danh sách.\";\n        return;\n      }\n      this.cfg.email.recipients.splice(idx, 1, mail);\n      this.cancelEdit();\n      this.save();\n    },\n    removeEmail(idx) {\n      this.cfg.email.recipients.splice(idx, 1);\n      if (this.editIdx === idx) this.cancelEdit();\n      this.save();\n    },\n    save() {\n      this.send({ topic: \"save_settings\", payload: JSON.parse(JSON.stringify(this.cfg)) });\n      this.savedMsg = \"Đã lưu!\";\n      setTimeout(() => { this.savedMsg = \"\"; }, 2000);\n    },\n    resetDefault() {\n      this.cfg = {\n        colors: { safe: \"#00ff00\", warning: \"#ff5500\", alarm: \"#ff0000\" },\n        thresholds: { temp_warning: 35, temp_dry_warning: 32, hum_dry_warning: 50, mq2_alarm: 2000, alarm_hold_sec: 5 },\n        email: { enabled: true, cooldown_sec: 60, recipients: this.cfg.email.recipients }\n      };\n      this.save();\n    }\n  }\n};\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 540,
+        "y": 120,
+        "wires": [
+            [
+                "10554b430e3b7753"
+            ]
+        ]
+    },
+    {
+        "id": "10554b430e3b7753",
+        "type": "function",
+        "z": "4ae9ae8978b75446",
+        "name": "Save Settings",
+        "func": "if (msg.payload && msg.payload.colors && msg.payload.thresholds) {\n    global.set(\"pccc_settings\", msg.payload);\n    node.status({ fill: \"green\", shape: \"dot\", text: \"Saved settings\" });\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 120,
+        "wires": [
+            [
+                "b341b0b98899fdf8"
+            ]
+        ]
+    },
+    {
+        "id": "b341b0b98899fdf8",
+        "type": "link out",
+        "z": "4ae9ae8978b75446",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [],
+        "x": 885,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "1911a5c6beea2b56",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram Alert",
+        "func": "// Dán vào On Message của Function \"Telegram Alert\".\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst topic = msg.topic;\nif (![\"fire/dht\", \"fire/mq2\", \"fire/ir\"].includes(topic) || msg.retain === true) return null;\nif (!chatId || !env.get(\"TELEGRAM_URL\")) {\n    node.status({fill: \"red\", shape: \"ring\", text: !chatId ? \"Thiếu TELEGRAM_CHAT_ID\" : \"Thiếu TELEGRAM_URL\"});\n    return null;\n}\n\nlet data = msg.payload;\nif (Buffer.isBuffer(data)) data = data.toString();\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch { return null; }\n}\nfunction numeric(value) {\n    if (typeof value === \"string\" && value.trim()) value = Number(value);\n    return Number.isFinite(value) ? value : NaN;\n}\n\n// Ngưỡng thử nghiệm. Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.\nconst active = context.get(\"alertsV2\") || {};\nconst started = [], cleared = [];\nfunction update(key, trigger, reset, label, recovery) {\n    if (trigger && !active[key]) started.push(key);\n    if (trigger || (active[key] && !reset)) {\n        active[key] = label;\n    } else if (active[key]) {\n        delete active[key];\n        cleared.push(recovery);\n    }\n}\n\nif (topic === \"fire/mq2\") {\n    const value = numeric(data?.mq2 ?? data?.value ?? data);\n    if (!(value >= 0)) return null;\n    update(\"smoke\", value >= 600, value <= 550,\n        \"💨 Có dấu hiệu khói hoặc khí gas\", \"Tín hiệu khói hoặc khí gas đã giảm dưới mức cảnh báo.\");\n}\nif (topic === \"fire/ir\") {\n    const value = numeric(data?.ir_state ?? data);\n    if (value !== 0 && value !== 1) return null;\n    update(\"flame\", value === 1, value === 0,\n        \"🔥 Phát hiện dấu hiệu ngọn lửa\", \"Cảm biến không còn ghi nhận dấu hiệu ngọn lửa.\");\n}\nif (topic === \"fire/dht\") {\n    const t = numeric(data?.temperature_c ?? data);\n    const h = numeric(data?.humidity_pct);\n    if (Number.isFinite(t)) {\n        update(\"heat\", t >= 45, t <= 42,\n            \"🌡️ Nhiệt độ cao: \" + t + \"°C\", \"Nhiệt độ đã giảm còn \" + t + \"°C.\");\n    }\n    if (h >= 0 && h <= 100) {\n        update(\"wet\", h >= 80, h <= 75,\n            \"💧 Độ ẩm cao: \" + h + \"%\", \"Độ ẩm đã giảm còn \" + h + \"%.\");\n        update(\"dry\", h <= 30, h >= 35,\n            \"☀️ Độ ẩm thấp: \" + h + \"%\", \"Độ ẩm đã tăng lên \" + h + \"%.\");\n    }\n}\ncontext.set(\"alertsV2\", active);\nif (!started.length && !cleared.length) return null;\n\n// Ưu tiên tín hiệu lửa và khói trên màn hình khóa. Gộp các thay đổi cùng một mẫu.\nconst keys = [\"flame\", \"smoke\", \"heat\", \"wet\", \"dry\"].filter(key => active[key]);\nconst lines = keys.map(key => active[key]);\nnode.status(keys.length\n    ? {fill: \"red\", shape: \"dot\", text: lines.join(\" · \")}\n    : {fill: \"green\", shape: \"dot\", text: \"Đã hết cảnh báo\"});\nif (!keys.length) lines.push(\"✅ Đã hết các cảnh báo đang ghi nhận\");\nlines.push(...cleared);\nlines.push(new Date().toLocaleString(\"vi-VN\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\nreturn {payload: {chat_id: String(chatId), text: lines.join(\"\\n\")}};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 360,
+        "wires": [
+            [
+                "4c1d4df5b38a639b"
+            ]
+        ]
+    },
+    {
+        "id": "4c1d4df5b38a639b",
+        "type": "http request",
+        "z": "20a8c1f7841b2922",
+        "name": "Send Telegram",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "${TELEGRAM_URL}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1540,
+        "y": 360,
+        "wires": [
+            [
+                "850a61f8d9e366ba"
+            ]
+        ]
+    },
+    {
+        "id": "850a61f8d9e366ba",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram HTTP status",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "statusCode",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 360,
+        "wires": [],
+        "targetType": "msg"
+    },
+    {
+        "id": "a0649a06d56f0f60",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 alert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "620",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 100,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "767150022b8a48a9",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "300",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 160,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "a0e44e152108e660",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG High temperature",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":77,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 220,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "32f2990dfaa1b654",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Low humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":20}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 280,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
             ]
         ]
     },
