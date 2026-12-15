@@ -126,7 +126,7 @@ void applyLocalRiskLed() {
 
   // Dự phòng cục bộ khi mất Wi-Fi / MQTT
   bool isWarning = (!isnan(lastTempC) && lastTempC >= 35.0) ||
-                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= 32.0 && lastHumPct >= 50.0);
+                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= 32.0 && lastHumPct <= 45.0);
   if (isWarning) {
     setRgbColor(255, 200, 0);  // Vàng: Chú ý
   } else {

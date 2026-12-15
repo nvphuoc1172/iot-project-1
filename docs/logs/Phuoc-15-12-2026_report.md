@@ -41,7 +41,7 @@ Tổng hợp các thay đổi phần cứng, firmware ESP32 và luồng Node-RED
   - Thêm hàm `applyLocalRiskLed()` trong `src/sketch/sketch.ino`:
     - **Ưu tiên tuyệt đối:** Khi `irState == 1` (phát hiện lửa), bật ngay LED Đỏ `(255, 0, 0)` cục bộ không cần chờ độ trễ MQTT.
     - **Khi có MQTT:** Chạy đúng màu nhận từ Node-RED (`fire/rgb/cmd`).
-    - **Dự phòng khi mất Wi-Fi / MQTT:** Tự đánh giá 3 mức cục bộ (`IR = 1` → Đỏ; `temp >= 35°C` hoặc `temp >= 32°C && hum >= 50%` → Vàng; còn lại → Xanh lá).
+    - **Dự phòng khi mất Wi-Fi / MQTT:** Tự đánh giá 3 mức cục bộ (`IR = 1` → Đỏ; `temp >= 35°C` hoặc `temp >= 32°C && hum <= 45%` → Vàng; còn lại → Xanh lá).
   - Thêm `src/sketch/Wifi_test.ino` và sơ đồ mạch `docs/guides/sensors/mq2_circuit_diagram.png`.
 - **Thay đổi mới nhất trên `src/sketch/sketch.ino`:**
   - Thêm nén **Gamma 2.0** (`val = val * val / 255`) vào đầu hàm `setRgbColor()` để màu pha trung gian / vàng cam / pastel hiển thị đậm và chuẩn màu hơn trên LED RGB rời.
@@ -59,7 +59,7 @@ Tổng hợp các thay đổi phần cứng, firmware ESP32 và luồng Node-RED
   - **Màu LED cho 3 mức:** `safe` (`#00ff00`), `warning` (`#ff5500`), `alarm` (`#ff0000`).
   - **Ngưỡng cảm biến (Thresholds):**
     - `temp_warning`: `35°C`
-    - `temp_dry_warning`: `32°C`, `hum_dry_warning`: `50%`
+    - `temp_dry_warning`: `32°C`, `hum_dry_warning`: `45%` *(nóng + hanh khô: `hum <= 45%`)*
     - `mq2_alarm`: `2000` (ADC)
     - `alarm_hold_sec`: `5` giây (giữ trạng thái báo động chống nhấp nháy)
   - **Danh sách Email nhận cảnh báo (`email`):** công tắc bật/tắt, `cooldown_sec` (mặc định `60` giây), và danh sách nhiều `recipients` hỗ trợ đầy đủ **Thêm / Sửa / Xóa** trực tiếp trên giao diện `Settings Panel`.
