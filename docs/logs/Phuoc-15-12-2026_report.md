@@ -7,25 +7,24 @@ Tổng hợp các thay đổi phần cứng, firmware ESP32 và luồng Node-RED
 
 ## 1. Phần cứng & Bố trí sơ đồ chân ESP32 (NodeMCU-32S 38 chân)
 
-### 1.1. Chân đang sử dụng trong `src/sketch/sketch.ino`
-Gom toàn bộ các linh kiện đã lắp sang **hàng bên trái** (cùng hàng với `3V3`, `GND`, `5V / VIN`):
+### 1.1. Sơ đồ cổng các linh kiện ĐÃ MẮC phần cứng
 
-| Linh kiện | Chân ESP32 | Thay đổi / Ghi chú |
-|---|---|---|
-| Cảm biến lửa LM393 (`D0`) | **`GPIO 35`** | Giữ nguyên (`INPUT`, Active LOW, debounce 200 ms, nguồn `3V3`) |
-| Cảm biến nhiệt độ & độ ẩm DHT (`DATA`) | **`GPIO 32`** | Giữ nguyên (1-Wire, đọc mỗi 5 giây) |
-| LED RGB — Đỏ (`R`) | **`GPIO 25`** | Đổi từ `17 → 25` (PWM 5 kHz, 8-bit, qua trở 220 Ω) |
-| LED RGB — Xanh lá (`G`) | **`GPIO 26`** | Đổi từ `18 → 26` (PWM 5 kHz, 8-bit, qua trở 220 Ω) |
-| LED RGB — Xanh dương (`B`) | **`GPIO 27`** | Đổi từ `19 → 27` (PWM 5 kHz, 8-bit, qua trở 220 Ω) |
+| Linh kiện | Chân ESP32 | Hàng chân | Trạng thái trong `sketch.ino` | Ghi chú đấu nối |
+|---|---|---|---|---|
+| **Cảm biến lửa LM393 (`D0`)** | **`GPIO 35`** | Trái | ✅ Đã tích hợp | `INPUT`, Active LOW, debounce 200 ms, nguồn `3V3` |
+| **Cảm biến nhiệt ẩm DHT (`DATA`)** | **`GPIO 32`** | Trái | ✅ Đã tích hợp | 1-Wire, đọc mỗi 5 giây, nguồn `3V3` |
+| **LED RGB — Đỏ (`R`)** | **`GPIO 25`** | Trái | ✅ Đã tích hợp | PWM 5 kHz, 8-bit, Gamma 2.0, qua trở 220 Ω |
+| **LED RGB — Xanh lá (`G`)** | **`GPIO 26`** | Trái | ✅ Đã tích hợp | PWM 5 kHz, 8-bit, Gamma 2.0, qua trở 220 Ω |
+| **LED RGB — Xanh dương (`B`)** | **`GPIO 27`** | Trái | ✅ Đã tích hợp | PWM 5 kHz, 8-bit, Gamma 2.0, qua trở 220 Ω |
+| **Module Relay 5V (`IN`)** | **`GPIO 33`** | Trái | ⬜ Đã mắc, chờ ghép code | Nguồn `VCC = 5V`, sạch xung boot; LED đỏ minh họa bơm đấu qua tiếp điểm `COM–NO` (không tốn GPIO) |
+| **Nút nhấn khẩn cấp (Pull-down 10 kΩ)** | **`GPIO 13`** *(hoặc `19`)* | Trái *(hoặc Phải)* | ⬜ Đã mắc, chờ ghép code | Chân 1 → `3V3`; chân chéo góc → GPIO + 1 đầu trở 10 kΩ; đầu còn lại của trở → `GND` (`INPUT`) |
+| **Còi Buzzer 5V** | **`GPIO 22`** *(hoặc `14`)* | Phải *(hoặc Trái)* | ⬜ Đã mắc, chờ ghép code | Cực `(+)` → GPIO, cực `(-)` → `GND` (ưu tiên `GPIO 22` sạch xung boot) |
 
-### 1.2. Chân dự kiến cho các linh kiện tiếp theo (chưa tích hợp vào `sketch.ino`)
+### 1.2. Linh kiện CHƯA MẮC duy nhất: Cảm biến khí gas / khói MQ-2
 
-| Linh kiện | Chân ESP32 đề xuất | Ghi chú đấu nối |
-|---|---|---|
-| Module Relay 5V (`IN`) | **`GPIO 33`** | Hàng trái, sạch xung boot; nguồn `VCC = 5V`; LED đỏ minh họa bơm đấu qua tiếp điểm `COM–NO` (không tốn GPIO) |
-| Cảm biến khí gas/khói MQ-2 (`AO`) | **`GPIO 34`** | Hàng trái, ADC1 (an toàn khi bật Wi-Fi), bắt buộc qua cầu phân áp 1 kΩ – 2 kΩ |
-| Nút nhấn khẩn cấp (Pull-down 10 kΩ) | **`GPIO 13`** *(hoặc `19`)* | Chân nút 1 → `3V3`; chân chéo góc → dây tín hiệu GPIO + 1 đầu trở 10 kΩ; đầu còn lại của trở → `GND` |
-| Còi Buzzer 5V | **`GPIO 22`** *(hoặc `14`)* | Ưu tiên `GPIO 22` vì sạch xung lúc khởi động |
+| Linh kiện | Chân ESP32 dự kiến | Hàng chân | Tùy chọn sử dụng (`A0` / `D0`) |
+|---|---|---|---|
+| **Cảm biến MQ-2** | **`GPIO 34`** *(dự phòng: **`GPIO 36 (VP)`**, **`GPIO 39 (VN)`**)* | Trái | • **Nếu dùng ngõ Analog (`A0`):** cắm **`GPIO 34`** (thuộc ADC1, đọc `analogRead()` không bị ảnh hưởng khi bật Wi-Fi) — **bắt buộc qua cầu phân áp 1 kΩ – 2 kΩ** để hạ 5V về ≤ 3.3V.<br>• **Nếu dùng ngõ Digital (`D0`):** vẫn cắm được vào **`GPIO 34`** (hoặc **`GPIO 36` / `GPIO 39`**) để đọc `digitalRead()`, chỉnh ngưỡng bằng biến trở trên module (nhớ hạ áp 5V → 3.3V nếu module MQ-2 cấp nguồn 5V). |
 
 ### 1.3. Xử lý phần cứng thực tế
 - **Sửa lỗi ngắn mạch cụm nút nhấn Pull-down 10 kΩ:** Đổi đúng vai trò dây `GND` (nối vào đầu tự do của trở 10 kΩ) và dây `GPIO` (nối tại điểm giao giữa chân nút và điện trở) → hết hiện tượng sụt áp tắt đèn `PWR` của Relay khi nhấn nút.
