@@ -1,0 +1,2364 @@
+[
+    {
+        "id": "40627ea1e9b8069a",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "20a8c1f7841b2922",
+        "type": "tab",
+        "label": "Overview Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d5ae92a879728f3d",
+        "type": "tab",
+        "label": "History Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "65baaa34964ee14f",
+        "type": "tab",
+        "label": "Authentication Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "cee1e6a60b75f6a9",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "15cb48524a684942",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "565952082df63b7e",
+        "type": "mqtt-broker",
+        "name": "EMQX MQTT",
+        "broker": "cd04d911.aka.eu-central-1.emqxsl.com",
+        "port": "8883",
+        "tls": "15cb48524a684942",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "0402a71ec913854e",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "8178d6abc3991517",
+        "type": "mqtt-broker",
+        "name": "EMQX MQTT",
+        "broker": "cd04d911.aka.eu-central-1.emqxsl.com",
+        "port": "8883",
+        "tls": "0402a71ec913854e",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "bd9385c94a8d5a94",
+        "type": "ui-group",
+        "name": "Temperature (C)",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b5ca64fe2487da18",
+        "type": "ui-group",
+        "name": "Humidity (%)",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ddee96086590d8d7",
+        "type": "ui-group",
+        "name": "MQ-2",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2701513dc7fc1755",
+        "type": "ui-group",
+        "name": "IR State",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "65ca07e44fa17865",
+        "type": "ui-group",
+        "name": "History Controls",
+        "page": "3ec1e0854e826c77",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "59501f88c9cb8ac0",
+        "type": "ui-group",
+        "name": "History Charts",
+        "page": "3ec1e0854e826c77",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0511f11a6dec979b",
+        "type": "ui-group",
+        "name": "LED",
+        "page": "208ec784ccd4caf3",
+        "width": "3",
+        "height": "3",
+        "order": 5,
+        "showTitle": true,
+        "className": ".led-right {   grid-column-start: 7 !important; }",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "208ec784ccd4caf3",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "86b0d1d35f26d2ba",
+        "path": "/overview",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2d849a30f9e4f6c9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "3ec1e0854e826c77",
+        "type": "ui-page",
+        "name": "History",
+        "ui": "86b0d1d35f26d2ba",
+        "path": "/history",
+        "icon": "history",
+        "layout": "grid",
+        "theme": "b20f532e6bcd92e1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "86b0d1d35f26d2ba",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a4fb974894e11f96",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "b20f532e6bcd92e1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "2d849a30f9e4f6c9",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "69d8cdb0c54a1fc8",
+        "type": "sqlitedb",
+        "db": "${IOT_USERS_DB}",
+        "mode": "RW"
+    },
+    {
+        "id": "0843b847cc5df691",
+        "type": "ui-group",
+        "name": "Fire Spray (Relay)",
+        "page": "208ec784ccd4caf3",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d5cfef4343789b22",
+        "type": "mqtt in",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/dht",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8178d6abc3991517",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 280,
+        "wires": [
+            [
+                "5b2a5cae8c2aa330",
+                "6efd88e5a9264625",
+                "62ba1d8aa226dbd7",
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "5b2a5cae8c2aa330",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "DHT11 debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "a4626ad662f8b83f",
+        "type": "mqtt in",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/mq2",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8178d6abc3991517",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 240,
+        "y": 40,
+        "wires": [
+            [
+                "9d9d3d7849eb0858",
+                "723b5185bd4d85b5",
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "9d9d3d7849eb0858",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "MQ-2 debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 450,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "6c7df6b63320f494",
+        "type": "mqtt in",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/ir",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8178d6abc3991517",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 540,
+        "wires": [
+            [
+                "f89b4b32ba0d6e06",
+                "8af88458f344dc4a",
+                "d964897b9d152b92",
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "f89b4b32ba0d6e06",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "d964897b9d152b92",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Save Latest Sensors",
+        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\nreturn null; // Chỉ lưu tạm, không đẩy tiếp",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e8d08cd6af911a23",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test dht",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 220,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
+    },
+    {
+        "id": "ed1cfc01be53a52b",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test ir",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\": 1}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 340,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
+    },
+    {
+        "id": "4cee93ec95bf73df",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "test mq2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "620",
+        "payloadType": "num",
+        "x": 700,
+        "y": 100,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
+    },
+    {
+        "id": "bc495e003160b7f2",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "Every 16s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "16",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 290,
+        "y": 740,
+        "wires": [
+            [
+                "2526c9391d668862"
+            ]
+        ]
+    },
+    {
+        "id": "2526c9391d668862",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build ThingSpeak Request",
+        "func": "const WRITE_API_KEY = \"YTM0J3CTI3G8W1HQ \";\n\nconst latest = flow.get(\"latest_sensors\");\nif (!latest) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chua co du lieu\" });\n    return null;\n}\n\nconst params = [\"api_key=\" + encodeURIComponent(WRITE_API_KEY)];\n\nconst irToSend = (latest.ir_peak === 1) ? 1 : latest.ir_state;\n\nif (latest.temperature_c !== undefined)    params.push(\"field1=\" + latest.temperature_c);\nif (latest.humidity_pct !== undefined)     params.push(\"field2=\" + latest.humidity_pct);\nif (latest.mq2 !== undefined)              params.push(\"field3=\" + latest.mq2);\nif (irToSend !== undefined)                params.push(\"field4=\" + irToSend);\nif (latest.fire_spray_state !== undefined) params.push(\"field5=\" + latest.fire_spray_state);\n\n// Nếu chưa có trường cảm biến nào thì bỏ qua\nif (params.length === 1) {\n    return null;\n}\n\n// Reset đỉnh IR sau khi đã đưa vào gói gửi ThingSpeak\nif (latest.ir_peak === 1) {\n    latest.ir_peak = 0;\n    flow.set(\"latest_sensors\", latest);\n}\n\nmsg.method = \"GET\";\nmsg.url = \"https://api.thingspeak.com/update?\" + params.join(\"&\");\nmsg.payload = { ...latest, ir_sent: irToSend };\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Prepared \" + (params.length - 1) + \" fields (IR=\" + (irToSend ?? \"-\") + \")\" });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 740,
+        "wires": [
+            [
+                "fe27d96d91037a29"
+            ]
+        ]
+    },
+    {
+        "id": "fe27d96d91037a29",
+        "type": "http request",
+        "z": "20a8c1f7841b2922",
+        "name": "Send to ThingSpeak",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 840,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c0f51cd0383be2e2",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "ThingSpeak Response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "a78945d72f9159a6",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "5161197f05c05484",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build RGB Command",
+        "func": "\nlet state = flow.get(\"led_rgb_state\") || {\n    on: false,\n    mode: \"safe\",\n    r: 0,\n    g: 255,\n    b: 0\n};\n\nconst PRESETS = {\n    safe:    { r: 0,   g: 255, b: 0 },\n    warning: { r: 255, g: 180, b: 0 },\n    alarm:   { r: 255, g: 0,   b: 0 }\n};\n\nif (msg.topic === \"led_power\") {\n    state.on = Boolean(msg.payload);\n} else if (msg.topic === \"led_preset\") {\n    state.mode = String(msg.payload);\n    if (PRESETS[state.mode]) {\n        state.r = PRESETS[state.mode].r;\n        state.g = PRESETS[state.mode].g;\n        state.b = PRESETS[state.mode].b;\n    }\n} else if (msg.topic === \"led_color\" && typeof msg.payload === \"string\") {\n    const hex = msg.payload.replace(\"#\", \"\").trim();\n    if (/^[0-9a-fA-F]{6}$/.test(hex)) {\n        state.mode = \"custom\";\n        state.r = parseInt(hex.slice(0, 2), 16);\n        state.g = parseInt(hex.slice(2, 4), 16);\n        state.b = parseInt(hex.slice(4, 6), 16);\n    }\n}\n\nflow.set(\"led_rgb_state\", state);\n\nmsg.topic = \"fire/rgb/cmd\";\nmsg.payload = {\n    on: state.on,\n    mode: state.mode,\n    r: state.on ? state.r : 0,\n    g: state.on ? state.g : 0,\n    b: state.on ? state.b : 0\n};\n\nnode.status({\n    fill: state.on ? \"green\" : \"grey\",\n    shape: \"dot\",\n    text: `${state.on ? \"ON\" : \"OFF\"} | ${state.mode} (${msg.payload.r},${msg.payload.g},${msg.payload.b})`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 860,
+        "wires": [
+            [
+                "7cb5a217ad700fc2",
+                "c909e6e71c914035"
+            ]
+        ]
+    },
+    {
+        "id": "7cb5a217ad700fc2",
+        "type": "mqtt out",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/rgb/cmd",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8178d6abc3991517",
+        "x": 810,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "c909e6e71c914035",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "1911a5c6beea2b56",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram Alert",
+        "func": "// Dán vào On Message của Function \"Telegram Alert\".\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst topic = msg.topic;\nif (![\"fire/dht\", \"fire/mq2\", \"fire/ir\"].includes(topic) || msg.retain === true) return null;\nif (!chatId || !env.get(\"TELEGRAM_URL\")) {\n    node.status({fill: \"red\", shape: \"ring\", text: !chatId ? \"Thiếu TELEGRAM_CHAT_ID\" : \"Thiếu TELEGRAM_URL\"});\n    return null;\n}\n\nlet data = msg.payload;\nif (Buffer.isBuffer(data)) data = data.toString();\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch { return null; }\n}\nfunction numeric(value) {\n    if (typeof value === \"string\" && value.trim()) value = Number(value);\n    return Number.isFinite(value) ? value : NaN;\n}\n\n// Ngưỡng thử nghiệm. Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.\nconst active = context.get(\"alertsV2\") || {};\nconst started = [], cleared = [];\nfunction update(key, trigger, reset, label, recovery) {\n    if (trigger && !active[key]) started.push(key);\n    if (trigger || (active[key] && !reset)) {\n        active[key] = label;\n    } else if (active[key]) {\n        delete active[key];\n        cleared.push(recovery);\n    }\n}\n\nif (topic === \"fire/mq2\") {\n    const value = numeric(data?.mq2 ?? data?.value ?? data);\n    if (!(value >= 0)) return null;\n    update(\"smoke\", value >= 600, value <= 550,\n        \"💨 Có dấu hiệu khói hoặc khí gas\", \"Tín hiệu khói hoặc khí gas đã giảm dưới mức cảnh báo.\");\n}\nif (topic === \"fire/ir\") {\n    const value = numeric(data?.ir_state ?? data);\n    if (value !== 0 && value !== 1) return null;\n    update(\"flame\", value === 1, value === 0,\n        \"🔥 Phát hiện dấu hiệu ngọn lửa\", \"Cảm biến không còn ghi nhận dấu hiệu ngọn lửa.\");\n}\nif (topic === \"fire/dht\") {\n    const t = numeric(data?.temperature_c ?? data);\n    const h = numeric(data?.humidity_pct);\n    if (Number.isFinite(t)) {\n        update(\"heat\", t >= 45, t <= 42,\n            \"🌡️ Nhiệt độ cao: \" + t + \"°C\", \"Nhiệt độ đã giảm còn \" + t + \"°C.\");\n    }\n    if (h >= 0 && h <= 100) {\n        update(\"wet\", h >= 80, h <= 75,\n            \"💧 Độ ẩm cao: \" + h + \"%\", \"Độ ẩm đã giảm còn \" + h + \"%.\");\n        update(\"dry\", h <= 30, h >= 35,\n            \"☀️ Độ ẩm thấp: \" + h + \"%\", \"Độ ẩm đã tăng lên \" + h + \"%.\");\n    }\n}\ncontext.set(\"alertsV2\", active);\nif (!started.length && !cleared.length) return null;\n\n// Ưu tiên tín hiệu lửa và khói trên màn hình khóa. Gộp các thay đổi cùng một mẫu.\nconst keys = [\"flame\", \"smoke\", \"heat\", \"wet\", \"dry\"].filter(key => active[key]);\nconst lines = keys.map(key => active[key]);\nnode.status(keys.length\n    ? {fill: \"red\", shape: \"dot\", text: lines.join(\" · \")}\n    : {fill: \"green\", shape: \"dot\", text: \"Đã hết cảnh báo\"});\nif (!keys.length) lines.push(\"✅ Đã hết các cảnh báo đang ghi nhận\");\nlines.push(...cleared);\nlines.push(new Date().toLocaleString(\"vi-VN\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\nreturn {payload: {chat_id: String(chatId), text: lines.join(\"\\n\")}};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 360,
+        "wires": [
+            [
+                "4c1d4df5b38a639b"
+            ]
+        ]
+    },
+    {
+        "id": "4c1d4df5b38a639b",
+        "type": "http request",
+        "z": "20a8c1f7841b2922",
+        "name": "Send Telegram",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "${TELEGRAM_URL}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1540,
+        "y": 360,
+        "wires": [
+            [
+                "850a61f8d9e366ba"
+            ]
+        ]
+    },
+    {
+        "id": "850a61f8d9e366ba",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "Telegram HTTP status",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "statusCode",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "a0649a06d56f0f60",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 alert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "620",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 100,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "767150022b8a48a9",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG MQ-2 reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/mq2",
+        "payload": "300",
+        "payloadType": "num",
+        "x": 1060,
+        "y": 160,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "a0e44e152108e660",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG High temperature",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":77,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 220,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "32f2990dfaa1b654",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Low humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":20}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 280,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85d",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG High humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":87}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 340,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85e",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG DHT reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/dht",
+        "payload": "{\"temperature_c\":28,\"humidity_pct\":60}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 400,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f85f",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Flame alert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\":1}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 460,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "173cc77e42a0f860",
+        "type": "inject",
+        "z": "20a8c1f7841b2922",
+        "name": "TG Flame reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "fire/ir",
+        "payload": "{\"ir_state\":0}",
+        "payloadType": "json",
+        "x": 1060,
+        "y": 520,
+        "wires": [
+            [
+                "1911a5c6beea2b56"
+            ]
+        ]
+    },
+    {
+        "id": "6e18318922b4af23",
+        "type": "ui-text-input",
+        "z": "20a8c1f7841b2922",
+        "group": "0511f11a6dec979b",
+        "name": "",
+        "label": "Màu tùy chỉnh",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "topic": "led_color",
+        "topicType": "str",
+        "mode": "color",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 280,
+        "y": 1060,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "d3e2e689903d5e9a",
+        "type": "ui-dropdown",
+        "z": "20a8c1f7841b2922",
+        "group": "0511f11a6dec979b",
+        "name": "",
+        "label": "Mức trạng thái LED",
+        "tooltip": "",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "An toàn",
+                "value": "safe",
+                "type": "str"
+            },
+            {
+                "label": "Chú ý",
+                "value": "warning",
+                "type": "str"
+            },
+            {
+                "label": "Cảnh báo",
+                "value": "alarm",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "led_preset",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 270,
+        "y": 980,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "280d677226c0f98f",
+        "type": "ui-switch",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "label": "Bật / Tắt LED RGB",
+        "group": "0511f11a6dec979b",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "led_power",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 270,
+        "y": 860,
+        "wires": [
+            [
+                "a78945d72f9159a6",
+                "5161197f05c05484"
+            ]
+        ]
+    },
+    {
+        "id": "6efd88e5a9264625",
+        "type": "ui-text",
+        "z": "20a8c1f7841b2922",
+        "group": "bd9385c94a8d5a94",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "",
+        "label": "Temperature (C)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload.temperature_c",
+        "valueType": "msg",
+        "x": 520,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "62ba1d8aa226dbd7",
+        "type": "ui-text",
+        "z": "20a8c1f7841b2922",
+        "group": "b5ca64fe2487da18",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "",
+        "label": "Humidity (%)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": "24",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.humidity_pct",
+        "valueType": "msg",
+        "x": 510,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "723b5185bd4d85b5",
+        "type": "ui-text",
+        "z": "20a8c1f7841b2922",
+        "group": "ddee96086590d8d7",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "MQ-2",
+        "label": "text",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 440,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "8af88458f344dc4a",
+        "type": "ui-text",
+        "z": "20a8c1f7841b2922",
+        "group": "2701513dc7fc1755",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "IR State",
+        "label": "On  = 1, Off = 0, ",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.ir_state",
+        "valueType": "msg",
+        "x": 500,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "663f7c075488a5c5",
+        "type": "ui-switch",
+        "z": "20a8c1f7841b2922",
+        "name": "Bật / Tắt Phun nước (Relay)",
+        "label": "Bật / Tắt Phun nước (Relay)",
+        "group": "0843b847cc5df691",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "relay_cmd",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "x": 240,
+        "y": 1160,
+        "wires": [
+            [
+                "c5140cc6c32dfade"
+            ]
+        ]
+    },
+    {
+        "id": "c5140cc6c32dfade",
+        "type": "function",
+        "z": "20a8c1f7841b2922",
+        "name": "Build Relay Command",
+        "func": "// Chuẩn hóa giá trị từ ui-switch (nhận được cả 1/0, true/false, \"1\"/\"ON\")\nconst raw = msg.payload;\nconst isOn = (\n    raw === true ||\n    raw === 1 ||\n    raw === \"1\" ||\n    String(raw).toUpperCase() === \"ON\"\n);\nconst state = isOn ? 1 : 0;\n\n// Lưu lệnh gần nhất vào Flow Context để tiện theo dõi\nflow.set(\"relay_cmd_state\", state);\n\n// Đóng gói topic và payload JSON chuẩn để gửi lên MQTT ở Mũi tên 2\nmsg.topic = \"fire/relay/cmd\";\nmsg.payload = {\n    state: state\n};\n\n// Hiển thị trạng thái trực tiếp dưới chân node trong Editor\nnode.status({\n    fill: state === 1 ? \"green\" : \"grey\",\n    shape: \"dot\",\n    text: state === 1 ? \"CMD: ON (1)\" : \"CMD: OFF (0)\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1160,
+        "wires": [
+            [
+                "3bb08618fb6ced9c",
+                "05ee4172c0c33975"
+            ]
+        ]
+    },
+    {
+        "id": "05ee4172c0c33975",
+        "type": "mqtt out",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/relay/cmd",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8178d6abc3991517",
+        "x": 820,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "3bb08618fb6ced9c",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "48c6832a01676e97",
+        "type": "mqtt in",
+        "z": "20a8c1f7841b2922",
+        "name": "",
+        "topic": "fire/relay/cmd",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8178d6abc3991517",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 350,
+        "y": 1340,
+        "wires": [
+            [
+                "571ef87fbadc830d"
+            ]
+        ]
+    },
+    {
+        "id": "571ef87fbadc830d",
+        "type": "debug",
+        "z": "20a8c1f7841b2922",
+        "name": "verify",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 1340,
+        "wires": []
+    },
+    {
+        "id": "3fa932155e120362",
+        "type": "http request",
+        "z": "d5ae92a879728f3d",
+        "name": "Read ThingSpeak History",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.thingspeak.com/channels/<CHANNEL_ID>/feeds.json?api_key=<READ_API_KEY>&results=30",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "f7e09a323290d957"
+            ]
+        ]
+    },
+    {
+        "id": "95948e5771692db4",
+        "type": "inject",
+        "z": "d5ae92a879728f3d",
+        "name": "Test Load History",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "3fa932155e120362"
+            ]
+        ]
+    },
+    {
+        "id": "f7e09a323290d957",
+        "type": "function",
+        "z": "d5ae92a879728f3d",
+        "name": "Format ThingSpeak History",
+        "func": "const feeds = msg.payload && msg.payload.feeds;\nif (!Array.isArray(feeds)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Khong co mang feeds\" });\n    return null;\n}\n\nfunction extractField(fieldName) {\n    const points = [];\n    for (const item of feeds) {\n        const raw = item[fieldName];\n        if (raw !== null && raw !== undefined && raw !== \"\") {\n            const val = Number(raw);\n            const timeMs = new Date(item.created_at).getTime();\n            if (!Number.isNaN(val) && !Number.isNaN(timeMs)) {\n                points.push({ x: timeMs, y: val });\n            }\n        }\n    }\n    return points;\n}\n\nconst tempData = extractField(\"field1\");\nconst humData = extractField(\"field2\");\nconst mq2Data = extractField(\"field3\");\nconst irData = extractField(\"field4\");\nconst sprayData = extractField(\"field5\");\n\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Loaded \" + feeds.length + \" entries\" });\n\nreturn [\n    { topic: \"Temperature (°C)\", payload: tempData },\n    { topic: \"Humidity (%)\", payload: humData },\n    { topic: \"MQ-2\", payload: mq2Data },\n    { topic: \"IR Flame\", payload: irData },\n    { topic: \"Fire Spray State\", payload: sprayData }\n];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 120,
+        "wires": [
+            [
+                "49d3ac1e1de655f0"
+            ],
+            [
+                "486b56d4dcedae11"
+            ],
+            [
+                "7f362e00cf730e93"
+            ],
+            [
+                "e171421491094213"
+            ],
+            [
+                "b37f78b1bc403de7"
+            ]
+        ]
+    },
+    {
+        "id": "a7a115f79a41fb78",
+        "type": "ui-button",
+        "z": "d5ae92a879728f3d",
+        "group": "65ca07e44fa17865",
+        "name": "Reload History",
+        "label": "Reload History",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "3fa932155e120362"
+            ]
+        ]
+    },
+    {
+        "id": "49d3ac1e1de655f0",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Temperature (°C)",
+        "label": "Temperature (°C)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1030,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "486b56d4dcedae11",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Humidity (%)",
+        "label": "Humidity (%)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1010,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7f362e00cf730e93",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "MQ-2",
+        "label": "MQ-2",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e171421491094213",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "IR Flame",
+        "label": "IR Flame",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "step",
+        "x": 1000,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b37f78b1bc403de7",
+        "type": "ui-chart",
+        "z": "d5ae92a879728f3d",
+        "group": "59501f88c9cb8ac0",
+        "name": "Fire Spray State",
+        "label": "Fire Spray State",
+        "order": 5,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "step",
+        "x": 1020,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "876e2652e6785b37",
+        "type": "inject",
+        "z": "65baaa34964ee14f",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "22247260912c793d"
+            ]
+        ]
+    },
+    {
+        "id": "bb44949e25caa90e",
+        "type": "debug",
+        "z": "65baaa34964ee14f",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "dd57696aadac98a5",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Validate Register",
+        "func": "// 1. Lấy dữ liệu từ Form\nconst data = msg.payload || {};\n\nconst email = typeof data.email === \"string\"\n    ? data.email.trim().toLowerCase()\n    : \"\";\n\nconst password = data.password;\nconst confirmPassword = data.confirmPassword;\n\n// 2. Hàm trả về thông báo lỗi\nfunction sendError(message) {\n    msg.payload = message;\n    return [null, msg];\n}\n\n// 3. Kiểm tra email\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nif (!emailRegex.test(email)) {\n    return sendError(\"Email không hợp lệ!\");\n}\n\n// 4. Kiểm tra độ dài mật khẩu\nif (typeof password !== \"string\" || password.length < 8) {\n    return sendError(\"Mật khẩu phải có ít nhất 8 ký tự!\");\n}\n\n// 5. Kiểm tra xác nhận mật khẩu\nif (password !== confirmPassword) {\n    return sendError(\"Mật khẩu xác nhận không khớp!\");\n}\n\n// 6. Chuẩn bị dữ liệu hợp lệ cho bước tiếp theo\nmsg.payload = {\n    email: email,\n    password: password\n};\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 480,
+        "wires": [
+            [
+                "5fbb8799bdc7daa7"
+            ],
+            [
+                "6d61b78a0e5a4aeb"
+            ]
+        ]
+    },
+    {
+        "id": "5fbb8799bdc7daa7",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Prepare Email Check",
+        "func": "// Lưu tạm thông tin đăng ký trong message\nmsg.registerData = {\n    email: msg.payload.email,\n    password: msg.payload.password\n};\n\n// Chuẩn bị tham số truy vấn SQLite\nmsg.params = {\n    $email: msg.payload.email\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 420,
+        "wires": [
+            [
+                "87bf55155b1c5178"
+            ]
+        ]
+    },
+    {
+        "id": "f6c93fd35b9153e9",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Handle Email Result",
+        "func": "// Kiểm tra email đã tồn tại\nif (msg.payload.length > 0) {\n    msg.statusCode = 409;\n    delete msg.registerData;\n    delete msg.params;\n\n    msg.payload = \"Email này đã được đăng ký!\";\n    return [null, msg];\n}\n\n// Khôi phục dữ liệu đăng ký\nmsg.payload = msg.registerData;\n\n// Xóa dữ liệu tạm\ndelete msg.registerData;\ndelete msg.params;\n\n// Chuyển sang bước băm mật khẩu\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1300,
+        "y": 540,
+        "wires": [
+            [
+                "ba2d5f2ec561f9a6"
+            ],
+            [
+                "6d61b78a0e5a4aeb"
+            ]
+        ]
+    },
+    {
+        "id": "ba2d5f2ec561f9a6",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Hash Password",
+        "func": "const { email, password } = msg.payload;\n\n// Tạo chuỗi ngẫu nhiên 16 bytes\nconst salt = crypto.randomBytes(16).toString(\"hex\");\n\n// Xóa mật khẩu khỏi message\nmsg.payload = { email };\n\n// Băm mật khẩu bằng scrypt\ncrypto.scrypt(password, salt, 64, {\n    N: 131072,\n    r: 8,\n    p: 1,\n    maxmem: 256 * 1024 * 1024\n}, (err, derivedKey) => {\n\n    if (err) {\n        msg.statusCode = 500;\n        msg.payload = \"Lỗi xử lý mật khẩu!\";\n        node.send([null, msg]);\n        node.done();\n        return;\n    }\n\n    // Ghép salt và hash để lưu vào database\n    const hash = derivedKey.toString(\"hex\");\n\n    msg.payload = {\n        email: email,\n        password_hash: salt + \":\" + hash\n    };\n\n    node.send([msg, null]);\n    node.done();\n});\n\nreturn;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1580,
+        "y": 540,
+        "wires": [
+            [
+                "4eec726d9b405057"
+            ],
+            [
+                "6d61b78a0e5a4aeb"
+            ]
+        ]
+    },
+    {
+        "id": "4eec726d9b405057",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Prepare Insert",
+        "func": "msg.params = {\n    $email: msg.payload.email,\n    $password_hash: msg.payload.password_hash\n};\n\n// Xóa dữ liệu không cần thiết\ndelete msg.payload;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 520,
+        "wires": [
+            [
+                "a24f5c06bc91cac4"
+            ]
+        ]
+    },
+    {
+        "id": "9003cfbc59ededb0",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Register Result",
+        "func": "delete msg.params;\n\nif (Array.isArray(msg.payload) && msg.payload.length > 0) {\n    msg.statusCode = 201;\n    msg.payload = \"Đăng ký tài khoản thành công!\";\n    return [msg, null];\n}\n\nmsg.statusCode = 409;\nmsg.payload = \"Email này đã được đăng ký!\";\nreturn [null, msg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2200,
+        "y": 820,
+        "wires": [
+            [
+                "6d61b78a0e5a4aeb"
+            ],
+            [
+                "6d61b78a0e5a4aeb"
+            ]
+        ]
+    },
+    {
+        "id": "1bba08bd3ad0addc",
+        "type": "catch",
+        "z": "65baaa34964ee14f",
+        "name": "Catch Register Error",
+        "scope": [
+            "87bf55155b1c5178",
+            "a24f5c06bc91cac4",
+            "376b303230d129f2"
+        ],
+        "uncaught": false,
+        "x": 1110,
+        "y": 1180,
+        "wires": [
+            [
+                "7f83980b7f45bba4"
+            ]
+        ]
+    },
+    {
+        "id": "7f83980b7f45bba4",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Handle Database Error",
+        "func": "node.warn(\"Database error: \" + msg.error.source.name);\n\nmsg.statusCode = 500;\nmsg.payload = \"Lỗi hệ thống. Vui lòng thử lại sau!\";\n\ndelete msg.loginPassword;\ndelete msg.registerData;\ndelete msg.params;\ndelete msg.error;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1500,
+        "y": 1200,
+        "wires": [
+            [
+                "6d61b78a0e5a4aeb"
+            ]
+        ]
+    },
+    {
+        "id": "f778db7d9b4132c9",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Validate Login",
+        "func": "const data = msg.payload || {};\n\nconst email = typeof data.email === \"string\"\n    ? data.email.trim().toLowerCase()\n    : \"\";\n\nconst password = data.password;\n\n// Kiểm tra dữ liệu đầu vào\nif (!email || typeof password !== \"string\" || !password) {\n    msg.payload = \"Vui lòng nhập email và mật khẩu!\";\n    return [null, msg];\n}\n\n// Lưu tạm mật khẩu để xác thực\nmsg.loginPassword = password;\n\n// Chuẩn bị tham số truy vấn SQLite\nmsg.params = {\n    $email: email\n};\n\ndelete msg.payload;\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1440,
+        "wires": [
+            [
+                "376b303230d129f2"
+            ],
+            [
+                "92b0d0f1ecf747d3"
+            ]
+        ]
+    },
+    {
+        "id": "252beb3cca8aeab3",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Verify Password",
+        "func": "const user = msg.payload?.[0];\nconst password = msg.loginPassword;\n\n// Xóa dữ liệu nhạy cảm khỏi message\ndelete msg.loginPassword;\ndelete msg.params;\ndelete msg.payload;\n\n// Kiểm tra định dạng hash\nconst validHash = user &&\n    /^[a-f0-9]{32}:[a-f0-9]{128}$/.test(user.password_hash);\n\n// Tách salt và hash\nconst [salt, storedHash] = validHash\n    ? user.password_hash.split(\":\")\n    : [\"0\".repeat(32), \"0\".repeat(128)];\n\n// Băm lại mật khẩu vừa nhập\ncrypto.scrypt(password, salt, 64, {\n    N: 131072,\n    r: 8,\n    p: 1,\n    maxmem: 256 * 1024 * 1024\n}, (err, derivedKey) => {\n\n    if (err) {\n        msg.statusCode = 500;\n        msg.payload = \"Lỗi xác thực hệ thống!\";\n        node.send([null, msg]);\n        node.done();\n        return;\n    }\n\n    // So sánh hai hash\n    const isMatch = crypto.timingSafeEqual(\n        derivedKey,\n        Buffer.from(storedHash, \"hex\")\n    );\n\n    // Sai email hoặc mật khẩu\n    if (!validHash || !isMatch) {\n        msg.payload = \"Email hoặc mật khẩu không chính xác!\";\n        node.send([null, msg]);\n        node.done();\n        return;\n    }\n\n    // Đăng nhập hợp lệ\n    msg.payload = {\n        id: user.id,\n        email: user.email\n    };\n\n    node.send([msg, null]);\n    node.done();\n});\n\nreturn;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1020,
+        "y": 1520,
+        "wires": [
+            [
+                "3eefb6da4766b820"
+            ],
+            [
+                "92b0d0f1ecf747d3"
+            ]
+        ]
+    },
+    {
+        "id": "3eefb6da4766b820",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Login Success",
+        "func": "msg.statusCode = 200;\n\nmsg.payload = {\n    success: true,\n    message: \"Đăng nhập thành công!\",\n    user: {\n        id: msg.payload.id,\n        email: msg.payload.email\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1300,
+        "y": 1540,
+        "wires": [
+            [
+                "8749bb5b71f4a846"
+            ]
+        ]
+    },
+    {
+        "id": "a9370a1a184913cb",
+        "type": "http in",
+        "z": "65baaa34964ee14f",
+        "name": "Register API",
+        "url": "/api/register",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 270,
+        "y": 600,
+        "wires": [
+            [
+                "dd57696aadac98a5"
+            ]
+        ]
+    },
+    {
+        "id": "e358a50912e20d46",
+        "type": "http in",
+        "z": "65baaa34964ee14f",
+        "name": "Login API",
+        "url": "/api/login",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 260,
+        "y": 1560,
+        "wires": [
+            [
+                "f778db7d9b4132c9"
+            ]
+        ]
+    },
+    {
+        "id": "105d79a2fb51c673",
+        "type": "http response",
+        "z": "65baaa34964ee14f",
+        "name": "Register Response",
+        "statusCode": "",
+        "headers": {},
+        "x": 2730,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "6d61b78a0e5a4aeb",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Register API Result",
+        "func": "const message = msg.payload;\n\nconst success = msg.statusCode === 201;\n\nmsg.statusCode = msg.statusCode || 400;\n\nmsg.payload = {\n    success: success,\n    message: message\n};\n\ndelete msg.params;\ndelete msg.registerData;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2470,
+        "y": 1140,
+        "wires": [
+            [
+                "105d79a2fb51c673"
+            ]
+        ]
+    },
+    {
+        "id": "92b0d0f1ecf747d3",
+        "type": "function",
+        "z": "65baaa34964ee14f",
+        "name": "Login Failed",
+        "func": "msg.statusCode = msg.statusCode || 401;\n\nmsg.payload = {\n    success: false,\n    message: msg.payload\n};\n\ndelete msg.loginPassword;\ndelete msg.params;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1310,
+        "y": 1880,
+        "wires": [
+            [
+                "8749bb5b71f4a846"
+            ]
+        ]
+    },
+    {
+        "id": "8749bb5b71f4a846",
+        "type": "http response",
+        "z": "65baaa34964ee14f",
+        "name": "Login Response",
+        "statusCode": "",
+        "headers": {},
+        "x": 1700,
+        "y": 1800,
+        "wires": []
+    },
+    {
+        "id": "22247260912c793d",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "fixed",
+        "sql": "SELECT COUNT(*) AS total FROM users;",
+        "name": "Check Users",
+        "x": 510,
+        "y": 300,
+        "wires": [
+            [
+                "bb44949e25caa90e"
+            ]
+        ]
+    },
+    {
+        "id": "87bf55155b1c5178",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "SELECT id\nFROM users\nWHERE email = $email\nLIMIT 1;",
+        "name": "Check Email Exists",
+        "x": 1090,
+        "y": 480,
+        "wires": [
+            [
+                "f6c93fd35b9153e9"
+            ]
+        ]
+    },
+    {
+        "id": "a24f5c06bc91cac4",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO users (email, password_hash)\nVALUES ($email, $password_hash)\nON CONFLICT(email) DO NOTHING\nRETURNING id, email, created_at;",
+        "name": "Insert User",
+        "x": 1990,
+        "y": 680,
+        "wires": [
+            [
+                "9003cfbc59ededb0"
+            ]
+        ]
+    },
+    {
+        "id": "376b303230d129f2",
+        "type": "sqlite",
+        "z": "65baaa34964ee14f",
+        "mydb": "69d8cdb0c54a1fc8",
+        "sqlquery": "prepared",
+        "sql": "SELECT id, email, password_hash\nFROM users\nWHERE email = $email\nLIMIT 1;",
+        "name": "Find User",
+        "x": 820,
+        "y": 1440,
+        "wires": [
+            [
+                "252beb3cca8aeab3"
+            ]
+        ]
+    }
+]

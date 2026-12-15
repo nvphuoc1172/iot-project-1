@@ -18,15 +18,16 @@
                     "v": 4,
                     "tabs": [],
                     "primary": {
-                        "width": 300,
+                        "width": 233.997,
                         "top": {
                             "tabs": [
                                 "info",
                                 "help",
                                 "config",
-                                "context"
+                                "context",
+                                "dashboard-2.0"
                             ],
-                            "height": 302,
+                            "height": 303.65866600000004,
                             "hidden": false,
                             "active": "info"
                         },
@@ -39,12 +40,12 @@
                         }
                     },
                     "secondary": {
-                        "width": 210,
+                        "width": 353.984,
                         "top": {
                             "tabs": [
                                 "explorer"
                             ],
-                            "height": 302,
+                            "height": 303.65866600000004,
                             "hidden": false,
                             "active": "explorer"
                         },

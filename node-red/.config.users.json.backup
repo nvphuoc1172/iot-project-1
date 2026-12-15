@@ -6,7 +6,7 @@
                 "view-store-position": false,
                 "view-show-grid": true,
                 "view-snap-grid": true,
-                "view-grid-size": 20,
+                "view-grid-size": "20",
                 "view-node-status": true,
                 "view-node-info-icon": true,
                 "view-node-show-label": true,
@@ -18,15 +18,16 @@
                     "v": 4,
                     "tabs": [],
                     "primary": {
-                        "width": 300,
+                        "width": 233.997,
                         "top": {
                             "tabs": [
                                 "info",
                                 "help",
                                 "config",
-                                "context"
+                                "context",
+                                "dashboard-2.0"
                             ],
-                            "height": 302,
+                            "height": 303.65866600000004,
                             "hidden": false,
                             "active": "info"
                         },
@@ -39,12 +40,12 @@
                         }
                     },
                     "secondary": {
-                        "width": 210,
+                        "width": 398.997,
                         "top": {
                             "tabs": [
                                 "explorer"
                             ],
-                            "height": 302,
+                            "height": 303.65866600000004,
                             "hidden": false,
                             "active": "explorer"
                         },
@@ -57,6 +58,9 @@
                         }
                     }
                 }
+            },
+            "tours": {
+                "welcome": "5.0.7-git"
             }
         }
     }
