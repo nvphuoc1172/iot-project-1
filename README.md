@@ -6,13 +6,27 @@ Mô hình phục vụ học tập, sử dụng ESP32 để thu thập dữ liệ
 
 Phần phun nước được minh họa bằng relay điều khiển LED theo bảng chức năng trong proposal.
 
+## Chạy nhanh trên Windows
+
+Cài Node.js 24 kèm npm. Sau khi clone repo, mở PowerShell tại thư mục có `package.json` và chạy
+
+```powershell
+.\run.cmd
+```
+
+Lần đầu cần Internet để cài thư viện. Script nạp sẵn bốn tab từ [flows.json](src/node-red/json/flows.json) vào `.node-red-local/team`, rồi gọi `npm start` để tạo bảng SQLite và chạy Node-RED. Khi thấy `Started flows`, mở [Đăng ký](http://localhost:1880/account/register) hoặc [Đăng nhập](http://localhost:1880/account). Giữ terminal mở và nhấn Ctrl+C để dừng.
+
+Các lần sau dùng cùng lệnh. Nếu bản trong repo thay đổi sau khi pull, script giữ lại flow đã Deploy trên máy và báo khi hai bản khác nhau. Để dùng bản mới, dừng server, sao lưu bằng cách đổi tên thư mục `.node-red-local/team` rồi chạy lại và cấu hình lại thông tin kết nối. Không import chồng các tab.
+
+Mỗi máy cần tự cấu hình MQTT, ThingSpeak, Telegram và Gmail để dùng các dịch vụ đó. Giữ khóa và mật khẩu trong `.env` hoặc phần credentials của Node-RED trên máy.
+
 ## Thông báo Telegram cho ID 9
 
-Xem [cách cấu hình Telegram và thử cảnh báo](src/Thanh_14_12.md) trước khi chạy Node-RED. Nhánh Telegram trong Overview Flow dùng hai biến riêng trên từng máy, `TELEGRAM_URL` và `TELEGRAM_CHAT_ID`.
+Xem [cách cấu hình Telegram và thử cảnh báo](docs/logs/Thanh_14_12.md) trước khi chạy Node-RED. Nhánh Telegram trong Overview Flow dùng hai biến riêng trên từng máy, `TELEGRAM_URL` và `TELEGRAM_CHAT_ID`.
 
-## Chạy thử SQLite và Node-RED cho ID 11
+## Chạy thủ công khi không dùng run.cmd
 
-Chỉ cần import [flows.json](src/node-red/json/flows.json) một lần để có đủ ba tab. Xem [hướng dẫn của Thành](src/Thanh.md) nếu máy đã có flow cũ hoặc cần thử đăng nhập.
+Chỉ cần import [flows.json](src/node-red/json/flows.json) một lần để có đủ bốn tab. Xem [hướng dẫn của Thành](docs/logs/Thanh.md) nếu máy đã có flow cũ hoặc cần thử đăng nhập.
 
 Dùng Node.js 24 như máy đã kiểm thử. Mở terminal tại thư mục chứa `package.json` và chạy
 
@@ -24,14 +38,14 @@ npm start
 Chỉ chạy lại `npm ci` khi mới clone hoặc khi các gói thay đổi. Mỗi lần `npm start`, script [init.js](src/database/init.js) chạy [init.sql](src/database/init.sql) để tạo bảng `users` nếu chưa có. Có thể chạy riêng `npm run db:init`.
 
 1. Dùng một phiên Node-RED duy nhất tại [localhost:1880](http://localhost:1880). Nếu đã chạy bằng lệnh `node-red`, dừng phiên đó trước khi dùng `npm start`. Lệnh này dùng lại cấu hình, flow và thông tin kết nối trong `~/.node-red`, đồng thời đặt biến môi trường `IOT_USERS_DB` trỏ đến `src/database/users.db` của repo trên từng máy.
-2. Trong editor trống, nhấn Ctrl+I → **select a file to import** → chọn `src/node-red/json/flows.json` → **Import**. Kiểm tra đủ Overview Flow, History Flow và Authentication Flow. Cấu hình MQTT và ThingSpeak theo [hướng dẫn](src/Thuan-12-12-2026_report.md).
+2. Trong editor trống, nhấn Ctrl+I → **select a file to import** → chọn `src/node-red/json/flows.json` → **Import**. Kiểm tra đủ Overview Flow, History Flow, Authentication Flow và Settings Flow. Cấu hình MQTT và ThingSpeak theo [hướng dẫn](docs/logs/Thuan-12-12-2026_report.md).
 3. Nhấn Deploy. Trong Authentication Flow, bấm nút inject nối với `Check Users`. Debug hiển thị một phần tử có `total` bằng 0 trên database mới. Nếu đường dẫn sai, kiểm tra đã chạy bằng `npm start` tại repo.
 
 Mỗi máy có database riêng. Git bỏ qua database, file tạm SQLite và thư mục runtime. Khi chia sẻ flow, export JSON đã gỡ thông tin bí mật vào `src/node-red/json/`.
 
 ### Đăng nhập và đăng xuất (nâng cao #9)
 
-- Luôn khởi động bằng `npm start` trong repo. Lệnh `node-red` độc lập bỏ qua [cấu hình xác thực](src/node-red/settings.js). Nếu đã có đủ ba tab, không cần import lại.
+- Dùng `run.cmd` hoặc `npm start` trong repo. Lệnh `node-red` độc lập bỏ qua [cấu hình xác thực](src/node-red/settings.js). Nếu đã có đủ bốn tab, không cần import lại.
 - Mở [trang đăng nhập](http://localhost:1880/account) hoặc [tạo tài khoản](http://localhost:1880/account/register). Có thể dùng tài khoản SQLite đã tạo bằng flow cũ. Nút **Đăng xuất** nằm ở góc trên bên phải Dashboard.
 - [Giao diện](src/node-red/account.html) gửi POST tới `/api/register` hoặc `/api/login`. Authentication Flow đảm nhiệm kiểm tra dữ liệu, truy vấn SQLite, băm và so sánh mật khẩu bằng scrypt. Catch theo dõi ba node SQLite và trả HTTP 500 khi truy vấn lỗi. Giữ nguyên `msg.req` và `msg.res` qua các node, tránh Debug toàn bộ message vì có mật khẩu.
 - [Máy chủ](src/node-red/auth.js) chỉ cấp cookie HttpOnly, SameSite=Strict sau khi Login Response trả HTTP 200 với `success: true` và ID người dùng hợp lệ. Phiên lưu trong RAM tối đa 2 giờ, được kiểm tra khi tải Dashboard và kết nối Socket.IO. Tải lại trang vẫn giữ phiên. Đăng xuất, hết hạn hoặc khởi động lại sẽ hủy phiên. Dùng nhất quán tên máy `localhost` vì `127.0.0.1` có cookie riêng.
