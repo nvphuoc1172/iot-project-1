@@ -42,7 +42,8 @@ test('Node-RED login, HTTP and Socket.IO isolation and logout', { timeout: 60000
     fs.writeFileSync(path.join(dir, 'flows.json'), JSON.stringify(flow));
     const settings = path.join(root, 'src/node-red/settings.js');
     const child = spawn(process.execPath, [require.resolve('node-red/red.js'), '--port', '0', '--settings', settings],
-        { cwd: root, windowsHide: true, env: { ...process.env, IOT_NODE_RED_DIR: dir, IOT_USERS_DB: file } });
+        { cwd: root, windowsHide: true, env: { ...process.env, IOT_NODE_RED_DIR: dir, IOT_USERS_DB: file,
+            IOT_SETTINGS_FILE: path.join(dir, 'settings.json'), GMAIL_USER: '', GMAIL_APP_PASSWORD: '' } });
     let log = '';
     child.stdout.on('data', d => log += d);
     child.stderr.on('data', d => log += d);
@@ -92,6 +93,16 @@ test('Node-RED login, HTTP and Socket.IO isolation and logout', { timeout: 60000
     }
     await connect('', 'connect_error');
     await connect(cookie, 'connect');
+    const panel = flow.find(n => n.name === 'Settings Panel');
+    const settingsFile = path.join(dir, 'settings.json');
+    sockets[1].emit('widget-send', panel.id, { topic:'save_settings', payload:{
+        colors:{}, thresholds:{}, email:{enabled:false, recipients:['demo@example.test']}
+    }});
+    for (let i = 0; i < 50 && !fs.existsSync(settingsFile); i++) {
+        await new Promise(r => setTimeout(r, 100));
+    }
+    assert.ok(fs.existsSync(settingsFile), log);
+    assert.deepEqual(JSON.parse(fs.readFileSync(settingsFile)).email.recipients,['demo@example.test']);
     const disconnected = once(sockets[1], 'disconnect');
     if (process.env.IOT_CHROME_TEST === '1') await require('./browser-check')(origin, account);
     assert.equal((await request('/account/logout', cookie, {})).status, 303);

@@ -20,6 +20,21 @@ Các lần sau dùng cùng lệnh. Nếu bản trong repo thay đổi sau khi pu
 
 Mỗi máy cần tự cấu hình MQTT, ThingSpeak, Telegram và Gmail để dùng các dịch vụ đó. Giữ khóa và mật khẩu trong `.env` hoặc phần credentials của Node-RED trên máy.
 
+## Cảnh báo Gmail cho ID 10
+
+Tạo file `.env` cùng cấp với `run.cmd`. Thay hai giá trị mẫu bằng tài khoản gửi và mật khẩu ứng dụng Gmail trên máy của bạn.
+
+```dotenv
+GMAIL_USER=sender@example.com
+GMAIL_APP_PASSWORD=your_app_password
+```
+
+Khởi động lại bằng `.\run.cmd`. Script sao lưu và cập nhật sáu node Gmail và Settings của phiên bản cũ khi chúng còn nguyên bản. Nếu đã chỉnh các node này, script giữ nguyên bản tùy chỉnh và báo để bạn kiểm tra trước khi gộp. Giữ lại thư mục runtime để dùng tiếp cấu hình MQTT.
+
+Đăng nhập, mở [Settings](http://localhost:1880/dashboard/settings), bật gửi email và thêm địa chỉ nhận. Đợi “Đã lưu!” rồi tải lại trang để kiểm tra. Danh sách dùng chung trên máy chạy Node-RED và được lưu ở `src/database/settings.json`. File này và `.env` đều được Git bỏ qua.
+
+Thêm người nhận không gửi thư thử. Khi có dữ liệu cảm biến, hệ thống gửi thư lúc mức nguy cơ tăng, nhắc lại sau thời gian chờ nếu vẫn còn nguy cơ và gửi một lần khi trở về an toàn. Người nhận được đặt ở BCC. Xem trạng thái dưới node `Send Gmail Alert` trong Overview Flow. “Gmail chấp nhận” cho biết máy chủ SMTP đã nhận thư để chuyển tiếp, chưa xác nhận thư đã vào hộp thư đến.
+
 ## Thông báo Telegram cho ID 9
 
 Xem [cách cấu hình Telegram và thử cảnh báo](docs/logs/Thanh_14_12.md) trước khi chạy Node-RED. Nhánh Telegram trong Overview Flow dùng hai biến riêng trên từng máy, `TELEGRAM_URL` và `TELEGRAM_CHAT_ID`.

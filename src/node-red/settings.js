@@ -11,6 +11,10 @@ const dashboard = settings.dashboard || settings.ui || {};
 const chain = (...handlers) => handlers.flat().filter(Boolean);
 module.exports = {
     ...settings, userDir,
+    functionGlobalContext: {
+        ...settings.functionGlobalContext,
+        notifications: require('./notifications')(process.env)
+    },
     // The editor is for the local developer, not for LAN access.
     uiHost: '127.0.0.1',
     httpNodeAuth: chain(auth.router, settings.httpNodeAuth),

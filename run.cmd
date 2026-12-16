@@ -35,6 +35,7 @@ rem Keep local deployments and encrypted credentials across restarts.
 if not exist "%TARGET%" (
     copy /b "%SOURCE%" "%TARGET%" >nul || exit /b 1
 ) else (
+    node src\node-red\upgrade-email.js "%TARGET%" || exit /b 1
     fc /b "%SOURCE%" "%TARGET%" >nul || echo Local flows differ from the repo. Keeping "%TARGET%".
 )
 if not exist ".env" echo No .env file. Configure external services separately.
