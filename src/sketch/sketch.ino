@@ -11,6 +11,7 @@
 #define BUTTON_PIN 13  // Nút nhấn cục bộ (Pull-down: nhấn = HIGH; đổi từ G25 vì G25-27 đã dùng cho LED RGB)
 #define BUZZER_PIN 14  // Còi Active Buzzer (đổi từ G26 vì G25-27 đã dùng cho LED RGB)
 #define RELAY_PIN  33  // Module Relay 5V minh họa phun nước (Active HIGH: HIGH = bật, LOW = tắt)
+#define MQ2_PIN    34  // Cảm biến khói/gas MQ-2 chân AO qua cầu phân áp 1k-1k (ADC1)
 
 // Khai báo cho LM393 
 const unsigned long IR_DEBOUNCE_MS = 200;
@@ -20,9 +21,12 @@ int irState = 0;                   // Trạng thái đã lọc: 1 = có lửa, 0
 unsigned long irLastChangeMs = 0;  // Mốc thời gian tín hiệu bắt đầu đổi
 bool irStateChanged = false;       // Cờ báo trạng thái vừa thay đổi (dùng cho Mũi tên 2)
 
-// Khai báo cho nút nhấn cục bộ, ngưỡng cảm biến & còi (Chức năng 4)
+// Khai báo cho nút nhấn cục bộ, ngưỡng cảm biến mặc định & còi (Chức năng 4)
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
-const float TEMP_THRESHOLD_C = 45.0;  // Ngưỡng nhiệt độ cảnh báo cục bộ (°C), có thể chỉnh khi test
+const float TEMP_WARN_C      = 35.0;  // Ngưỡng nhiệt độ Chú ý (°C)
+const float TEMP_THRESHOLD_C = 45.0;  // Ngưỡng nhiệt độ Báo động (°C)
+const float TEMP_DRY_WARN_C  = 33.0;  // Ngưỡng khô nóng: nhiệt độ (°C)
+const float HUM_DRY_WARN_PCT = 45.0;  // Ngưỡng khô nóng: độ ẩm (%)
 const int BUZZER_ON  = HIGH;          // Active Buzzer: HIGH = kêu, LOW = tắt (đảo nếu module kích mức thấp)
 const int BUZZER_OFF = LOW;
 
@@ -32,6 +36,12 @@ unsigned long btnLastChangeMs = 0;    // Mốc thời gian tín hiệu nút bắ
 bool buttonPressed = false;           // Cờ báo sự kiện vừa nhấn nút (cạnh lên LOW -> HIGH)
 bool lastSensorAlarm = false;         // Trạng thái quá ngưỡng gần nhất để bắt sự kiện chuyển đổi
 bool buzzerState = false;             // Trạng thái hiện tại của còi: true = bật, false = tắt
+
+// Khai báo cho cảm biến khói/gas MQ-2 (cầu phân áp 1k-1k, dải ADC ~0 - 3100)
+const int MQ2_WARN_ADC  = 900;   // Ngưỡng cảnh báo nhẹ (LED vàng dự phòng cục bộ)
+const int MQ2_ALARM_ADC = 1650;  // Ngưỡng nguy hiểm (còi + LED đỏ cục bộ)
+const int MQ2_SAMPLES   = 10;    // Số mẫu lấy trung bình lọc nhiễu ADC
+int lastMq2Adc = 0;              // Giá trị ADC trung bình gần nhất của MQ-2
 
 // Khai báo cho Relay minh họa phun nước (Chức năng 2)
 const int RELAY_ON  = HIGH;           // Relay Active HIGH
@@ -50,6 +60,7 @@ const char* MQTT_PASSWORD  = "esp32123";
 const char* MQTT_CLIENT_ID = "esp32-dht-nhom12";
 
 const char* MQTT_TOPIC     = "fire/dht";
+const char* MQTT_TOPIC_MQ2 = "fire/mq2";
 const char* MQTT_TOPIC_IR = "fire/ir";
 const char* MQTT_TOPIC_RGB_CMD = "fire/rgb/cmd";
 const char* MQTT_TOPIC_RELAY_CMD   = "fire/relay/cmd";
@@ -135,22 +146,25 @@ void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
   #endif
 }
 
+bool isSensorOverThreshold();
+
 void applyLocalRiskLed() {
-  // Ưu tiên tuyệt đối: IR phát hiện lửa -> ép sang Đỏ NGAY LẬP TỨC (không chờ MQTT)
-  if (irState == 1) {
+  // Tầng 1 (Ưu tiên tuyệt đối): Báo động từ cảm biến hoặc còi/nút nhấn thủ công -> ép sang Đỏ NGAY LẬP TỨC
+  if (isSensorOverThreshold() || buzzerState) {
     setRgbColor(255, 0, 0);
     return;
   }
 
-  // Nếu có MQTT và đã nhận lệnh từ Node-RED -> chạy đúng màu Node-RED gửi xuống
+  // Tầng 2/3: Nếu có MQTT và đã nhận lệnh từ Node-RED -> chạy đúng màu Node-RED gửi xuống
   if (mqtt.connected() && hasMqttRgbCmd) {
     setRgbColor(mqttRgbR, mqttRgbG, mqttRgbB);
     return;
   }
 
   // Dự phòng cục bộ khi mất Wi-Fi / MQTT
-  bool isWarning = (!isnan(lastTempC) && lastTempC >= 35.0) ||
-                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= 32.0 && lastHumPct <= 45.0);
+  bool isWarning = (!isnan(lastTempC) && lastTempC >= TEMP_WARN_C) ||
+                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= TEMP_DRY_WARN_C && lastHumPct <= HUM_DRY_WARN_PCT) ||
+                   (lastMq2Adc >= MQ2_WARN_ADC);
   if (isWarning) {
     setRgbColor(255, 200, 0);  // Vàng: Chú ý
   } else {
@@ -235,6 +249,10 @@ void setup() {
   pinMode(RELAY_PIN, OUTPUT);
   digitalWrite(RELAY_PIN, RELAY_OFF);
 
+  analogReadResolution(12);
+  analogSetAttenuation(ADC_11db);
+  lastMq2Adc = analogRead(MQ2_PIN);
+
   tls.setCACert(ROOT_CA);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
 
@@ -310,6 +328,30 @@ void publishIrState(int state) {
   }
 }
 
+int readMq2Adc() {
+  long sum = 0;
+  for (int i = 0; i < MQ2_SAMPLES; i++) {
+    sum += analogRead(MQ2_PIN);
+  }
+  return (int)(sum / MQ2_SAMPLES);
+}
+
+void publishMq2Value(int adcValue) {
+  char payload[32];
+  snprintf(payload, sizeof(payload), "{\"mq2\":%d}", adcValue);
+
+  Serial.print("[MQ2] Payload: ");
+  Serial.println(payload);
+
+  if (!mqtt.connected()) {
+    Serial.println("[MQ2] Chua gui duoc vi MQTT chua ket noi.");
+  } else if (mqtt.publish(MQTT_TOPIC_MQ2, payload)) {
+    Serial.printf("[MQ2] Da gui len %s\n", MQTT_TOPIC_MQ2);
+  } else {
+    Serial.println("[MQ2] Gui MQTT that bai.");
+  }
+}
+
 void readButton(unsigned long now) {
   int raw = digitalRead(BUTTON_PIN);
 
@@ -328,9 +370,11 @@ void readButton(unsigned long now) {
 }
 
 bool isSensorOverThreshold() {
-  bool irAlarm = (irState == 1);
-  bool tempAlarm = (!isnan(lastTempC) && lastTempC >= TEMP_THRESHOLD_C);
-  return irAlarm || tempAlarm;
+  bool irAlarm         = (irState == 1);
+  bool mq2Alarm        = (lastMq2Adc >= MQ2_ALARM_ADC);
+  bool tempAlarm       = (!isnan(lastTempC) && lastTempC >= TEMP_THRESHOLD_C);
+  bool smolderingAlarm = (lastMq2Adc >= MQ2_WARN_ADC && !isnan(lastTempC) && lastTempC >= TEMP_WARN_C);
+  return irAlarm || mq2Alarm || tempAlarm || smolderingAlarm;
 }
 
 void updateBuzzer() {
@@ -357,9 +401,10 @@ void updateBuzzer() {
     Serial.printf("[BUZZER] Nut nhan toggle -> %s\n", buzzerState ? "BAT" : "TAT");
   }
 
-  // 3. Xuất tín hiệu ra chân Buzzer
+  // 3. Xuất tín hiệu ra chân Buzzer và đồng bộ LED RGB ngay lập tức
   if (changed) {
     digitalWrite(BUZZER_PIN, buzzerState ? BUZZER_ON : BUZZER_OFF);
+    applyLocalRiskLed();
   }
 }
 
@@ -393,6 +438,7 @@ void loop() {
       Serial.println("Da ket noi EMQX.");
       publishIrState(irState);
       publishRelayState(relayState);
+      publishMq2Value(lastMq2Adc);
       mqtt.subscribe(MQTT_TOPIC_RGB_CMD);
       Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RGB_CMD);
       mqtt.subscribe(MQTT_TOPIC_RELAY_CMD);
@@ -425,13 +471,17 @@ void loop() {
   if (now - lastRead < SEND_INTERVAL_MS) return;
   lastRead = now;
 
+  // Đọc và gửi MQ-2 độc lập để lỗi DHT không làm gián đoạn MQ-2
+  lastMq2Adc = readMq2Adc();
+  publishMq2Value(lastMq2Adc);
+
   float temperature = dht.readTemperature();
   float humidity = dht.readHumidity();
 
   if (isnan(temperature) || isnan(humidity)) {
     Serial.println("Loi doc DHT. Kiem tra loai cam bien va day DATA.");
+    applyLocalRiskLed();
     return;
-
   }
   lastTempC = temperature;
   lastHumPct = humidity;
