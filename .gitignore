@@ -7,6 +7,7 @@ node_modules/
 /src/database/*.db*
 /src/database/*.sqlite*
 /src/database/settings.json
+/src/database/settings.json.tmp
 jspm_packages/
 
 # Các file log lỗi hệ thống

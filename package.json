@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/auth.test.js test/telegram.test.js",
+    "test": "node --test test/auth.test.js test/telegram.test.js test/notifications.test.js",
     "db:init": "node src/database/init.js",
     "prestart": "npm run db:init",
     "start": "node src/node-red/start.js --port 1880"
@@ -18,6 +18,7 @@
     "node-red": "^5.0.9",
     "node-red-node-email": "^5.2.5",
     "node-red-node-sqlite": "^2.0.1",
+    "nodemailer": "^9.0.3",
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
