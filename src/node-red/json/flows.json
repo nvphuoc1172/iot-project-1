@@ -1428,7 +1428,7 @@
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
-        "url": "https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?api_key=${THINGSPEAK_READ_API_KEY}&results=30",
+        "url": "",
         "tls": "",
         "persist": false,
         "proxy": "",
@@ -1436,8 +1436,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 450,
-        "y": 120,
+        "x": 730,
+        "y": 140,
         "wires": [
             [
                 "f7e09a323290d957"
@@ -1465,11 +1465,11 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 190,
-        "y": 200,
+        "x": 150,
+        "y": 220,
         "wires": [
             [
-                "3fa932155e120362"
+                "980f74acc4aa5c5c"
             ]
         ]
     },
@@ -1485,8 +1485,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 740,
-        "y": 120,
+        "x": 1020,
+        "y": 140,
         "wires": [
             [
                 "49d3ac1e1de655f0"
@@ -1540,7 +1540,7 @@
         "y": 120,
         "wires": [
             [
-                "3fa932155e120362"
+                "980f74acc4aa5c5c"
             ]
         ]
     },
@@ -1600,8 +1600,8 @@
         "height": "4",
         "className": "",
         "interpolation": "linear",
-        "x": 1030,
-        "y": 60,
+        "x": 1310,
+        "y": 80,
         "wires": [
             []
         ]
@@ -1662,8 +1662,8 @@
         "height": "4",
         "className": "",
         "interpolation": "linear",
-        "x": 1010,
-        "y": 120,
+        "x": 1290,
+        "y": 140,
         "wires": [
             []
         ]
@@ -1724,8 +1724,8 @@
         "height": "4",
         "className": "",
         "interpolation": "linear",
-        "x": 990,
-        "y": 180,
+        "x": 1270,
+        "y": 200,
         "wires": [
             []
         ]
@@ -1786,8 +1786,8 @@
         "height": "4",
         "className": "",
         "interpolation": "step",
-        "x": 1000,
-        "y": 240,
+        "x": 1280,
+        "y": 260,
         "wires": [
             []
         ]
@@ -1848,10 +1848,30 @@
         "height": "4",
         "className": "",
         "interpolation": "step",
-        "x": 1020,
-        "y": 300,
+        "x": 1300,
+        "y": 320,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "980f74acc4aa5c5c",
+        "type": "function",
+        "z": "d5ae92a879728f3d",
+        "name": "Build History URL",
+        "func": "const channelId = env.get(\"THINGSPEAK_CHANNEL_ID\");\nconst readKey = env.get(\"THINGSPEAK_READ_API_KEY\");\n\nif (!channelId || !readKey) {\n    node.error(\"Thiếu cấu hình ThingSpeak\");\n    return null;\n}\n\nmsg.method = \"GET\";\nmsg.url = `https://api.thingspeak.com/channels/${channelId}/feeds.json?api_key=${encodeURIComponent(readKey)}&results=30`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "3fa932155e120362"
+            ]
         ]
     },
     {
