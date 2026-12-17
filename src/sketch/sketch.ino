@@ -71,6 +71,7 @@ float lastTempC = NAN;
 float lastHumPct = NAN;
 bool hasMqttRgbCmd = false;
 int mqttRgbR = 0, mqttRgbG = 0, mqttRgbB = 0;
+int alarmRgbR = 255, alarmRgbG = 0, alarmRgbB = 0;  // Màu báo động đồng bộ từ Settings (mặc định Đỏ)
 
 int rgbR = 0, rgbG = 0, rgbB = 0;
 const int PIN_RED   = 25;
@@ -149,9 +150,9 @@ void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
 bool isSensorOverThreshold();
 
 void applyLocalRiskLed() {
-  // Tầng 1 (Ưu tiên tuyệt đối): Báo động từ cảm biến hoặc còi/nút nhấn thủ công -> ép sang Đỏ NGAY LẬP TỨC
+  // Tầng 1 (Ưu tiên tuyệt đối): Báo động từ cảm biến hoặc còi/nút nhấn thủ công -> bật màu Báo động (đồng bộ từ Settings) NGAY LẬP TỨC
   if (isSensorOverThreshold() || buzzerState) {
-    setRgbColor(255, 0, 0);
+    setRgbColor(alarmRgbR, alarmRgbG, alarmRgbB);
     return;
   }
 
@@ -214,8 +215,14 @@ void onMqttMessage(char* topic, byte* payload, unsigned int length) {
     mqttRgbR = rgbR;
     mqttRgbG = rgbG;
     mqttRgbB = rgbB;
+    if (message.indexOf("\"alarm_r\"") >= 0) {
+      alarmRgbR = extractJsonInt(message, "alarm_r");
+      alarmRgbG = extractJsonInt(message, "alarm_g");
+      alarmRgbB = extractJsonInt(message, "alarm_b");
+    }
     hasMqttRgbCmd = true;
-    Serial.printf("[RGB] Da nhan mau: R=%d, G=%d, B=%d\n", rgbR, rgbG, rgbB);
+    Serial.printf("[RGB] Da nhan mau: R=%d, G=%d, B=%d | Alarm=(%d,%d,%d)\n",
+                  rgbR, rgbG, rgbB, alarmRgbR, alarmRgbG, alarmRgbB);
     applyLocalRiskLed();
   } else if (String(topic) == MQTT_TOPIC_RELAY_CMD) {
     bool newState = false;
