@@ -17,7 +17,16 @@ function numeric(value) {
     return Number.isFinite(value) ? value : NaN;
 }
 
-// Ngưỡng thử nghiệm. Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.
+// Đọc ngưỡng từ Settings (fallback về giá trị mặc định nếu chưa có).
+const tCfg = (typeof global !== "undefined" && typeof global.get === "function"
+    ? global.get("pccc_settings")?.thresholds
+    : null) || {};
+const mq2Trigger = Number.isFinite(Number(tCfg.mq2_alarm)) ? Number(tCfg.mq2_alarm) : 1650;
+const mq2Reset = Math.max(0, mq2Trigger - 250);
+const tempTrigger = Number.isFinite(Number(tCfg.temp_alarm)) ? Number(tCfg.temp_alarm) : 45;
+const tempReset = tempTrigger - 3;
+
+// Mỗi cảnh báo có ngưỡng phục hồi riêng để tránh báo lặp.
 const active = context.get("alertsV2") || {};
 const started = [], cleared = [];
 function update(key, trigger, reset, label, recovery) {
@@ -33,7 +42,7 @@ function update(key, trigger, reset, label, recovery) {
 if (topic === "fire/mq2") {
     const value = numeric(data?.mq2 ?? data?.value ?? data);
     if (!(value >= 0)) return null;
-    update("smoke", value >= 600, value <= 550,
+    update("smoke", value >= mq2Trigger, value <= mq2Reset,
         "💨 Có dấu hiệu khói hoặc khí gas", "Tín hiệu khói hoặc khí gas đã giảm dưới mức cảnh báo.");
 }
 if (topic === "fire/ir") {
@@ -46,7 +55,7 @@ if (topic === "fire/dht") {
     const t = numeric(data?.temperature_c ?? data);
     const h = numeric(data?.humidity_pct);
     if (Number.isFinite(t)) {
-        update("heat", t >= 45, t <= 42,
+        update("heat", t >= tempTrigger, t <= tempReset,
             "🌡️ Nhiệt độ cao: " + t + "°C", "Nhiệt độ đã giảm còn " + t + "°C.");
     }
     if (h >= 0 && h <= 100) {

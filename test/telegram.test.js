@@ -40,3 +40,21 @@ test('Telegram simulation suppresses repeats and clears only after recovery', ()
         assert.match(press('DHT reset'), /✅/);
     }
 });
+
+test('Telegram alert follows dynamic thresholds from Settings', () => {
+    const run = new Function('msg', 'context', 'env', 'node', 'global', alert.func);
+    const ctx = new Map();
+    const env = new Map([['TELEGRAM_CHAT_ID', '123'], ['TELEGRAM_URL', 'https://example.invalid']]);
+    const globalStore = new Map([['pccc_settings', {thresholds: {mq2_alarm: 1200, temp_alarm: 40}}]]);
+    const send = (topic, payload) => run({topic, payload}, ctx, env, {status() {}}, globalStore)?.payload.text;
+
+    assert.equal(send('fire/mq2', {mq2: 1150}), undefined);
+    assert.match(send('fire/mq2', {mq2: 1250}), /khói/);
+    assert.equal(send('fire/mq2', {mq2: 1000}), undefined);
+    assert.match(send('fire/mq2', {mq2: 950}), /✅/);
+
+    assert.equal(send('fire/dht', {temperature_c: 39, humidity_pct: 60}), undefined);
+    assert.match(send('fire/dht', {temperature_c: 40, humidity_pct: 60}), /Nhiệt độ cao/);
+    assert.equal(send('fire/dht', {temperature_c: 38, humidity_pct: 60}), undefined);
+    assert.match(send('fire/dht', {temperature_c: 37, humidity_pct: 60}), /✅/);
+});
