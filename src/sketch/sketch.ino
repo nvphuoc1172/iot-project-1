@@ -23,10 +23,11 @@ bool irStateChanged = false;       // Cờ báo trạng thái vừa thay đổi 
 
 // Khai báo cho nút nhấn cục bộ, ngưỡng cảm biến mặc định & còi (Chức năng 4)
 const unsigned long BUTTON_DEBOUNCE_MS = 50;
-const float TEMP_WARN_C      = 35.0;  // Ngưỡng nhiệt độ Chú ý (°C)
-const float TEMP_THRESHOLD_C = 45.0;  // Ngưỡng nhiệt độ Báo động (°C)
-const float TEMP_DRY_WARN_C  = 33.0;  // Ngưỡng khô nóng: nhiệt độ (°C)
-const float HUM_DRY_WARN_PCT = 45.0;  // Ngưỡng khô nóng: độ ẩm (%)
+float tempWarnC     = 35.0;  // Ngưỡng nhiệt độ Chú ý (°C) — đồng bộ từ Settings
+float tempAlarmC    = 45.0;  // Ngưỡng nhiệt độ Báo động (°C) — đồng bộ từ Settings
+float tempDryWarnC  = 33.0;  // Ngưỡng khô nóng: nhiệt độ (°C) — đồng bộ từ Settings
+float humDryWarnPct = 45.0;  // Ngưỡng khô nóng: độ ẩm (%) — đồng bộ từ Settings
+const float TEMP_HYST_C = 1.5;   // Vùng trễ nhiệt độ (°C) chống rung ngưỡng
 const int BUZZER_ON  = HIGH;          // Active Buzzer: HIGH = kêu, LOW = tắt (đảo nếu module kích mức thấp)
 const int BUZZER_OFF = LOW;
 
@@ -36,10 +37,14 @@ unsigned long btnLastChangeMs = 0;    // Mốc thời gian tín hiệu nút bắ
 bool buttonPressed = false;           // Cờ báo sự kiện vừa nhấn nút (cạnh lên LOW -> HIGH)
 bool lastSensorAlarm = false;         // Trạng thái quá ngưỡng gần nhất để bắt sự kiện chuyển đổi
 bool buzzerState = false;             // Trạng thái hiện tại của còi: true = bật, false = tắt
+bool mq2AlarmLatched = false;         // Latch chống rung cho báo động MQ-2
+bool tempAlarmLatched = false;        // Latch chống rung cho báo động nhiệt độ
+bool smolderingAlarmLatched = false;  // Latch chống rung cho báo động âm ỉ (khói nhẹ + nhiệt tăng)
 
 // Khai báo cho cảm biến khói/gas MQ-2 (cầu phân áp 1k-1k, dải ADC ~0 - 3100)
-const int MQ2_WARN_ADC  = 900;   // Ngưỡng cảnh báo nhẹ (LED vàng dự phòng cục bộ)
-const int MQ2_ALARM_ADC = 1650;  // Ngưỡng nguy hiểm (còi + LED đỏ cục bộ)
+int mq2WarnAdc  = 900;   // Ngưỡng cảnh báo nhẹ — đồng bộ từ Settings
+int mq2AlarmAdc = 1650;  // Ngưỡng nguy hiểm — đồng bộ từ Settings
+const int MQ2_HYST_ADC = 100;  // Vùng trễ MQ-2 (ADC) chống rung ngưỡng
 const int MQ2_SAMPLES   = 10;    // Số mẫu lấy trung bình lọc nhiễu ADC
 int lastMq2Adc = 0;              // Giá trị ADC trung bình gần nhất của MQ-2
 
@@ -65,6 +70,7 @@ const char* MQTT_TOPIC_IR = "fire/ir";
 const char* MQTT_TOPIC_RGB_CMD = "fire/rgb/cmd";
 const char* MQTT_TOPIC_RELAY_CMD   = "fire/relay/cmd";
 const char* MQTT_TOPIC_RELAY_STATE = "fire/relay/state";
+const char* MQTT_TOPIC_THRESHOLDS_CMD = "fire/thresholds/cmd";
 
 // Giá trị cảm biến mới nhất & lệnh màu gần nhất từ Node-RED
 float lastTempC = NAN;
@@ -128,6 +134,19 @@ int extractJsonInt(const String& json, const char* key) {
   return constrain(json.substring(idx + pattern.length()).toInt(), 0, 255);
 }
 
+bool extractJsonFloat(const String& json, const char* key, float& outVal) {
+  String pattern = String("\"") + key + "\":";
+  int idx = json.indexOf(pattern);
+  if (idx < 0) return false;
+  int start = idx + pattern.length();
+  while (start < (int)json.length() && (json[start] == ' ' || json[start] == '\t')) start++;
+  if (start >= (int)json.length()) return false;
+  char c = json[start];
+  if (!((c >= '0' && c <= '9') || c == '-' || c == '.')) return false;
+  outVal = json.substring(start).toFloat();
+  return true;
+}
+
 void setRgbColor(uint8_t red, uint8_t green, uint8_t blue) {
   // Nén Gamma 2.0 giúp màu pha trung gian đậm và ít bị bạc trắng trên LED RGB
   red   = (uint16_t)red   * red   / 255;
@@ -163,9 +182,9 @@ void applyLocalRiskLed() {
   }
 
   // Dự phòng cục bộ khi mất Wi-Fi / MQTT
-  bool isWarning = (!isnan(lastTempC) && lastTempC >= TEMP_WARN_C) ||
-                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= TEMP_DRY_WARN_C && lastHumPct <= HUM_DRY_WARN_PCT) ||
-                   (lastMq2Adc >= MQ2_WARN_ADC);
+  bool isWarning = (!isnan(lastTempC) && lastTempC >= tempWarnC) ||
+                   (!isnan(lastTempC) && !isnan(lastHumPct) && lastTempC >= tempDryWarnC && lastHumPct <= humDryWarnPct) ||
+                   (lastMq2Adc >= mq2WarnAdc);
   if (isWarning) {
     setRgbColor(255, 200, 0);  // Vàng: Chú ý
   } else {
@@ -235,6 +254,35 @@ void onMqttMessage(char* topic, byte* payload, unsigned int length) {
       newState = (trimmed == "1" || trimmed == "ON" || trimmed == "TRUE");
     }
     setRelayState(newState);
+  } else if (String(topic) == MQTT_TOPIC_THRESHOLDS_CMD) {
+    float v = 0;
+    float newTempWarn = tempWarnC;
+    float newTempAlarm = tempAlarmC;
+    float newTempDry = tempDryWarnC;
+    float newHumDry = humDryWarnPct;
+    int newMq2Warn = mq2WarnAdc;
+    int newMq2Alarm = mq2AlarmAdc;
+
+    if (extractJsonFloat(message, "temp_warning", v) && v >= 0.0 && v <= 100.0) newTempWarn = v;
+    if (extractJsonFloat(message, "temp_alarm", v) && v >= 0.0 && v <= 100.0) newTempAlarm = v;
+    if (extractJsonFloat(message, "temp_dry_warning", v) && v >= 0.0 && v <= 100.0) newTempDry = v;
+    if (extractJsonFloat(message, "hum_dry_warning", v) && v >= 0.0 && v <= 100.0) newHumDry = v;
+    if (extractJsonFloat(message, "mq2_warning", v) && v >= 0.0 && v <= 4095.0) newMq2Warn = (int)v;
+    if (extractJsonFloat(message, "mq2_alarm", v) && v >= 0.0 && v <= 4095.0) newMq2Alarm = (int)v;
+
+    if (newTempAlarm >= newTempWarn && newMq2Alarm >= newMq2Warn) {
+      tempWarnC = newTempWarn;
+      tempAlarmC = newTempAlarm;
+      tempDryWarnC = newTempDry;
+      humDryWarnPct = newHumDry;
+      mq2WarnAdc = newMq2Warn;
+      mq2AlarmAdc = newMq2Alarm;
+      Serial.printf("[CFG] Dong bo nguong: T=%.1f/%.1f C, Dry=%.1f C/%.1f%%, MQ2=%d/%d\n",
+                    tempWarnC, tempAlarmC, tempDryWarnC, humDryWarnPct, mq2WarnAdc, mq2AlarmAdc);
+      applyLocalRiskLed();
+    } else {
+      Serial.println("[CFG] Bo qua nguong khong hop le (alarm < warning).");
+    }
   }
 }
 
@@ -376,15 +424,39 @@ void readButton(unsigned long now) {
   }
 }
 
+void refreshSensorAlarmLatches() {
+  if (mq2AlarmLatched) {
+    if (lastMq2Adc <= mq2AlarmAdc - MQ2_HYST_ADC) mq2AlarmLatched = false;
+  } else if (lastMq2Adc >= mq2AlarmAdc) {
+    mq2AlarmLatched = true;
+  }
+
+  if (isnan(lastTempC)) {
+    tempAlarmLatched = false;
+    smolderingAlarmLatched = false;
+  } else {
+    if (tempAlarmLatched) {
+      if (lastTempC <= tempAlarmC - TEMP_HYST_C) tempAlarmLatched = false;
+    } else if (lastTempC >= tempAlarmC) {
+      tempAlarmLatched = true;
+    }
+
+    if (smolderingAlarmLatched) {
+      if (lastMq2Adc <= mq2WarnAdc - MQ2_HYST_ADC || lastTempC <= tempWarnC - TEMP_HYST_C) {
+        smolderingAlarmLatched = false;
+      }
+    } else if (lastMq2Adc >= mq2WarnAdc && lastTempC >= tempWarnC) {
+      smolderingAlarmLatched = true;
+    }
+  }
+}
+
 bool isSensorOverThreshold() {
-  bool irAlarm         = (irState == 1);
-  bool mq2Alarm        = (lastMq2Adc >= MQ2_ALARM_ADC);
-  bool tempAlarm       = (!isnan(lastTempC) && lastTempC >= TEMP_THRESHOLD_C);
-  bool smolderingAlarm = (lastMq2Adc >= MQ2_WARN_ADC && !isnan(lastTempC) && lastTempC >= TEMP_WARN_C);
-  return irAlarm || mq2Alarm || tempAlarm || smolderingAlarm;
+  return (irState == 1) || mq2AlarmLatched || tempAlarmLatched || smolderingAlarmLatched;
 }
 
 void updateBuzzer() {
+  refreshSensorAlarmLatches();
   bool sensorAlarm = isSensorOverThreshold();
   bool changed = false;
 
@@ -450,6 +522,8 @@ void loop() {
       Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RGB_CMD);
       mqtt.subscribe(MQTT_TOPIC_RELAY_CMD);
       Serial.printf("Da subscribe %s\n", MQTT_TOPIC_RELAY_CMD);
+      mqtt.subscribe(MQTT_TOPIC_THRESHOLDS_CMD);
+      Serial.printf("Da subscribe %s\n", MQTT_TOPIC_THRESHOLDS_CMD);
     } else {
       Serial.printf("Loi ket noi MQTT: %d\n", mqtt.state());
     }
