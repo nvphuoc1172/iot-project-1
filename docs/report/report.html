@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo cáo cuối kỳ — Nhóm 12 — Hệ thống cảnh báo cháy và phun nước minh họa</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11.5pt;
+      line-height: 1.42;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+
+    /* ===== TRANG BÌA (tham khảo style Proposal ĐH KHTN) ===== */
+    .cover-page {
+      page-break-after: always;
+      height: 258mm;
+      border: 3px double #0b2e6e;
+      outline: 1.5px solid #0b2e6e;
+      outline-offset: -7px;
+      padding: 26mm 20mm 20mm 20mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    .cover-header p {
+      margin: 3px 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .cover-header .org-1 { font-size: 13pt; color: #0b2e6e; }
+    .cover-header .org-2 { font-size: 13.5pt; color: #0b2e6e; }
+    .cover-header .org-3 { font-size: 12.5pt; color: #111827; margin-top: 4px; }
+
+    .cover-divider {
+      width: 45%;
+      height: 1.5px;
+      background: #0b2e6e;
+      margin: 12px auto 0 auto;
+    }
+
+    .cover-logo {
+      margin: 8px auto 0 auto;
+      text-align: center;
+    }
+    .cover-logo img {
+      width: 185px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cover-title-block {
+      margin: 10px 0;
+    }
+    .cover-course {
+      font-size: 12pt;
+      font-style: italic;
+      color: #374151;
+      margin: 0 0 6px 0;
+    }
+    .cover-main-title {
+      font-size: 20pt;
+      font-weight: bold;
+      color: #8b1e1e;
+      text-transform: uppercase;
+      margin: 6px 0 12px 0;
+      letter-spacing: 0.6px;
+    }
+    .cover-project-label {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #374151;
+      margin: 10px 0 4px 0;
+    }
+    .cover-project-name {
+      font-size: 15.5pt;
+      font-weight: bold;
+      color: #0b2e6e;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .cover-info {
+      text-align: left;
+      width: 90%;
+      margin: 0 auto;
+      font-size: 12pt;
+      line-height: 1.6;
+    }
+    .cover-info table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .cover-info td {
+      padding: 4px 6px;
+      border: none;
+      vertical-align: top;
+      font-size: 12pt;
+    }
+    .cover-info .label {
+      font-weight: bold;
+      white-space: nowrap;
+      width: 1%;
+      padding-right: 16px;
+    }
+
+    .cover-footer {
+      font-size: 12pt;
+      font-style: italic;
+      color: #1f2937;
+    }
+
+    /* ===== NỘI DUNG CHÍNH ===== */
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #4b5563;
+      border-bottom: 0.75px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    h2.section-title {
+      font-size: 13.5pt;
+      font-weight: bold;
+      color: #0b2e6e;
+      margin: 16px 0 6px 0;
+      border-bottom: 1.5px solid #0b2e6e;
+      padding-bottom: 3px;
+    }
+
+    h3.sub-title {
+      font-size: 11.5pt;
+      font-weight: bold;
+      color: #8b1e1e;
+      margin: 12px 0 6px 0;
+    }
+
+    p.note {
+      font-size: 10.5pt;
+      font-style: italic;
+      color: #374151;
+      margin: 4px 0 8px 0;
+    }
+
+    /* ===== BẢNG ===== */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px 0;
+      font-size: 8.55pt;
+      line-height: 1.2;
+    }
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #374151;
+      padding: 2.5px 4.5px;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #e6edf7;
+      color: #0b2e6e;
+      font-weight: bold;
+      text-align: center;
+    }
+    table.data-table tr.group-row td {
+      background: #f3f4f6;
+      font-weight: bold;
+      font-style: italic;
+      color: #111827;
+      padding: 4px 6px;
+    }
+    table.data-table td.center {
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.data-table td.num {
+      text-align: center;
+      vertical-align: middle;
+      font-weight: bold;
+    }
+
+    /* ===== HÌNH ẢNH + CHÚ THÍCH TRỰC TIẾP ===== */
+    .figure-block {
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .figure-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .figure-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .figure-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .img-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 4px;
+      background: #fafafa;
+      position: relative;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .img-card img {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    .img-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .img-card.tall img {
+      max-height: 220px;
+      width: auto;
+      object-fit: contain;
+    }
+    .img-card.med img {
+      max-height: 175px;
+      width: auto;
+      object-fit: contain;
+    }
+    .img-card.full img {
+      max-height: 295px;
+      width: auto;
+      object-fit: contain;
+    }
+    .img-card.phone img {
+      max-height: 205px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Nhãn nổi trên ảnh */
+    .callout {
+      position: absolute;
+      background: rgba(11, 46, 110, 0.88);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: bold;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid #fff;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    }
+    .callout.red {
+      background: rgba(153, 27, 27, 0.9);
+    }
+    .callout.green {
+      background: rgba(22, 101, 52, 0.9);
+    }
+
+    .caption {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #1f2937;
+      margin-top: 4px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 7.8pt;
+      background: #e6edf7;
+      color: #0b2e6e;
+      border: 1px solid #93b4e0;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-weight: bold;
+    }
+
+    .placeholder-box {
+      border: 1.5px dashed #9ca3af;
+      background: #f9fafb;
+      padding: 20px 14px;
+      text-align: center;
+      color: #4b5563;
+      font-size: 10pt;
+      border-radius: 4px;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    ul.clean-list {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+      font-size: 10.2pt;
+    }
+    ul.clean-list li {
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TRANG 1: TRANG BÌA (2.1) ==================== -->
+  <div class="cover-page">
+    <div class="cover-header">
+      <p class="org-1">Đại học Quốc gia Thành phố Hồ Chí Minh</p>
+      <p class="org-2">Trường Đại học Khoa học Tự nhiên</p>
+      <p class="org-3">Khoa Công nghệ Thông tin</p>
+      <div class="cover-divider"></div>
+    </div>
+
+    <div class="cover-logo">
+      <img src="images/hcmus_logo.png" alt="Logo Trường ĐH Khoa học Tự nhiên - ĐHQG-HCM" />
+    </div>
+
+    <div class="cover-title-block">
+      <p class="cover-course">Môn học: Nhập môn lập trình kết nối vạn vật — HK1/2026–2027</p>
+      <h1 class="cover-main-title">Báo cáo đồ án cuối kỳ</h1>
+      <p class="cover-project-label">ĐỀ TÀI:</p>
+      <p class="cover-project-name">Hệ thống cảnh báo cháy và phun nước minh họa</p>
+    </div>
+
+    <div class="cover-info">
+      <table>
+        <tr>
+          <td class="label">Mã số nhóm:</td>
+          <td><b>12</b></td>
+        </tr>
+        <tr>
+          <td class="label">Sinh viên thực hiện:</td>
+          <td>
+            Lê Nhật Thành — 23120357<br />
+            Nguyễn Văn Phước — 23120074<br />
+            Hà Công Thuận — 23120094
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Tên file nộp:</td>
+          <td><code>12_23120357_23120074_23120094_FINAL.PDF</code></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      Thành phố Hồ Chí Minh, năm 2026
+    </div>
+  </div>
+
+  <!-- ==================== TRANG 2: MỤC 2.2 ==================== -->
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h2 class="section-title">1. Danh sách các chức năng có trong sản phẩm</h2>
+  <p class="note">
+    Lưu ý: Theo quy định, nhóm sinh viên chỉ được phép Thêm/Xoá/Cập nhật tối đa 01 chức năng so với Thuyết minh dự án.
+    Toàn bộ 12 chức năng trong Thuyết minh dự án (Proposal) đều được giữ nguyên phạm vi và hoàn thiện đầy đủ trong sản phẩm cuối kỳ;
+    hệ thống giao tiếp giữa ESP32 và Node-RED qua giao thức <b>MQTT (EMQX Cloud, TLS 8883)</b>.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 34px;">ID</th>
+        <th>Thông tin chức năng</th>
+        <th style="width: 120px;">Sinh viên thực hiện</th>
+        <th style="width: 168px;">Có Cập nhật/Thêm mới/Xoá đi so với Thuyết minh dự án?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group-row">
+        <td colspan="4">Chức năng căn bản</td>
+      </tr>
+      <tr>
+        <td class="center">1</td>
+        <td>
+          <b>Cảm biến khói/gas MQ-2</b> (GPIO 34, ADC):<br />
+          MQ-2 → ESP32 → MQTT → Node-RED backend → Dashboard; hiển thị tín hiệu ADC tương đối.
+        </td>
+        <td class="center">Lê Nhật Thành<br />(23120357)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>
+          <b>Module Relay 1 kênh 5V + LED minh họa bơm nước</b> (GPIO 33):<br />
+          Dashboard → Node-RED backend → MQTT → ESP32 → Relay → LED; phản hồi trạng thái bật/tắt.
+        </td>
+        <td class="center">Hà Công Thuận<br />(23120094)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>
+          <b>Cảm biến nhiệt độ, độ ẩm DHT22</b> (GPIO 32):<br />
+          DHT22 → ESP32 → MQTT → Node-RED backend → Dashboard; hiển thị nhiệt độ (°C) và độ ẩm (%).
+        </td>
+        <td class="center">Nguyễn Văn Phước<br />(23120074)</td>
+        <td><b>Cập nhật (01):</b> Đổi phần cứng từ DHT11 dự kiến sang <b>DHT22</b> để đo chính xác hơn (luồng xử lý giữ nguyên).</td>
+      </tr>
+
+      <tr class="group-row">
+        <td colspan="4">Chức năng nâng cao</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td>
+          <b>[Nâng cao #1] Nút nhấn (GPIO 13) + Active Buzzer (GPIO 14):</b><br />
+          Nút nhấn → ESP32 → Buzzer; cảnh báo cục bộ không phụ thuộc Wi-Fi/MQTT.
+        </td>
+        <td class="center">Hà Công Thuận<br />(23120094)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td>
+          <b>[Nâng cao #2] Cảm biến lửa IR LM393</b> (GPIO 35):<br />
+          IR LM393 → ESP32 → MQTT → Node-RED backend → Dashboard; hiển thị trạng thái có/không lửa.
+        </td>
+        <td class="center">Nguyễn Văn Phước<br />(23120074)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">6</td>
+        <td>
+          <b>[Nâng cao #3] LED RGB 5mm</b> (GPIO 25, 26, 27 — PWM):<br />
+          Dashboard → Node-RED backend → MQTT → ESP32 → LED RGB; hỗ trợ bật/tắt, chế độ tự động theo mức cảnh báo và đổi màu thủ công.
+        </td>
+        <td class="center">Nguyễn Văn Phước<br />(23120074)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">7</td>
+        <td>
+          <b>[Nâng cao #4] Dịch vụ Cloud ThingSpeak (HTTP API):</b><br />
+          Node-RED lưu trữ dữ liệu cảm biến (Nhiệt độ, Độ ẩm, MQ-2, IR, Relay) kèm timestamp theo thời gian lên ThingSpeak.
+        </td>
+        <td class="center">Hà Công Thuận<br />(23120094)</td>
+        <td>Không đổi chức năng (chốt dịch vụ thực tế là <b>ThingSpeak</b> thay cho <i>Supabase dự kiến</i> trong Proposal).</td>
+      </tr>
+      <tr>
+        <td class="center">8</td>
+        <td>
+          <b>[Nâng cao #5] Dịch vụ Cloud ThingSpeak + Node-RED <code>ui-chart</code>:</b><br />
+          Node-RED đọc dữ liệu lịch sử từ ThingSpeak và hiển thị 5 biểu đồ (Nhiệt độ, Độ ẩm, MQ-2, IR Flame, Fire Spray State).
+        </td>
+        <td class="center">Hà Công Thuận<br />(23120094)</td>
+        <td>Không đổi chức năng (chốt dịch vụ thực tế là <b>ThingSpeak</b> thay cho <i>Supabase dự kiến</i> trong Proposal).</td>
+      </tr>
+      <tr>
+        <td class="center">9</td>
+        <td>
+          <b>[Nâng cao #6] Dịch vụ Telegram Bot API:</b><br />
+          Sự kiện cảnh báo → Node-RED → Telegram Bot API → gửi thông báo nhanh đến điện thoại.
+        </td>
+        <td class="center">Lê Nhật Thành<br />(23120357)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">10</td>
+        <td>
+          <b>[Nâng cao #7] Dịch vụ có sẵn Gmail SMTP:</b><br />
+          Sự kiện cảnh báo → Node-RED → gửi email cảnh báo khẩn cấp và email an toàn trở lại; danh sách người nhận cấu hình trên trang Settings.
+        </td>
+        <td class="center">Nguyễn Văn Phước<br />(23120074)</td>
+        <td>Không.</td>
+      </tr>
+      <tr>
+        <td class="center">11</td>
+        <td>
+          <b>[Nâng cao #9] Cơ sở dữ liệu SQLite (<code>users.db</code>) + Node-RED Auth:</b><br />
+          Đăng ký và đăng nhập xác thực trước khi truy cập Dashboard (<code>/account</code>, <code>/account/register</code>); mật khẩu băm bằng scrypt, quản lý phiên bằng cookie HttpOnly.
+        </td>
+        <td class="center">Lê Nhật Thành<br />(23120357)</td>
+        <td>Không đổi chức năng (chốt CSDL cục bộ <b>SQLite</b> thay cho <i>Supabase Auth dự kiến</i> trong Proposal).</td>
+      </tr>
+      <tr>
+        <td class="center">12</td>
+        <td>
+          <b>[Nâng cao #12] Dùng thư viện có sẵn: <code>WiFiManager</code>:</b><br />
+          ESP32 tự phát mạng cấu hình <code>FireAlarm-Setup</code> (<code>192.168.4.1</code>) để người dùng chọn Wi-Fi và nhập mật khẩu mới từ điện thoại.
+        </td>
+        <td class="center">Lê Nhật Thành<br />(23120357)</td>
+        <td>Không.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== MỤC 2.3: ẢNH CHỤP SẢN PHẨM ==================== -->
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h2 class="section-title">2. Ảnh chụp sản phẩm</h2>
+  <p class="note">
+    Mô hình sản phẩm thật được đóng gói thành 3 hộp gọn gàng: Hộp Cảm biến (trái), Hộp Cảnh báo (trên phải) và Hộp Valve/Phun nước minh họa (dưới phải).
+    Tên thiết bị được ghi chú trực tiếp trên từng hình.
+  </p>
+
+  <div class="figure-block">
+    <div class="img-card full">
+      <div class="img-wrap">
+        <img src="images/p01_tong_the.jpg" alt="Tổng thể sản phẩm" />
+        <span class="callout" style="top: 8%; left: 16%;">MQ-2 (G34)</span>
+        <span class="callout" style="top: 8%; left: 36%;">DHT22 (G32)</span>
+        <span class="callout" style="top: 44%; left: 35%;">IR LM393 (G35)</span>
+        <span class="callout red" style="top: 6%; left: 60%;">Buzzer (G14)</span>
+        <span class="callout green" style="top: 22%; left: 68%;">LED RGB (G25-27)</span>
+        <span class="callout red" style="top: 38%; left: 60%;">Nút nhấn (G13)</span>
+        <span class="callout" style="bottom: 18%; left: 68%;">LED báo phun nước (Relay G33)</span>
+      </div>
+      <div class="caption">Hình 1. Tổng thể mô hình sản phẩm thật nhìn từ bên ngoài (Hộp Cảm biến, Hộp Cảnh báo và Hộp Valve).</div>
+    </div>
+  </div>
+
+  <div class="figure-grid-3">
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p02_hop_cam_bien.jpg" alt="Hộp Cảm biến" />
+        <span class="callout" style="top: 12%; left: 26%;">MQ-2</span>
+        <span class="callout" style="top: 12%; left: 63%;">DHT22</span>
+        <span class="callout" style="bottom: 16%; left: 57%;">IR LM393</span>
+      </div>
+      <div class="caption">Hình 2a. Mặt ngoài Hộp Cảm biến.</div>
+    </div>
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p03_hop_canh_bao.jpg" alt="Hộp Cảnh báo" />
+        <span class="callout red" style="top: 16%; left: 52%;">Buzzer</span>
+        <span class="callout green" style="top: 42%; left: 54%;">LED RGB</span>
+        <span class="callout red" style="bottom: 18%; left: 54%;">Nút nhấn</span>
+      </div>
+      <div class="caption">Hình 2b. Mặt ngoài Hộp Cảnh báo.</div>
+    </div>
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p04_hop_valve.jpg" alt="Hộp Valve" />
+        <span class="callout" style="top: 56%; left: 40%;">LED báo phun nước</span>
+      </div>
+      <div class="caption">Hình 2c. Mặt ngoài Hộp Valve (minh họa phun nước).</div>
+    </div>
+  </div>
+
+  <div class="figure-grid-2">
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p05_in_cam_bien.jpg" alt="Bên trong Hộp Cảm biến" />
+        <span class="callout" style="top: 38%; left: 26%;">ESP32 + Expansion Shield</span>
+        <span class="callout" style="top: 14%; left: 60%;">Breadboard phân áp MQ-2</span>
+      </div>
+      <div class="caption">Hình 3a. Bên trong Hộp Cảm biến: bo ESP32, đế mở rộng và mạch đấu dây.</div>
+    </div>
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p06_nap_cam_bien.jpg" alt="Mặt sau nắp Hộp Cảm biến" />
+        <span class="callout" style="top: 38%; left: 32%;">MQ-2</span>
+        <span class="callout" style="top: 22%; left: 68%;">IR LM393</span>
+        <span class="callout" style="bottom: 18%; left: 68%;">DHT22</span>
+      </div>
+      <div class="caption">Hình 3b. Mặt sau nắp Hộp Cảm biến cố định MQ-2, DHT22, IR LM393 và sơ đồ chân GPIO.</div>
+    </div>
+  </div>
+
+  <div class="figure-grid-2">
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p07_in_canh_bao.jpg" alt="Bên trong Hộp Cảnh báo" />
+        <span class="callout" style="top: 40%; left: 28%;">Breadboard đấu nối</span>
+        <span class="callout green" style="bottom: 12%; left: 48%;">3 trở hạn dòng LED RGB</span>
+      </div>
+      <div class="caption">Hình 4a. Bên trong Hộp Cảnh báo và cụm điện trở cho LED RGB.</div>
+    </div>
+    <div class="img-card med">
+      <div class="img-wrap">
+        <img src="images/p09_nap_canh_bao_2.jpg" alt="Mặt sau nắp Hộp Cảnh báo" />
+        <span class="callout red" style="top: 22%; left: 34%;">Nút nhấn (Switch)</span>
+        <span class="callout red" style="bottom: 16%; left: 34%;">Buzzer</span>
+        <span class="callout green" style="top: 36%; left: 74%;">LED RGB</span>
+      </div>
+      <div class="caption">Hình 4b. Mặt sau nắp Hộp Cảnh báo cố định nút nhấn, Buzzer và LED RGB rời.</div>
+    </div>
+  </div>
+
+  <div class="figure-grid-2">
+    <div class="img-card tall">
+      <div class="img-wrap">
+        <img src="images/p10_in_valve.jpg" alt="Bên trong Hộp Valve" />
+        <span class="callout" style="top: 46%; left: 48%;">Module Relay 5V</span>
+        <span class="callout" style="top: 66%; left: 8%;">Trở hạn dòng</span>
+      </div>
+      <div class="caption">Hình 5a. Bên trong Hộp Valve: Module Relay 1 kênh 5V và mạch LED.</div>
+    </div>
+    <div class="img-card tall">
+      <div class="img-wrap">
+        <img src="images/p12_nap_led_rgb_1.jpg" alt="Chi tiết gắn LED RGB" />
+        <span class="callout green" style="top: 52%; left: 32%;">Khung giữ LED RGB</span>
+      </div>
+      <div class="caption">Hình 5b. Cận cảnh mặt sau nắp Hộp Cảnh báo khi cố định LED RGB.</div>
+    </div>
+  </div>
+
+  <!-- ==================== MỤC 2.4: ẢNH CHỤP WEBSITE ==================== -->
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h2 class="section-title">3. Ảnh chụp website và dịch vụ tích hợp</h2>
+  <p class="note">
+    Website được xây dựng trên <b>Node-RED Dashboard 2.0</b> kèm xác thực SQLite riêng. Mỗi hình ghi chú rõ chức năng tương ứng.
+  </p>
+
+  <h3 class="sub-title">3.1. Xác thực tài khoản (Nâng cao #9 — ID 11)</h3>
+  <div class="figure-grid-2">
+    <div class="img-card med">
+      <img src="images/w01_dang_nhap.png" alt="Trang Đăng nhập" />
+      <div class="caption">Hình 6a. Trang Đăng nhập (<code>/account</code>) — xác thực SQLite &amp; tạo phiên Dashboard.</div>
+      <div class="tag-row"><span class="tag">ID 11 · NC #9</span><span class="tag">SQLite Auth</span></div>
+    </div>
+    <div class="img-card med">
+      <img src="images/w02_dang_ky.png" alt="Trang Đăng ký" />
+      <div class="caption">Hình 6b. Trang Đăng ký (<code>/account/register</code>) — lưu tài khoản đã băm mật khẩu (scrypt).</div>
+      <div class="tag-row"><span class="tag">ID 11 · NC #9</span><span class="tag">Đăng ký</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">3.2. Trang Tổng quan — Overview (ID 1, 2, 3, 5, 6)</h3>
+  <div class="figure-block">
+    <div class="img-card full">
+      <img src="images/w03_tong_quan.jpg" alt="Trang Tổng quan Overview" />
+      <div class="caption">
+        Hình 7. Trang <b>Overview</b> (<code>/dashboard/overview</code>): hiển thị dữ liệu <b>MQ-2</b> (ID 1), <b>Nhiệt độ &amp; Độ ẩm DHT22</b> (ID 3),
+        <b>Trạng thái lửa IR</b> (ID 5); bảng điều khiển <b>LED RGB</b> (ID 6) và công tắc <b>Relay phun nước</b> (ID 2).
+      </div>
+      <div class="tag-row">
+        <span class="tag">ID 1: MQ-2</span>
+        <span class="tag">ID 2: Relay</span>
+        <span class="tag">ID 3: DHT22</span>
+        <span class="tag">ID 5: IR LM393</span>
+        <span class="tag">ID 6: LED RGB</span>
+      </div>
+    </div>
+    <p class="note" style="text-align: center;">
+      (Gợi ý trước khi nộp chính thức: có thể thay bằng ảnh chụp khi ESP32 đang gửi số liệu thật lên các ô MQ-2 / Nhiệt độ / Độ ẩm.)
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h3 class="sub-title">3.3. Trang Lịch sử dữ liệu — History (Nâng cao #4, #5 — ID 7, 8)</h3>
+  <div class="figure-block">
+    <div class="img-card full">
+      <img src="images/w04_lich_su.png" alt="Trang Lịch sử History" style="max-height: 290px;" />
+      <div class="caption">
+        Hình 8. Trang <b>History</b> (<code>/dashboard/history</code>): truy vấn dữ liệu đã lưu trên <b>ThingSpeak</b> (ID 7) và vẽ 5 biểu đồ
+        (Temperature, Humidity, MQ-2, IR Flame, Fire Spray State) kèm nút <b>Reload History</b> (ID 8).
+      </div>
+      <div class="tag-row"><span class="tag">ID 7 · NC #4: Lưu ThingSpeak</span><span class="tag">ID 8 · NC #5: Biểu đồ lịch sử</span></div>
+    </div>
+    <p class="note" style="text-align: center;">
+      (Gợi ý trước khi nộp chính thức: bấm “Reload History” khi đã có dữ liệu trên ThingSpeak để chụp lại ảnh có đường biểu đồ.)
+    </p>
+  </div>
+
+  <h3 class="sub-title">3.4. Trang Cài đặt — Settings (Cấu hình ngưỡng, màu LED &amp; Email ID 10)</h3>
+  <div class="figure-block">
+    <div class="img-card med">
+      <img src="images/w05_cai_dat.jpg" alt="Trang Cài đặt Settings" style="max-height: 215px;" />
+      <div class="caption">
+        Hình 9. Trang <b>Settings</b> (<code>/dashboard/settings</code>): chỉnh màu LED RGB theo 3 mức, ngưỡng cảnh báo DHT22/MQ-2
+        (đồng bộ xuống ESP32 qua MQTT) và quản lý danh sách Email nhận cảnh báo Gmail SMTP (ID 10).
+      </div>
+    </div>
+  </div>
+
+  <!-- Trang tiếp: Gmail + WiFiManager + Telegram -->
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h3 class="sub-title">3.5. Cảnh báo qua Email Gmail SMTP (Nâng cao #7 — ID 10)</h3>
+  <div class="figure-grid-2">
+    <div class="img-card med">
+      <img src="images/w10_gmail_canh_bao.png" alt="Gmail cảnh báo cháy" style="max-height: 170px;" />
+      <div class="caption">Hình 10a. Email cảnh báo cháy khẩn cấp gửi tự động qua Gmail SMTP.</div>
+    </div>
+    <div class="img-card med">
+      <img src="images/w11_gmail_an_toan.png" alt="Gmail an toàn" style="max-height: 170px;" />
+      <div class="caption">Hình 10b. Email thông báo hệ thống đã ổn định / an toàn trở lại.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">3.6. Cấu hình Wi-Fi bằng WiFiManager (Nâng cao #12 — ID 12)</h3>
+  <div class="figure-grid-4">
+    <div class="img-card phone">
+      <img src="images/w06_wifi_menu.jpg" alt="WiFiManager Menu" />
+      <div class="caption">Hình 11a. Mở portal <code>FireAlarm-Setup</code>, chọn <b>Configure WiFi</b>.</div>
+    </div>
+    <div class="img-card phone">
+      <img src="images/w07_wifi_chon_mang.jpg" alt="Chọn Wi-Fi" />
+      <div class="caption">Hình 11b. Chọn mạng (vd: <code>Redmi 13C 53DE</code>) và nhập mật khẩu.</div>
+    </div>
+    <div class="img-card phone">
+      <img src="images/w08_wifi_saving.jpg" alt="Saving Credentials" />
+      <div class="caption">Hình 11c. Lưu thông tin, ESP32 tiến hành kết nối.</div>
+    </div>
+    <div class="img-card phone">
+      <img src="images/w09_wifi_done.jpg" alt="Thoát AP cấu hình" />
+      <div class="caption">Hình 11d. Kết nối xong, thiết bị đóng AP cấu hình.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">3.7. Thông báo nhanh qua Telegram Bot (Nâng cao #6 — ID 9)</h3>
+  <div class="placeholder-box" style="padding: 16px 14px;">
+    <b>[Chèn ảnh chụp màn hình tin nhắn Telegram Bot cảnh báo cháy tại đây]</b><br />
+    (Nhớ giữ lại phần chú thích: <i>Hình 12. Thông báo cảnh báo cháy gửi về điện thoại qua Telegram Bot API — ID 9</i>.)
+  </div>
+
+  <!-- ==================== MỤC 2.5: ĐIỂM TỰ ĐÁNH GIÁ ==================== -->
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
+  </div>
+
+  <h2 class="section-title">4. Điểm đồ án do sinh viên tự đánh giá</h2>
+  <p class="note">
+    Dựa trên <i>Quy định đồ án cuối kỳ</i> (HK1/2026–2027), nhóm lập bảng điểm tổng kết tự đánh giá cho từng thành viên như sau
+    (thang điểm tối đa: Cơ bản <b>4.0</b> · Nâng cao <b>4.0</b> · Làm nhóm <b>1.0</b> · Báo cáo <b>1.0</b>; Tổng <b>10.0</b>):
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 40px;">STT</th>
+        <th>Tên thành viên (MSSV)</th>
+        <th style="width: 85px;">Điểm<br />cơ bản</th>
+        <th style="width: 85px;">Điểm<br />nâng cao</th>
+        <th style="width: 85px;">Điểm<br />làm nhóm</th>
+        <th style="width: 85px;">Điểm<br />báo cáo</th>
+        <th style="width: 72px;">Tổng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td>Lê Nhật Thành (23120357)</td>
+        <td class="num">4.0</td>
+        <td class="num">4.0</td>
+        <td class="num">1.0</td>
+        <td class="num">1.0</td>
+        <td class="num">10.0</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>Nguyễn Văn Phước (23120074)</td>
+        <td class="num">4.0</td>
+        <td class="num">4.0</td>
+        <td class="num">1.0</td>
+        <td class="num">1.0</td>
+        <td class="num">10.0</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>Hà Công Thuận (23120094)</td>
+        <td class="num">4.0</td>
+        <td class="num">4.0</td>
+        <td class="num">1.0</td>
+        <td class="num">1.0</td>
+        <td class="num">10.0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">Căn cứ tự đánh giá</h3>
+  <ul class="clean-list">
+    <li><b>Điểm cơ bản (4.0/4.0):</b> Mỗi thành viên phụ trách và hoàn thiện đầy đủ 01 luồng căn bản với thiết bị đôi một khác nhau (Thành: ID 1 — MQ-2; Thuận: ID 2 — Relay; Phước: ID 3 — DHT22).</li>
+    <li><b>Điểm nâng cao (4.0/4.0):</b> Mỗi thành viên hoàn thiện 03 chức năng nâng cao theo đúng phân công (Thành: NC #6 Telegram + NC #9 SQLite Auth + NC #12 WiFiManager; Phước: NC #2 IR LM393 + NC #3 LED RGB + NC #7 Gmail SMTP; Thuận: NC #1 Nút nhấn &amp; Buzzer + NC #4 Lưu ThingSpeak + NC #5 Biểu đồ lịch sử ThingSpeak). Tổng điểm nâng cao mỗi cá nhân đều đạt ≥ 4.0 (giới hạn tối đa theo quy định là 4.0).</li>
+    <li><b>Điểm làm nhóm (1.0/1.0):</b> Toàn bộ mã nguồn ESP32 (<code>src/sketch/sketch.ino</code>), flow Node-RED (<code>src/node-red/json/flows.json</code>), xác thực và database đã được tích hợp chung trong cùng repository của nhóm.</li>
+    <li><b>Điểm báo cáo (1.0/1.0):</b> Báo cáo trình bày đầy đủ 5 phần theo đúng yêu cầu, đúng quy ước đặt tên file nộp.</li>
+    <li><i>Ghi chú: Điểm trên chưa bao gồm điểm cộng tối đa +1.0 cho sản phẩm thật (do giảng viên xem xét khi chấm trực tiếp).</i></li>
+  </ul>
+
+</body>
+</html>
