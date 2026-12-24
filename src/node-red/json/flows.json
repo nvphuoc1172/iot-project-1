@@ -666,7 +666,7 @@
         "type": "function",
         "z": "20a8c1f7841b2922",
         "name": "Save Latest Sensors",
-        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\n// Đẩy tiếp để kích hoạt Evaluate Fire Risk\nmsg.payload = latest;\nreturn msg;",
+        "func": "// Lấy object dữ liệu tạm hiện có trong tab (nếu chưa có thì tạo rỗng)\nlet latest = flow.get(\"latest_sensors\") || {};\n\nif (msg.topic === \"fire/dht\" && msg.payload) {\n    latest.temperature_c = msg.payload.temperature_c;\n    latest.humidity_pct = msg.payload.humidity_pct;\n} else if (msg.topic === \"fire/mq2\" && msg.payload !== undefined && msg.payload !== null) {\n    latest.mq2 = (typeof msg.payload === \"object\")\n        ? (msg.payload.mq2 ?? msg.payload.value)\n        : msg.payload;\n} else if (msg.topic === \"fire/ir\" && msg.payload !== undefined && msg.payload !== null) {\n    const irVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.ir_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(irVal)) {\n        latest.ir_state = irVal;\n        if (irVal === 1) {\n            latest.ir_peak = 1; // Giữ đỉnh báo cháy trong chu kỳ gửi ThingSpeak\n        }\n    }\n} else if (msg.topic === \"fire/relay/state\" && msg.payload !== undefined && msg.payload !== null) {\n    const sprayVal = (typeof msg.payload === \"object\")\n        ? Number(msg.payload.fire_spray_state ?? msg.payload.state ?? msg.payload.relay_state)\n        : Number(msg.payload);\n    if (!Number.isNaN(sprayVal)) {\n        latest.fire_spray_state = sprayVal ? 1 : 0;\n    }\n}\n\nlatest.updated_at = new Date().toISOString();\nflow.set(\"latest_sensors\", latest);\n\n// Hiện dòng trạng thái nhỏ ngay dưới node để dễ kiểm tra\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Updated: \" + msg.topic + (latest.ir_peak ? \" (IR peak)\" : \"\") });\n\n// Đẩy tiếp để kích hoạt Evaluate Fire Risk\nmsg.payload = latest;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2475,5 +2475,26 @@
         "x": 880,
         "y": 220,
         "wires": []
+    },
+    {
+        "id": "mqtt_in_relay_state_nhom12",
+        "type": "mqtt in",
+        "z": "20a8c1f7841b2922",
+        "name": "fire/relay/state",
+        "topic": "fire/relay/state",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "8178d6abc3991517",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 600,
+        "wires": [
+            [
+                "d964897b9d152b92"
+            ]
+        ]
     }
 ]
