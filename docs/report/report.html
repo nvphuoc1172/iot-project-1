@@ -257,24 +257,38 @@
       margin: 0 auto;
     }
     .img-card.tall img {
-      max-height: 220px;
+      max-height: 270px;
       width: auto;
       object-fit: contain;
     }
     .img-card.med img {
-      max-height: 175px;
+      max-height: 215px;
       width: auto;
       object-fit: contain;
     }
     .img-card.full img {
-      max-height: 295px;
+      max-height: 350px;
       width: auto;
       object-fit: contain;
     }
     .img-card.phone img {
-      max-height: 205px;
+      max-height: 245px;
       width: auto;
       object-fit: contain;
+    }
+
+    /* Khung crop gọn khoảng trắng thừa để phóng to nội dung chính */
+    .crop-box {
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+      border-radius: 2px;
+      background: #fff;
+    }
+    .crop-box img {
+      display: block;
+      max-width: none !important;
+      max-height: none !important;
     }
 
     /* Nhãn nổi trên ảnh */
@@ -669,13 +683,17 @@
 
   <h3 class="sub-title">3.1. Xác thực tài khoản (Nâng cao #9 — ID 11)</h3>
   <div class="figure-grid-2">
-    <div class="img-card med">
-      <img src="images/w01_dang_nhap.png" alt="Trang Đăng nhập" />
+    <div class="img-card">
+      <div class="crop-box" style="width: 240px; height: 225px;">
+        <img src="images/w01_dang_nhap.png" alt="Trang Đăng nhập" style="width: 270%; margin-left: -85%; margin-top: -40%;" />
+      </div>
       <div class="caption">Hình 6a. Trang Đăng nhập (<code>/account</code>) — xác thực SQLite &amp; tạo phiên Dashboard.</div>
       <div class="tag-row"><span class="tag">ID 11 · NC #9</span><span class="tag">SQLite Auth</span></div>
     </div>
-    <div class="img-card med">
-      <img src="images/w02_dang_ky.png" alt="Trang Đăng ký" />
+    <div class="img-card">
+      <div class="crop-box" style="width: 240px; height: 225px;">
+        <img src="images/w02_dang_ky.png" alt="Trang Đăng ký" style="width: 270%; margin-left: -85%; margin-top: -32%;" />
+      </div>
       <div class="caption">Hình 6b. Trang Đăng ký (<code>/account/register</code>) — lưu tài khoản đã băm mật khẩu (scrypt).</div>
       <div class="tag-row"><span class="tag">ID 11 · NC #9</span><span class="tag">Đăng ký</span></div>
     </div>
@@ -683,8 +701,10 @@
 
   <h3 class="sub-title">3.2. Trang Tổng quan — Overview (ID 1, 2, 3, 5, 6)</h3>
   <div class="figure-block">
-    <div class="img-card full">
-      <img src="images/w03_tong_quan.jpg" alt="Trang Tổng quan Overview" />
+    <div class="img-card">
+      <div class="crop-box" style="width: 100%; height: 275px;">
+        <img src="images/w03_tong_quan.jpg" alt="Trang Tổng quan Overview" style="width: 100%; margin-top: -2px;" />
+      </div>
       <div class="caption">
         Hình 7. Trang <b>Overview</b> (<code>/dashboard/overview</code>): hiển thị dữ liệu <b>MQ-2</b> (ID 1), <b>Nhiệt độ &amp; Độ ẩm DHT22</b> (ID 3),
         <b>Trạng thái lửa IR</b> (ID 5); bảng điều khiển <b>LED RGB</b> (ID 6) và công tắc <b>Relay phun nước</b> (ID 2).
@@ -697,9 +717,6 @@
         <span class="tag">ID 6: LED RGB</span>
       </div>
     </div>
-    <p class="note" style="text-align: center;">
-      (Gợi ý trước khi nộp chính thức: có thể thay bằng ảnh chụp khi ESP32 đang gửi số liệu thật lên các ô MQ-2 / Nhiệt độ / Độ ẩm.)
-    </p>
   </div>
 
   <div class="page-break"></div>
@@ -710,23 +727,27 @@
 
   <h3 class="sub-title">3.3. Trang Lịch sử dữ liệu — History (Nâng cao #4, #5 — ID 7, 8)</h3>
   <div class="figure-block">
-    <div class="img-card full">
-      <img src="images/w04_lich_su.png" alt="Trang Lịch sử History" style="max-height: 290px;" />
+    <div class="img-card">
+      <img src="images/w04_lich_su.png" alt="Trang Lịch sử History" style="max-height: 760px; width: auto; max-width: 100%; display: block; margin: 0 auto;" />
       <div class="caption">
-        Hình 8. Trang <b>History</b> (<code>/dashboard/history</code>): truy vấn dữ liệu đã lưu trên <b>ThingSpeak</b> (ID 7) và vẽ 5 biểu đồ
+        Hình 8. Trang <b>History</b> (<code>/dashboard/history</code>): truy vấn dữ liệu đã lưu trên <b>ThingSpeak</b> (ID 7) và hiển thị đầy đủ 5 biểu đồ
         (Temperature, Humidity, MQ-2, IR Flame, Fire Spray State) kèm nút <b>Reload History</b> (ID 8).
       </div>
       <div class="tag-row"><span class="tag">ID 7 · NC #4: Lưu ThingSpeak</span><span class="tag">ID 8 · NC #5: Biểu đồ lịch sử</span></div>
     </div>
-    <p class="note" style="text-align: center;">
-      (Gợi ý trước khi nộp chính thức: bấm “Reload History” khi đã có dữ liệu trên ThingSpeak để chụp lại ảnh có đường biểu đồ.)
-    </p>
+  </div>
+
+  <!-- Trang tiếp: Settings + Gmail -->
+  <div class="page-break"></div>
+  <div class="running-header">
+    <span>Nhập môn lập trình kết nối vạn vật</span>
+    <span>Nhóm 12 — HK1/2026–2027</span>
   </div>
 
   <h3 class="sub-title">3.4. Trang Cài đặt — Settings (Cấu hình ngưỡng, màu LED &amp; Email ID 10)</h3>
   <div class="figure-block">
-    <div class="img-card med">
-      <img src="images/w05_cai_dat.jpg" alt="Trang Cài đặt Settings" style="max-height: 215px;" />
+    <div class="img-card">
+      <img src="images/w05_cai_dat.png" alt="Trang Cài đặt Settings" style="max-height: 440px; width: auto; max-width: 100%; display: block; margin: 0 auto;" />
       <div class="caption">
         Hình 9. Trang <b>Settings</b> (<code>/dashboard/settings</code>): chỉnh màu LED RGB theo 3 mức, ngưỡng cảnh báo DHT22/MQ-2
         (đồng bộ xuống ESP32 qua MQTT) và quản lý danh sách Email nhận cảnh báo Gmail SMTP (ID 10).
@@ -734,23 +755,27 @@
     </div>
   </div>
 
-  <!-- Trang tiếp: Gmail + WiFiManager + Telegram -->
+  <h3 class="sub-title">3.5. Cảnh báo qua Email Gmail SMTP (Nâng cao #7 — ID 10)</h3>
+  <div class="figure-grid-2">
+    <div class="img-card">
+      <div class="crop-box" style="width: 100%; height: 215px;">
+        <img src="images/w10_gmail_canh_bao.png" alt="Gmail cảnh báo cháy" style="width: 132%; margin-left: -2%; margin-top: -1%;" />
+      </div>
+      <div class="caption">Hình 10a. Email cảnh báo cháy khẩn cấp gửi tự động qua Gmail SMTP.</div>
+    </div>
+    <div class="img-card">
+      <div class="crop-box" style="width: 100%; height: 215px;">
+        <img src="images/w11_gmail_an_toan.png" alt="Gmail an toàn" style="width: 132%; margin-left: -2%; margin-top: -1%;" />
+      </div>
+      <div class="caption">Hình 10b. Email thông báo hệ thống đã ổn định / an toàn trở lại.</div>
+    </div>
+  </div>
+
+  <!-- Trang tiếp: WiFiManager + Telegram -->
   <div class="page-break"></div>
   <div class="running-header">
     <span>Nhập môn lập trình kết nối vạn vật</span>
     <span>Nhóm 12 — HK1/2026–2027</span>
-  </div>
-
-  <h3 class="sub-title">3.5. Cảnh báo qua Email Gmail SMTP (Nâng cao #7 — ID 10)</h3>
-  <div class="figure-grid-2">
-    <div class="img-card med">
-      <img src="images/w10_gmail_canh_bao.png" alt="Gmail cảnh báo cháy" style="max-height: 170px;" />
-      <div class="caption">Hình 10a. Email cảnh báo cháy khẩn cấp gửi tự động qua Gmail SMTP.</div>
-    </div>
-    <div class="img-card med">
-      <img src="images/w11_gmail_an_toan.png" alt="Gmail an toàn" style="max-height: 170px;" />
-      <div class="caption">Hình 10b. Email thông báo hệ thống đã ổn định / an toàn trở lại.</div>
-    </div>
   </div>
 
   <h3 class="sub-title">3.6. Cấu hình Wi-Fi bằng WiFiManager (Nâng cao #12 — ID 12)</h3>
@@ -774,9 +799,15 @@
   </div>
 
   <h3 class="sub-title">3.7. Thông báo nhanh qua Telegram Bot (Nâng cao #6 — ID 9)</h3>
-  <div class="placeholder-box" style="padding: 16px 14px;">
-    <b>[Chèn ảnh chụp màn hình tin nhắn Telegram Bot cảnh báo cháy tại đây]</b><br />
-    (Nhớ giữ lại phần chú thích: <i>Hình 12. Thông báo cảnh báo cháy gửi về điện thoại qua Telegram Bot API — ID 9</i>.)
+  <div class="figure-block">
+    <div class="img-card">
+      <div class="crop-box" style="width: 100%; height: 425px;">
+        <img src="images/w12_telegram.jpg" alt="Telegram Bot Alert" style="width: 138%; margin-left: -6%; margin-top: -1%;" />
+      </div>
+      <div class="caption">
+        Hình 12. Thông báo cảnh báo cháy và trạng thái hết cảnh báo gửi qua <b>Telegram Bot API</b> (<code>IoT PCCC HCMUS bot</code> — ID 9).
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MỤC 2.5: ĐIỂM TỰ ĐÁNH GIÁ ==================== -->
