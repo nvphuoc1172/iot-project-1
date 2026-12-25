@@ -29,6 +29,12 @@ function normalize(input) {
         throw new Error('Invalid recipient');
     }
     cfg.email.recipients = [...new Set(list.map(s => s.toLowerCase()))];
+    if (cfg.thresholds.temp_alarm < cfg.thresholds.temp_warning) {
+        throw new Error('Ngưỡng nhiệt độ Báo động phải ≥ ngưỡng Chú ý.');
+    }
+    if (cfg.thresholds.mq2_alarm < cfg.thresholds.mq2_warning) {
+        throw new Error('Ngưỡng MQ-2 Báo động phải ≥ ngưỡng Chú ý.');
+    }
     return cfg;
 }
 
